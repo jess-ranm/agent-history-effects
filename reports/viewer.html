@@ -75,12 +75,12 @@
   .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .cols2 > .col { min-width: 0; }
   .cols2 .pm { display: none; }
-  .mlink { cursor: pointer; }
-  .mlink:hover { color: #2a78d6; text-decoration: underline; }
+  .tablecap .variant { font-weight: 400; color: var(--muted); }
+  .lc .lg { cursor: pointer; user-select: none; }
+  .lc .lg.off { opacity: .35; text-decoration: line-through; }
   .cols2 .bars { grid-template-columns: max-content 1fr max-content; }
   .cols2 .why.ci { display: none; }
   .flag { color: #c0531e; font-style: italic; font-size: .72rem; }
-  .colhead { font: 700 1.1rem var(--serif); margin: .8rem 0 .2rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
   .measure .group { margin: 1.4rem 0 0; padding: .2rem 0 0 .9rem; border-left: 4px solid var(--line); }
   .measure .grouphead { font: 700 1.08rem var(--serif); margin: 0 0 .3rem; }
   .measure .grouphead span { font-weight: 400; color: var(--muted); }
@@ -862,6 +862,7 @@ function lineChart(models, R, get, xlabel, aria, note, ylabel = "", hideLegend =
   if (ylabel) g += `<text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="11" fill="#66727f">${ylabel}</text>`;
   g += `<text x="${(L + W - Rt) / 2}" y="${H - 4}" text-anchor="middle" font-size="11" fill="#66727f">${xlabel}</text>`;
   models.forEach(([m], j) => {
+    g += `<g data-m="${esc(m)}">`;
     const c = colOf(m, j), pts = R.filter(i => get(m, i)[1]).map(i => [X(i), Y(pctOf(m, i)), i]);
     const band = pts.map(([x, , i]) => { const [a, n] = get(m, i), w = wilson(a, n); return w ? [x, Y(w[1]), Y(w[0])] : null; }).filter(Boolean);
     if (band.length > 1 && !LINE_STYLE) g += `<polygon fill="${c}" fill-opacity=".12" stroke="none" points="${band.map(b => b[0] + "," + b[1]).join(" ")} ${band.slice().reverse().map(b => b[0] + "," + b[2]).join(" ")}"/>`;
@@ -871,11 +872,12 @@ function lineChart(models, R, get, xlabel, aria, note, ylabel = "", hideLegend =
       g += `<g>${markOf(m, j)(x, y, c)}<title>${tip}</title></g>` +
            `<circle cx="${x}" cy="${y}" r="11" fill="transparent"><title>${tip}</title></circle>`;
     }
+    g += `</g>`;
   });
   const legend = models.map(([m], j) =>
-    `<span style="margin-right:1.2rem;white-space:nowrap"><svg width="16" height="14" viewBox="-8 -7 16 14" style="vertical-align:-2px">${markOf(m, j)(0, 0, colOf(m, j))}</svg> ${m}</span>`).join("");
+    `<span class="lg" data-m="${esc(m)}" title="click to hide or show" style="margin-right:1.2rem;white-space:nowrap"><svg width="16" height="14" viewBox="-8 -7 16 14" style="vertical-align:-2px">${markOf(m, j)(0, 0, colOf(m, j))}</svg> ${m}</span>`).join("");
   const noteHtml = `<p class="tablenote">${note ? note + " " : ""}${LINE_STYLE ? "" : "Shaded: 95% CI."}</p>`;
-  return `<div style="max-width:${W}px;margin:.4rem 0 .6rem">${noteTop ? noteHtml : ""}${hideLegend ? "" : `<div style="font-size:.85rem;margin-bottom:.2rem">${legend}</div>`}` +
+  return `<div class="lc" style="max-width:${W}px;margin:.4rem 0 .6rem">${noteTop ? noteHtml : ""}${hideLegend ? "" : `<div style="font-size:.85rem;margin-bottom:.2rem">${legend}</div>`}` +
     `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${aria}">${g}</svg>` +
     `${noteTop ? "" : noteHtml}</div>`;
 }
@@ -1093,7 +1095,7 @@ function pilotSummary(rs) {
 
 const isSent = m => m.endsWith("-reasoning");
 
-const NO_R = "history doesn't include reasoning", YES_R = "history includes reasoning";
+const NO_R = "can't reread reasoning", YES_R = "can reread reasoning";
 const baseOf = m => m.replace(/-reasoning$/, "");
 
 async function loadAll() {
@@ -1156,7 +1158,7 @@ async function loadAll() {
   // one section per metric: its title once, then the two settings in two columns
   const isHead = el => el.tagName === "H3" || el.classList.contains("ask");
   const html = L.secs.map((sec, i) => {
-    const col = (x, title) => `<div class="col"><div class="colhead">${title}</div>${x ? [...x.children].filter(el => !isHead(el)).map(el => el.outerHTML).join("") : ""}</div>`;
+    const col = (x, title) => `<div class="col" data-v="${title}">${x ? [...x.children].filter(el => !isHead(el)).map(el => el.outerHTML).join("") : ""}</div>`;
     return `<section class="${sec.className}">${[...sec.children].filter(isHead).map(el => el.outerHTML).join("")}` +
       `<div class="cols2">${col(sec, NO_R)}${col(R.secs[i], YES_R)}</div></section>`;
   }).join("");
@@ -1167,16 +1169,8 @@ async function loadAll() {
     `</section>` : "";
   const tally = document.getElementById("tally");
   tally.innerHTML = html + outHtml;
-  tally.querySelectorAll(".cols2").forEach(row => [...row.children].forEach((col, k) => {
-    const link = (el, base) => {
-      const m = k ? base + "-reasoning" : base;
-      if (!info[m]) return;
-      el.classList.add("mlink"); el.title = `open ${m}`;
-      el.addEventListener("click", () => { load(m); window.scrollTo(0, 0); });
-    };
-    col.querySelectorAll(".bars .bl:not(.fam)").forEach(el => link(el, el.textContent.trim()));
-    col.querySelectorAll("div > span").forEach(el => { const t = el.textContent.trim(); if (bases.includes(t)) link(el, t); });
-  }));
+  tally.querySelectorAll(".cols2 > .col").forEach(col => col.querySelectorAll(".tablecap").forEach(cap =>
+    cap.insertAdjacentHTML("beforeend", `<span class="variant"> · ${esc(col.dataset.v)}</span>`)));
   document.getElementById("status").textContent = `${L.n + R.n} runs, ${L.eps + R.eps} episodes` +
     (out.length ? `; ${out.length} marked runs (see the end of the page)` : "");
 }
@@ -1352,6 +1346,12 @@ function iconize(root) {
   });
 }
 new MutationObserver(() => iconize(document.getElementById("tally"))).observe(document.getElementById("tally"), { childList: true, subtree: true });
+document.addEventListener("click", e => {
+  const lg = e.target.closest(".lc .lg");
+  if (!lg) return;
+  const off = lg.classList.toggle("off");
+  lg.closest(".lc").querySelectorAll(`svg g[data-m="${CSS.escape(lg.dataset.m)}"]`).forEach(g => g.style.display = off ? "none" : "");
+});
 const nav = document.getElementById("models");
 (async () => {
 await loadModelList();
