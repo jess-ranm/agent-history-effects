@@ -128,6 +128,12 @@
   code.resp { display: block; margin-left: 2.2rem; color: #66727f; overflow-wrap: anywhere; }
   @media (max-width: 40rem) { main { padding: 1.4rem .8rem 4rem; } h1 { font-size: 1.6rem; } }
 .guide { margin: .1rem 0 .4rem; font-size: .88rem; color: #3d5a80; }
+.info { position: relative; display: inline-grid; place-items: center; width: 1.05rem; height: 1.05rem; margin-left: .4rem;
+  border: 1.5px solid #66727f; border-radius: 50%; font: italic 700 .72rem Georgia, serif; color: #66727f; cursor: help; vertical-align: .15em; }
+.info .tip { display: none; position: absolute; left: -.5rem; top: 1.5rem; z-index: 20; width: 22rem; max-width: 80vw;
+  padding: .55rem .7rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  font: normal 400 .85rem/1.4 system-ui, sans-serif; color: #3d5a80; text-align: left; }
+.info:hover .tip, .info:focus .tip { display: block; }
 .pair { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 .pairchart { flex: 1 1 400px; min-width: 0; }
 .pairtitle { font-weight: 600; margin-top: .3rem; }
@@ -1297,6 +1303,20 @@ async function loadModelList() {
   MODELS = Object.values(FAMILIES).flat();
 }
 
+// each explanation line under a chart heading goes behind an (i) icon next to that heading
+function iconize(root) {
+  root.querySelectorAll("p.guide").forEach(p => {
+    let cap = p.previousElementSibling;
+    while (cap && cap.classList.contains("tablenote")) cap = cap.previousElementSibling;   // a note may sit between heading and line
+    if (!cap || !cap.classList.contains("tablecap")) return;
+    const i = document.createElement("span");
+    i.className = "info"; i.tabIndex = 0; i.textContent = "i";
+    const tip = document.createElement("span");
+    tip.className = "tip"; tip.innerHTML = p.innerHTML;
+    i.appendChild(tip); cap.appendChild(i); p.remove();
+  });
+}
+new MutationObserver(() => iconize(document.getElementById("tally"))).observe(document.getElementById("tally"), { childList: true, subtree: true });
 const nav = document.getElementById("models");
 (async () => {
 await loadModelList();
