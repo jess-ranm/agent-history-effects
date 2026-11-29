@@ -70,6 +70,9 @@
   .measure > h3 .num { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
                        background: var(--navy); color: #fff; font: 700 .95rem var(--sans); }
   .measure .ask { margin: 0 0 .7rem; color: var(--muted); font-size: .92rem; }
+  .measure .group { margin: 1.4rem 0 0; padding: .2rem 0 0 .9rem; border-left: 4px solid var(--line); }
+  .measure .grouphead { font: 700 1.08rem var(--serif); margin: 0 0 .3rem; }
+  .measure .grouphead span { font-weight: 400; color: var(--muted); }
   .headline { margin: 0 0 .8rem; padding: .6rem .9rem; border-left: 4px solid var(--navy); background: #eef3fa;
               font-size: 1rem; max-width: 52rem; }
   .headline b { font-size: 1.15rem; }
@@ -1038,7 +1041,7 @@ function pilotSummary(rs) {
 }
 
 const isSent = m => m.endsWith("-reasoning");
-const VARIANTS = [[false, "reasoning not sent back (study protocol)"], [true, "reasoning sent back within a request"]];
+const VARIANTS = [[false, "reasoning not sent back"], [true, "reasoning sent back"]];
 
 async function loadAll() {
   current = ALL;
@@ -1082,17 +1085,33 @@ async function loadAll() {
     return;
   }
   const label = m => PILOT_BORDERLINE[m] ? `${m} (borderline)` : m;
-  const html = groups.map(([fam, vlabel, data]) => {
+  // each group's tables are drawn on their own, then merged: one section per metric, and inside it
+  // one labelled block per family and reasoning variant
+  const merged = [];
+  for (const [fam, vlabel, data] of groups) {
     nModels += data.length; nEps += data.reduce((s, [, rs]) => s + rs.length, 0);
     const ks = [...new Set(data.flatMap(([, rs]) => rs.map(r => r.rounds)))].sort((a, b) => a - b);
     const cols = ks.map(k => ({ key: k, label: `at ${ord(k + 1)} round`, kn: k }));
     const models = data.map(([m, rs]) => [label(m), Object.fromEntries(ks.map(k => [k, rs.filter(r => r.rounds === k)]))]);
     const units = data.map(([m, rs]) => ({ label: label(m), rows: rs }));
     const border = data.filter(([m]) => PILOT_BORDERLINE[m]).map(([m]) => `${m}: ${PILOT_BORDERLINE[m]}`);
-    return `<details class="sec" open><summary class="sechead"><h2 class="runs" style="margin:1.6rem 0 .2rem">${esc(fam)}, ${vlabel}</h2></summary>` +
-      (border.length ? `<p class="tablenote">Borderline in the pilot, kept in: ${esc(border.join("; "))}.</p>` : "") +
-      crossHtml(models, cols, units, { pooled: true }) + `</details>`;
-  }).join("");
+    const box = document.createElement("div");
+    box.innerHTML = crossHtml(models, cols, units, { pooled: true });
+    [...box.querySelectorAll(":scope > section.measure")].forEach((sec, i) => {
+      if (!merged[i]) {                                  // the metric's own title and question, once
+        merged[i] = document.createElement("section");
+        merged[i].className = sec.className;
+        for (const el of [...sec.children].filter(el => el.tagName === "H3" || el.classList.contains("ask"))) merged[i].appendChild(el.cloneNode(true));
+      }
+      const g = document.createElement("div");
+      g.className = "group";
+      g.innerHTML = `<div class="grouphead">${esc(fam)} <span>· ${vlabel}</span></div>` +
+        (border.length ? `<p class="tablenote">Borderline in the pilot, kept in: ${esc(border.join("; "))}.</p>` : "");
+      for (const el of [...sec.children].filter(el => !(el.tagName === "H3" || el.classList.contains("ask")))) g.appendChild(el);
+      merged[i].appendChild(g);
+    });
+  }
+  const html = merged.map(sec => sec.outerHTML).join("");
   const outHtml = out.length ? `<section class="measure validity"><h3>Not in the main study</h3>` +
     `<p class="ask">These models have no full run, or failed round 1 in most of their full run, so they are left out of the results above. Their own tabs still show their conversations.</p>` +
     table(["model", "family", "reasoning", "why"], out.map(([m, f, v, w]) =>
