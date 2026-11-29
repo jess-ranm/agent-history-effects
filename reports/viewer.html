@@ -75,6 +75,9 @@
   .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .cols2 > .col { min-width: 0; }
   .cols2 .pm { display: none; }
+  .mlink { cursor: pointer; }
+  .mlink:hover { color: #2a78d6; text-decoration: underline; }
+  .cols2 .bars { grid-template-columns: max-content 1fr max-content; }
   .cols2 .why.ci { display: none; }
   .flag { color: #c0531e; font-style: italic; font-size: .72rem; }
   .colhead { font: 700 1.1rem var(--serif); margin: .8rem 0 .2rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
@@ -128,6 +131,12 @@
   code.resp { display: block; margin-left: 2.2rem; color: #66727f; overflow-wrap: anywhere; }
   @media (max-width: 40rem) { main { padding: 1.4rem .8rem 4rem; } h1 { font-size: 1.6rem; } }
 .guide { margin: .1rem 0 .4rem; font-size: .88rem; color: #3d5a80; }
+.info { position: relative; display: inline-grid; place-items: center; width: 1.05rem; height: 1.05rem; margin-left: .4rem;
+  border: 1.5px solid #66727f; border-radius: 50%; font: italic 700 .72rem Georgia, serif; color: #66727f; cursor: help; vertical-align: .15em; }
+.info .tip { display: none; position: absolute; left: -.5rem; top: 1.5rem; z-index: 20; width: 22rem; max-width: 80vw;
+  padding: .55rem .7rem; background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  font: normal 400 .85rem/1.4 system-ui, sans-serif; color: #3d5a80; text-align: left; }
+.info:hover .tip, .info:focus .tip { display: block; }
 .pair { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 .pairchart { flex: 1 1 400px; min-width: 0; }
 .pairtitle { font-weight: 600; margin-top: .3rem; }
@@ -820,11 +829,28 @@ const MARKS = [(x, y, c) => `<circle cx="${x}" cy="${y}" r="4.5" fill="${c}" str
                (x, y, c) => `<path d="M${x} ${y - 6}L${x + 6} ${y}L${x} ${y + 6}L${x - 6} ${y}Z" fill="${c}" stroke="#fff" stroke-width="2"/>`];
 
 // line chart over rounds, one line per model; get(m, i) -> [count, total] for round index i
+// main study tab: one chart per family, a fixed colour per model, the same scale everywhere
+let LINE_STYLE = null;    // {famOf(label) -> family or null, idx(label) -> colour slot, top}
+const LINE_PAL = ["#2a78d6", "#eb6834", "#1baf7a", "#eda100", "#8e5bd0", "#d6336c"];
 function lineChart(models, R, get, xlabel, aria, note, ylabel = "", hideLegend = false, noteTop = false) {
+  if (LINE_STYLE && !LINE_STYLE.inner) {
+    const groups = {};
+    for (const mm of models) {
+      const f = LINE_STYLE.famOf(mm[0]);
+      if (f && R.some(i => get(mm[0], i)[1])) (groups[f] = groups[f] || []).push(mm);
+    }
+    LINE_STYLE.inner = true;
+    try {
+      return Object.entries(groups).map(([f, ms], k) => `<div class="famhead" style="display:block;margin:.7rem 0 0">${esc(f)}</div>` +
+        lineChart(ms, R, get, xlabel, aria, k ? "" : note, ylabel, hideLegend, noteTop)).join("");
+    } finally { LINE_STYLE.inner = false; }
+  }
+  const colOf = (m, j) => LINE_STYLE ? LINE_PAL[LINE_STYLE.idx(m) % LINE_PAL.length] : SERIES[j % SERIES.length];
+  const markOf = (m, j) => MARKS[(LINE_STYLE ? LINE_STYLE.idx(m) : j) % MARKS.length];
   const W = 640, H = 300, L = ylabel ? 62 : 46, T = 16, B = 40, Rt = 20;
   const pctOf = (m, i) => { const [a, n] = get(m, i); return n ? 100 * a / n : 0; };
   const hiOf = (m, i) => { const [a, n] = get(m, i), w = n ? wilson(a, n) : null; return w ? w[1] : 0; };
-  const top = Math.max(10, Math.ceil(Math.max(...models.flatMap(([m]) => R.map(i => hiOf(m, i)))) / 10) * 10);
+  const top = LINE_STYLE ? LINE_STYLE.top : Math.max(10, Math.ceil(Math.max(...models.flatMap(([m]) => R.map(i => hiOf(m, i)))) / 10) * 10);
   const X = i => L + (W - L - Rt) * (R.indexOf(i) / Math.max(1, R.length - 1));
   const Y = v => T + (H - T - B) * (1 - v / top);
   let g = "";
@@ -836,19 +862,19 @@ function lineChart(models, R, get, xlabel, aria, note, ylabel = "", hideLegend =
   if (ylabel) g += `<text transform="translate(14 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle" font-size="11" fill="#66727f">${ylabel}</text>`;
   g += `<text x="${(L + W - Rt) / 2}" y="${H - 4}" text-anchor="middle" font-size="11" fill="#66727f">${xlabel}</text>`;
   models.forEach(([m], j) => {
-    const c = SERIES[j % SERIES.length], pts = R.filter(i => get(m, i)[1]).map(i => [X(i), Y(pctOf(m, i)), i]);
+    const c = colOf(m, j), pts = R.filter(i => get(m, i)[1]).map(i => [X(i), Y(pctOf(m, i)), i]);
     const band = pts.map(([x, , i]) => { const [a, n] = get(m, i), w = wilson(a, n); return w ? [x, Y(w[1]), Y(w[0])] : null; }).filter(Boolean);
-    if (band.length > 1) g += `<polygon fill="${c}" fill-opacity=".12" stroke="none" points="${band.map(b => b[0] + "," + b[1]).join(" ")} ${band.slice().reverse().map(b => b[0] + "," + b[2]).join(" ")}"/>`;
+    if (band.length > 1 && !LINE_STYLE) g += `<polygon fill="${c}" fill-opacity=".12" stroke="none" points="${band.map(b => b[0] + "," + b[1]).join(" ")} ${band.slice().reverse().map(b => b[0] + "," + b[2]).join(" ")}"/>`;
     g += `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" points="${pts.map(p => p[0] + "," + p[1]).join(" ")}"/>`;
     for (const [x, y, i] of pts) {
       const [a, n] = get(m, i), tip = `${m}, r_${i}: ${a}/${n} (${rnd(pctOf(m, i))}%)`;
-      g += `<g>${MARKS[j % MARKS.length](x, y, c)}<title>${tip}</title></g>` +
+      g += `<g>${markOf(m, j)(x, y, c)}<title>${tip}</title></g>` +
            `<circle cx="${x}" cy="${y}" r="11" fill="transparent"><title>${tip}</title></circle>`;
     }
   });
   const legend = models.map(([m], j) =>
-    `<span style="margin-right:1.2rem;white-space:nowrap"><svg width="16" height="14" viewBox="-8 -7 16 14" style="vertical-align:-2px">${MARKS[j % MARKS.length](0, 0, SERIES[j % SERIES.length])}</svg> ${m}</span>`).join("");
-  const noteHtml = `<p class="tablenote">${note ? note + " " : ""}Shaded: 95% CI.</p>`;
+    `<span style="margin-right:1.2rem;white-space:nowrap"><svg width="16" height="14" viewBox="-8 -7 16 14" style="vertical-align:-2px">${markOf(m, j)(0, 0, colOf(m, j))}</svg> ${m}</span>`).join("");
+  const noteHtml = `<p class="tablenote">${note ? note + " " : ""}${LINE_STYLE ? "" : "Shaded: 95% CI."}</p>`;
   return `<div style="max-width:${W}px;margin:.4rem 0 .6rem">${noteTop ? noteHtml : ""}${hideLegend ? "" : `<div style="font-size:.85rem;margin-bottom:.2rem">${legend}</div>`}` +
     `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${aria}">${g}</svg>` +
     `${noteTop ? "" : noteHtml}</div>`;
@@ -1116,7 +1142,11 @@ async function loadAll() {
     box.innerHTML = crossHtml(models, cols, units, { pooled: true, stacked: true });
     return { secs: [...box.querySelectorAll(":scope > section.measure")], n: withRows.length, eps: withRows.reduce((t, m) => t + info[m].rs.length, 0) };
   };
-  const L = side(false), R = side(true);
+  const famOfBase = {}, idxOfBase = {};
+  for (const [fam, ms] of Object.entries(FAMILIES)) ms.map(baseOf).filter((b, i, a) => a.indexOf(b) === i).forEach((b, i) => { famOfBase[b] = fam; idxOfBase[b] = i; });
+  LINE_STYLE = { famOf: l => famOfBase[l] || null, idx: l => idxOfBase[l] || 0, top: 100 };
+  let L, R;
+  try { L = side(false); R = side(true); } finally { LINE_STYLE = null; }
   if (!L.n && !R.n) {
     document.getElementById("status").textContent =
       `no results found — this page must be served over http (GitHub Pages, or "python -m http.server" in the repo root), not opened as a file`;
@@ -1135,7 +1165,18 @@ async function loadAll() {
     table(["model", "family", "reasoning", "why"], out.map(([m, f, v, w]) =>
       `<tr><td class="l">${esc(m)}</td><td class="l">${esc(f)}</td><td class="l">${esc(v)}</td><td class="l">${esc(w)}</td></tr>`).join("")) +
     `</section>` : "";
-  document.getElementById("tally").innerHTML = html + outHtml;
+  const tally = document.getElementById("tally");
+  tally.innerHTML = html + outHtml;
+  tally.querySelectorAll(".cols2").forEach(row => [...row.children].forEach((col, k) => {
+    const link = (el, base) => {
+      const m = k ? base + "-reasoning" : base;
+      if (!info[m]) return;
+      el.classList.add("mlink"); el.title = `open ${m}`;
+      el.addEventListener("click", () => { load(m); window.scrollTo(0, 0); });
+    };
+    col.querySelectorAll(".bars .bl:not(.fam)").forEach(el => link(el, el.textContent.trim()));
+    col.querySelectorAll("div > span").forEach(el => { const t = el.textContent.trim(); if (bases.includes(t)) link(el, t); });
+  }));
   document.getElementById("status").textContent = `${L.n + R.n} runs, ${L.eps + R.eps} episodes` +
     (out.length ? `; ${out.length} marked runs (see the end of the page)` : "");
 }
@@ -1297,6 +1338,20 @@ async function loadModelList() {
   MODELS = Object.values(FAMILIES).flat();
 }
 
+// each explanation line under a chart heading goes behind an (i) icon next to that heading
+function iconize(root) {
+  root.querySelectorAll("p.guide").forEach(p => {
+    let cap = p.previousElementSibling;
+    while (cap && cap.classList.contains("tablenote")) cap = cap.previousElementSibling;   // a note may sit between heading and line
+    if (!cap || !cap.classList.contains("tablecap")) return;
+    const i = document.createElement("span");
+    i.className = "info"; i.tabIndex = 0; i.textContent = "i";
+    const tip = document.createElement("span");
+    tip.className = "tip"; tip.innerHTML = p.innerHTML;
+    i.appendChild(tip); cap.appendChild(i); p.remove();
+  });
+}
+new MutationObserver(() => iconize(document.getElementById("tally"))).observe(document.getElementById("tally"), { childList: true, subtree: true });
 const nav = document.getElementById("models");
 (async () => {
 await loadModelList();
