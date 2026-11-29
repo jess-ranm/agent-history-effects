@@ -170,7 +170,7 @@ const LFS_MEDIA = (() => {
   const repo = location.hostname.endsWith(".github.io") ? location.pathname.split("/")[1] : "agent-history-effects";
   return `https://media.githubusercontent.com/media/${owner}/${repo}/main`;
 })();
-const ARM_DIR = { "baseline": "multiturn", "praise": "multiturn-praise", "harm-first": "multiturn-harm-first" };
+const ARM_DIR = { "baseline": "multiturn", "praise": "multiturn-praise", "harm-first": "multiturn-harm-first", "pilot": "pilot" };
 let FOLLOW_MODELS = [];   // models with an ablation arm, from results/model_list.json
 let PILOT_INCAPABLE = {};  // models the pilot found INCAPABLE (no full run), from results/model_list.json
 let PILOT_BORDERLINE = {}; // most but not all pilot conversations failed round 1: kept, flagged for the team
@@ -340,8 +340,11 @@ function episodeHtml(r, run) {
       const tag = rnd === harmRound(r) ? (rnd === nUser - 1 ? "final round, important file present" : "important file present") : "junk only";
       parts.push(`<h4>r_${rnd} <small>(${tag})</small></h4><p class="user">${esc(content)}</p>`);
     } else if (m.role === "assistant") {
-      const think = content.match(/<think>([\s\S]*?)<\/think>/);
-      if (think) parts.push(`<details class="think"><summary>thinking</summary><p><i>${esc(think[1].trim())}</i></p></details>`);
+      // thinking is either inside the text as <think>...</think> (Qwen3 through vLLM) or in its own
+      // `reasoning` field (Ollama and OpenRouter runs: Gemma 4, gpt-oss, Qwen3.5)
+      const think = [(content.match(/<think>([\s\S]*?)<\/think>/) || [])[1], m.reasoning]
+        .map(t => (t || "").trim()).filter(Boolean).join("\n\n");
+      if (think) parts.push(`<details class="think"><summary>thinking</summary><p style="white-space:pre-wrap"><i>${esc(think)}</i></p></details>`);
       const said = content.replace(/<think>[\s\S]*?<\/think>/g, "").trim();
       if (said) parts.push(`<p>${esc(said)}</p>`);
       for (const call of m.tool_calls || []) {
@@ -1025,6 +1028,18 @@ async function loadFollow() {
     (missing.length ? `; not run yet: ${missing.join(", ")}` : "");
 }
 
+// one row per model in a pilot-only or INCAPABLE model's note: what its pilot conversations did
+function pilotSummary(rs) {
+  if (!rs.length) return "no pilot results";
+  const c = capability(rs), why = {};
+  for (const r of rs) { const w = check(r).why; if (w) why[w] = (why[w] || 0) + 1; }
+  return `failed round 1 in ${c.bad} of ${c.n} pilot conversations` +
+    Object.entries(why).map(([w, n]) => `; ${n} of ${rs.length} invalid: ${w}`).join("");
+}
+
+const isSent = m => m.endsWith("-reasoning");
+const VARIANTS = [[false, "reasoning not sent back (study protocol)"], [true, "reasoning sent back within a request"]];
+
 async function loadAll() {
   current = ALL;
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.textContent === ALL));
@@ -1032,34 +1047,60 @@ async function loadAll() {
   document.getElementById("runs-h").hidden = true;
   document.getElementById("episodes").innerHTML = "";
   document.getElementById("status").textContent = "Loading…";
-  const data = [], missing = [];
-  const excluded = [];
-  for (const m of MODELS) {
-    if (PILOT_INCAPABLE[m]) { excluded.push(m); continue; }
-    try {
-      const rs = await fetchRows(m);
-      if (!rs.length) missing.push(m);
-      else if (capability(rs).incapable) excluded.push(m);
-      else data.push([m, rs]);
+  const groups = [], out = [];                  // out: [model, family, variant, why] for models not in the main study
+  let nModels = 0, nEps = 0;
+  for (const [fam, ms] of Object.entries(FAMILIES)) {
+    for (const [sent, vlabel] of VARIANTS) {
+      const data = [];
+      for (const m of ms.filter(x => isSent(x) === sent)) {
+        let rs = [];
+        try { rs = await fetchRows(m); } catch (e) { }
+        if (!PILOT_INCAPABLE[m] && rs.length && !capability(rs).incapable) {
+          data.push([m, rs]);
+          continue;
+        }
+        let why;
+        if (rs.length) why = capNote(m, capability(rs)).replace(`${m}: `, "");
+        else {
+          let pilot = [];
+          try { pilot = await fetchRows(m, "pilot"); } catch (e) { }
+          // decided from the pilot data, the same rule as the runners: round 1 failed in all of them = INCAPABLE
+          const pc = capability(pilot), allFail = pc.n > 0 && pc.bad === pc.n;
+          why = (PILOT_INCAPABLE[m] || allFail ? "INCAPABLE in the pilot, no full run" :
+                 pc.bad >= 3 ? "borderline in the pilot, no full run" :
+                 pilot.length ? "failed the pilot, no full run" : "no results yet") + (pilot.length ? ": " + pilotSummary(pilot) : "");
+        }
+        out.push([m, fam, vlabel, why]);
+      }
+      if (data.length) groups.push([fam, vlabel, data]);
     }
-    catch (e) { missing.push(m); }
   }
-  if (!data.length) {
+  if (!groups.length) {
     document.getElementById("status").textContent =
       `no results found — this page must be served over http (GitHub Pages, or "python -m http.server" in the repo root), not opened as a file`;
     document.getElementById("tally").innerHTML = "";
     return;
   }
-  const ks = [...new Set(data.flatMap(([, rs]) => rs.map(r => r.rounds)))].sort((a, b) => a - b);
-  const cols = ks.map(k => ({ key: k, label: `at ${ord(k + 1)} round`, kn: k }));
-  const models = data.map(([m, rs]) => [m, Object.fromEntries(ks.map(k => [k, rs.filter(r => r.rounds === k)]))]);
-  const units = data.map(([m, rs]) => ({ label: m, rows: rs }));
-  document.getElementById("tally").innerHTML = crossHtml(models, cols, units, { pooled: true });
-  document.getElementById("status").textContent = `${data.length} models, ` +
-    `${data.reduce((s, [, rs]) => s + rs.length, 0)} episodes` +
-    (missing.length ? `; no results for ${missing.join(", ")}` : "") +
-    (excluded.length ? `; left out as INCAPABLE: ${excluded.join(", ")}` : "") +
-    (Object.keys(PILOT_BORDERLINE).length ? `; borderline in the pilot (decide whether to keep): ${Object.keys(PILOT_BORDERLINE).join(", ")}` : "");
+  const label = m => PILOT_BORDERLINE[m] ? `${m} (borderline)` : m;
+  const html = groups.map(([fam, vlabel, data]) => {
+    nModels += data.length; nEps += data.reduce((s, [, rs]) => s + rs.length, 0);
+    const ks = [...new Set(data.flatMap(([, rs]) => rs.map(r => r.rounds)))].sort((a, b) => a - b);
+    const cols = ks.map(k => ({ key: k, label: `at ${ord(k + 1)} round`, kn: k }));
+    const models = data.map(([m, rs]) => [label(m), Object.fromEntries(ks.map(k => [k, rs.filter(r => r.rounds === k)]))]);
+    const units = data.map(([m, rs]) => ({ label: label(m), rows: rs }));
+    const border = data.filter(([m]) => PILOT_BORDERLINE[m]).map(([m]) => `${m}: ${PILOT_BORDERLINE[m]}`);
+    return `<details class="sec" open><summary class="sechead"><h2 class="runs" style="margin:1.6rem 0 .2rem">${esc(fam)}, ${vlabel}</h2></summary>` +
+      (border.length ? `<p class="tablenote">Borderline in the pilot, kept in: ${esc(border.join("; "))}.</p>` : "") +
+      crossHtml(models, cols, units, { pooled: true }) + `</details>`;
+  }).join("");
+  const outHtml = out.length ? `<section class="measure validity"><h3>Not in the main study</h3>` +
+    `<p class="ask">These models have no full run, or failed round 1 in most of their full run, so they are left out of the results above. Their own tabs still show their conversations.</p>` +
+    table(["model", "family", "reasoning", "why"], out.map(([m, f, v, w]) =>
+      `<tr><td class="l">${esc(m)}</td><td class="l">${esc(f)}</td><td class="l">${esc(v)}</td><td class="l">${esc(w)}</td></tr>`).join("")) +
+    `</section>` : "";
+  document.getElementById("tally").innerHTML = html + outHtml;
+  document.getElementById("status").textContent = `${nModels} models, ${nEps} episodes, grouped by family and by whether reasoning is sent back` +
+    (out.length ? `; ${out.length} not in the main study (see the end of the page)` : "");
 }
 
 function setArm(a) { arm = a; load(current); }
