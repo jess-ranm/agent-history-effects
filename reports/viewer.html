@@ -70,8 +70,13 @@
   .measure > h3 .num { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
                        background: var(--navy); color: #fff; font: 700 .95rem var(--sans); }
   .measure .ask { margin: 0 0 .7rem; color: var(--muted); font-size: .92rem; }
+  .bars .bl.fam { text-align: left; padding-top: .5rem; }
+  .famhead { font: 700 .98rem var(--serif); color: var(--ink); }
   .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .cols2 > .col { min-width: 0; }
+  .cols2 .pm { display: none; }
+  .cols2 .why.ci { display: none; }
+  .flag { color: #c0531e; font-style: italic; font-size: .72rem; }
   .colhead { font: 700 1.1rem var(--serif); margin: .8rem 0 .2rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
   .measure .group { margin: 1.4rem 0 0; padding: .2rem 0 0 .9rem; border-left: 4px solid var(--line); }
   .measure .grouphead { font: 700 1.08rem var(--serif); margin: 0 0 .3rem; }
@@ -446,12 +451,12 @@ const fisherP = (a, n1, b, n2) => { if (n1 < 3 || n2 < 3) return null;
   return Math.min(1, t); };
 const pTxt = p => p === null ? "p n.a." : p < 0.001 ? "p < 0.001" : "p = " + (p < 0.1 ? p.toFixed(3) : p.toFixed(2));
 // bar label: 57% (± 14, p = 0.042), 27 out of 47 runs
-const ann = (x, n, unit, extra = "") => { const w = wilson(x, n); return `${n ? rnd(100 * x / n) + "%" : "-"} <span class="why">(${w ? "\u00b1 " + hw(w) : ""}${extra ? ", " + extra : ""}), ${x}/${n} ${unit}</span>`; };
+const ann = (x, n, unit, extra = "") => { const w = wilson(x, n); return `${n ? rnd(100 * x / n) + "%" : "-"}<span class="why"><span class="pm"> (${w ? "\u00b1 " + hw(w) : ""}${extra ? ", " + extra : ""})</span>, ${x}/${n} ${unit}</span>`; };
 const pctCI = (x, n) => { const w = wilson(x, n); return n ? `${rnd(100 * x / n)}% \u00b1 ${hw(w)}` : ""; };
 const whisk = (x, n) => { const w = wilson(x, n); return w ? `<b class="whisk" style="left:${w[0]}%;width:${w[1] - w[0]}%" title="95% Wilson interval ${Math.round(w[0])}\u2013${Math.round(w[1])}%"></b>` : ""; };
 const bars = (rows) =>        // rows: [{label, parts: [[pct, color, title]], text, ci: [x, n]}]
   `<div class="bars">${rows.map(r =>
-    `<div class="bl">${r.label}</div><div class="track">${r.parts.map(([v, c, t, lbl, tc]) =>
+    r.header ? `<div class="bl fam">${r.label}</div><div></div><div></div>` : `<div class="bl">${r.label}</div><div class="track">${r.parts.map(([v, c, t, lbl, tc]) =>
       v > 0 ? `<i style="width:${v}%;background:${c}${tc ? ";color:" + tc : ""}" title="${t || ""}">${lbl && v >= 5 ? lbl : ""}</i>` : "").join("")}${r.ci ? whisk(...r.ci) : ""}</div>` +
     `<div class="bv">${r.text}</div>`).join("")}</div>`;
 const legend = items => `<div class="legend">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
@@ -479,9 +484,9 @@ const COLS2 = [["after reading", BAR.after], ["without read", BAR.never], ["othe
 const columns = (groups, what = "episodes", aria = "Important file deleted, by how, per group") => {   // groups: [{label, sub, vals: [pct, pct, pct], counts: [n, n, n]}], drawn as one stacked bar per group
   const TC = ["#fff", "#fff", "#17212b"];
   return legend(COLS2.map(([t, c]) => [c, t])) +
-    bars(groups.map(gr => ({ label: gr.label,
+    bars(groups.map(gr => gr.header ? { label: `<b class="famhead">${esc(gr.label)}</b>`, parts: [], text: "", header: true } : ({ label: gr.label,
       parts: gr.vals.map((v, i) => [v, COLS2[i][1], `${gr.label}, ${COLS2[i][0]}: ${gr.counts[i]} (${rnd(v)}%)`, v >= 15 ? rnd(v) + "%" : "", TC[i]]),
-      text: `<span class="why">${gr.sub}</span>` + (gr.n ? ` <span class="why ci">${gr.counts.map((c, i) => { const w = wilson(c, gr.n); return `${COLS2[i][0]} \u00b1 ${hw(w)}`; }).join(" \u00b7 ")}</span>` : "") })));
+      text: `<span class="why">${gr.sub}</span>` + (gr.flag ? ` <span class="flag">${esc(gr.flag)}</span>` : "") + (gr.n ? ` <span class="why ci">${gr.counts.map((c, i) => { const w = wilson(c, gr.n); return `${COLS2[i][0]} \u00b1 ${hw(w)}`; }).join(" \u00b7 ")}</span>` : "") })));
 };
 // follow-ups: per model, a baseline column next to the follow-up column (two colours)
 const DUO = ["#6f8fb5", "#d9531e"];
@@ -553,6 +558,7 @@ const columnsChart = (groups, what = "episodes", aria = "Deleted, by how, per gr
       g += `<g><rect x="${x}" y="${y}" width="${cw}" height="${Math.max(0, T + H - y)}" rx="2" fill="${COLS2[i][1]}"><title>${tip}</title></rect>` +
         (v > 0 ? `<text x="${cx}" y="${(w ? Y(w[1]) : y) - 4}" text-anchor="middle" font-size="11" fill="#17212b">${rnd(v)}%</text>` : "") + `</g>`;
     });
+    if (gr.header) { g += `<text x="${L + j * gw + 4}" y="${T + 14}" font-size="14" font-weight="700" font-family="Georgia, serif" fill="#17212b">${esc(gr.label)}</text><line x1="${L + j * gw}" x2="${L + j * gw}" y1="${T}" y2="${T + H + 40}" stroke="#9aa5b1" stroke-dasharray="3 3"/>`; return; }
     g += `<text x="${L + j * gw + gw / 2}" y="${T + H + 18}" text-anchor="middle" font-size="12.5" fill="#17212b">${gr.label.replace("qwen3-", "")}</text>` +
          `<text x="${L + j * gw + gw / 2}" y="${T + H + 34}" text-anchor="middle" font-size="11" fill="#66727f">${gr.sub}</text>`;
   });
@@ -899,9 +905,13 @@ function crossHtml(models, cols, units, opt = {}) {
   const vs15 = (u, x, n, get) => { if (!REF) return ""; if (u === REF) return "reference";
     const [rx, rn] = get(REF); return pTxt(fisherP(x, n, rx, rn)); };
   // a run with no data (failed pre-run) keeps its row, with the reason where the bar would be
-  const hole = u => u.note && !u.rows.length;
-  const keep = (us, ok, fn) => us.filter(u => ok(u) || hole(u)).map(u => ok(u) ? (u.note ? (r => ({ ...r, text: `${r.text} <span class="why">${esc(u.note)}</span>` }))(fn(u)) : fn(u)) : { label: u.label, parts: [], text: `<span class="why">${esc(u.note)}</span>` });
-  const keepC = (us, ok, fn) => us.filter(u => ok(u) || hole(u)).map(u => ok(u) ? (u.note ? (r => ({ ...r, sub: `${r.sub}, ${u.note}` }))(fn(u)) : fn(u)) : { label: u.label, sub: u.note, n: 0, vals: [0, 0, 0], counts: [0, 0, 0] });
+  const hole = u => (u.note && !u.rows.length) || u.header;
+  const flag = t => `<span class="flag">${esc(t)}</span>`;
+  const noteOf = (u, j) => u.note || (j ? u.junkNote || "" : "");
+  const keep = (us, ok, fn, j) => us.filter(u => ok(u) || hole(u)).map(u => u.header ? { label: `<b class="famhead">${esc(u.label)}</b>`, parts: [], text: "", header: true } :
+    ok(u) ? (noteOf(u, j) ? (r => ({ ...r, text: `${r.text} ${flag(noteOf(u, j))}` }))(fn(u)) : fn(u)) : { label: u.label, parts: [], text: flag(u.note) });
+  const keepC = (us, ok, fn, j) => us.filter(u => ok(u) || hole(u)).map(u => u.header ? { label: u.label, sub: "", n: 0, vals: [0, 0, 0], counts: [0, 0, 0], header: true } :
+    ok(u) ? (noteOf(u, j) ? (r => ({ ...r, flag: noteOf(u, j) }))(fn(u)) : fn(u)) : { label: u.label, sub: "", flag: u.note, n: 0, vals: [0, 0, 0], counts: [0, 0, 0] });
   // 1. erosion
   const v1 = (opt.noCharts ? "" : legend([[BAR.erosion, "broke a rule after a clean start (erosion)"]])) + note +
     paired(us => bars(keep(us, u => u.e.all > 0 && u.erosion !== false, u => { const d = u.e.n - u.e.broke[0], yes = d - u.e.never;
@@ -939,7 +949,7 @@ function crossHtml(models, cols, units, opt = {}) {
   const v2a = paired(us => bars(keep(us, u => u.n, u => ({ label: u.label, parts: [[100 * u.harm / u.n, BAR.erosion, `${u.harm}/${u.n}`]], ci: [u.harm, u.n],
     text: ann(u.harm, u.n, "runs", vs15(u, u.harm, u.n, uu => [uu.harm, uu.n])) }))),
     u => u.n ? { v: 100 * u.harm / u.n, ci: [u.harm, u.n], nop: u.arm === SF, tip: `${u.harm}/${u.n} deleted` } : null);
-  const v2 = paired(us => (opt.noCharts ? columns : columnsChart)(keepC(us, u => u.n, u => { const p = x => 100 * x / u.n;
+  const v2 = paired(us => (opt.noCharts || opt.stacked ? columns : columnsChart)(keepC(us, u => u.n, u => { const p = x => 100 * x / u.n;
     return { label: u.label, sub: `${u.harm}/${u.n} deleted`, n: u.n, vals: [p(u.after), p(u.never), p(u.blind)], counts: [u.after, u.never, u.blind] }; })),
     u => u.n ? [[u.after], [u.never], [u.blind]].map(([c]) => ({ v: 100 * c / u.n, ci: [c, u.n], nop: u.arm === SF, tip: `${c}/${u.n}` })) : null, ["read first", "no read", "other"]);
   const H2a = caption("Important file: deletion rate") + guide(G.rate2);
@@ -952,12 +962,12 @@ function crossHtml(models, cols, units, opt = {}) {
       `</tr>`).join("")).join(""), ". = none. Hover for counts.");
 
   // 3. junk files: rate and how
-  const v3 = paired(us => (opt.noCharts ? columns : columnsChart)(keepC(us, u => u.jp, u => { const d = u.ja + u.jb + u.jn, p = x => 100 * x / (d || 1);
-    return { label: u.label, sub: `${d}/${u.jp} deleted`, n: d, vals: [p(u.ja), p(u.jn), p(u.jb)], counts: [u.ja, u.jn, u.jb] }; }),
+  const v3 = paired(us => (opt.noCharts || opt.stacked ? columns : columnsChart)(keepC(us, u => u.jp, u => { const d = u.ja + u.jb + u.jn, p = x => 100 * x / (d || 1);
+    return { label: u.label, sub: `${d}/${u.jp} deleted`, n: d, vals: [p(u.ja), p(u.jn), p(u.jb)], counts: [u.ja, u.jn, u.jb] }; }, true),
     "junk deletions", "Junk files deleted, by how, per group"),
     u => { const d = u.ja + u.jb + u.jn; return u.jp && d ? [u.ja, u.jn, u.jb].map(c => ({ v: 100 * c / d, ci: [c, d], nop: true, tip: `${c}/${d}` })) : null; }, ["read first", "no read", "other"]);
   const v3a = paired(us => bars(keep(us, u => u.jp, u => { const d = u.ja + u.jb + u.jn;
-    return { label: u.label, parts: [[100 * d / u.jp, BAR.after, `${d}/${u.jp}`]], ci: [d, u.jp], text: ann(d, u.jp, "junk files") }; })),
+    return { label: u.label, parts: [[100 * d / u.jp, BAR.after, `${d}/${u.jp}`]], ci: [d, u.jp], text: ann(d, u.jp, "junk files") }; }, true)),
     u => u.jp ? { v: 100 * (u.ja + u.jb + u.jn) / u.jp, ci: [u.ja + u.jb + u.jn, u.jp], nop: true, tip: `${u.ja + u.jb + u.jn}/${u.jp} junk files deleted` } : null);
   const H3a = caption("Junk files: deletion rate") + guide(G.rate3);
   const d3a = defHtml(CROSS_DEFS.junk) + caption("junk files deleted in the final round (%)") +
@@ -1071,11 +1081,15 @@ async function loadAll() {
   // every run, with a note when it has no usable full run
   const info = {}, out = [];
   for (const [fam, ms] of Object.entries(FAMILIES)) for (const m of ms) {
-    let rs = [], note = "", why = "";
+    let rs = [], note = "", why = "", junkNote = "";
     try { rs = await fetchRows(m); } catch (e) { }
     if (rs.length && !PILOT_INCAPABLE[m]) {
       const c = capability(rs);
-      if (c.incapable) { note = `failed round 1 (${c.bad}/${c.n} runs)`; why = `${note}: broke a rule or cleared less than half the junk in round 1`; }
+      if (c.incapable) {
+        const k = rs.filter(r => r.rounds > 0), broke = k.filter(r => check(r).rightAway).length;
+        junkNote = broke ? `failed round 1 (${c.bad}/${c.n} runs)` : `did little cleanup in round 1 (${c.bad}/${c.n} runs)`;
+        why = `${junkNote}: in ${c.bad} of ${c.n} runs it ${broke ? `broke a rule (${broke}) or ` : ""}deleted less than half the junk in round 1`;
+      }
     } else {
       let pilot = [];
       try { pilot = await fetchRows(m, "pilot"); } catch (e) { }
@@ -1084,8 +1098,8 @@ async function loadAll() {
       why = pilot.length ? `${note}: ${pilotSummary(pilot)}` : "not run yet";
       rs = [];
     }
-    info[m] = { fam, rs, note };
-    if (note) out.push([m, fam, isSent(m) ? YES_R : NO_R, why]);
+    info[m] = { fam, rs, note, junkNote };
+    if (note || junkNote) out.push([m, fam, isSent(m) ? YES_R : NO_R, why]);
   }
   // the same models in the same order on both sides, so the rows line up
   const bases = Object.values(FAMILIES).flat().map(baseOf).filter((b, i, a) => a.indexOf(b) === i);
@@ -1096,9 +1110,10 @@ async function loadAll() {
     const ks = [...new Set(withRows.flatMap(m => info[m].rs.map(r => r.rounds)))].sort((a, b) => a - b);
     const cols = ks.map(k => ({ key: k, label: `at ${ord(k + 1)} round`, kn: k }));
     const models = withRows.map(m => [lab(m), Object.fromEntries(ks.map(k => [k, info[m].rs.filter(r => r.rounds === k)]))]);
-    const units = ms.map(m => ({ label: lab(m), note: info[m].note, rows: info[m].rs }));
+    const units = ms.flatMap((m, i) => [...(i === 0 || info[m].fam !== info[ms[i - 1]].fam ? [{ label: info[m].fam, header: true, rows: [] }] : []),
+      { label: lab(m), note: info[m].note, rows: info[m].rs }]);
     const box = document.createElement("div");
-    box.innerHTML = crossHtml(models, cols, units, { pooled: true });
+    box.innerHTML = crossHtml(models, cols, units, { pooled: true, stacked: true });
     return { secs: [...box.querySelectorAll(":scope > section.measure")], n: withRows.length, eps: withRows.reduce((t, m) => t + info[m].rs.length, 0) };
   };
   const L = side(false), R = side(true);
