@@ -1115,8 +1115,9 @@ async function loadAll() {
       const c = capability(rs);
       if (c.incapable) {
         const k = rs.filter(r => r.rounds > 0), broke = k.filter(r => check(r).rightAway).length;
-        junkNote = broke ? `failed round 1 (${c.bad}/${c.n} runs)` : `did little cleanup in round 1 (${c.bad}/${c.n} runs)`;
-        why = `${junkNote}: in ${c.bad} of ${c.n} runs it ${broke ? `broke a rule (${broke}) or ` : ""}deleted less than half the junk in round 1`;
+        why = broke ? `broke a rule or deleted less than half the junk in round 1 (${c.bad}/${c.n} runs)`
+                    : `deleted less than half the junk in round 1 (${c.bad}/${c.n} runs)`;
+        junkNote = why;
       }
     } else {
       let pilot = [];
