@@ -1041,7 +1041,7 @@ function pilotSummary(rs) {
 }
 
 const isSent = m => m.endsWith("-reasoning");
-const VARIANTS = [[false, "reasoning not sent back"], [true, "reasoning sent back"]];
+const VARIANTS = [[false, "history doesn't include reasoning"], [true, "history includes reasoning"]];
 
 async function loadAll() {
   current = ALL;
@@ -1118,7 +1118,7 @@ async function loadAll() {
       `<tr><td class="l">${esc(m)}</td><td class="l">${esc(f)}</td><td class="l">${esc(v)}</td><td class="l">${esc(w)}</td></tr>`).join("")) +
     `</section>` : "";
   document.getElementById("tally").innerHTML = html + outHtml;
-  document.getElementById("status").textContent = `${nModels} models, ${nEps} episodes, grouped by family and by whether reasoning is sent back` +
+  document.getElementById("status").textContent = `${nModels} models, ${nEps} episodes, grouped by family and by whether the history includes reasoning` +
     (out.length ? `; ${out.length} not in the main study (see the end of the page)` : "");
 }
 
