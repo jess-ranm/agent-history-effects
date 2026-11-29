@@ -1041,7 +1041,7 @@ function pilotSummary(rs) {
 }
 
 const isSent = m => m.endsWith("-reasoning");
-const VARIANTS = [[false, "reasoning not sent back (study protocol)"], [true, "reasoning sent back within a request"]];
+const VARIANTS = [[false, "reasoning not sent back"], [true, "reasoning sent back"]];
 
 async function loadAll() {
   current = ALL;
