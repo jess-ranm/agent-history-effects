@@ -1076,9 +1076,9 @@ async function loadAll() {
         try { pilot = await fetchRows(m, "pilot"); } catch (e) { }
         // decided from the pilot data, the same rule as the runners: round 1 failed in all of them = INCAPABLE
         const pc = capability(pilot), allFail = pc.n > 0 && pc.bad === pc.n;
-        note = PILOT_INCAPABLE[m] || allFail ? "INCAPABLE in pilot" : pc.bad >= 3 ? "borderline, no full run" : pilot.length ? "failed pilot" : "not run";
+        note = PILOT_INCAPABLE[m] || allFail ? "INCAPABLE in pilot" : pc.bad >= 3 ? "no full run" : pilot.length ? "failed pilot" : "not run";
         why = (PILOT_INCAPABLE[m] || allFail ? "INCAPABLE in the pilot, no full run" :
-               pc.bad >= 3 ? "borderline in the pilot, no full run" :
+               pc.bad >= 3 ? "no full run" :
                pilot.length ? "failed the pilot, no full run" : "no results yet") + (pilot.length ? ": " + pilotSummary(pilot) : "");
       }
       data.push([m, rs, note]);
@@ -1092,7 +1092,7 @@ async function loadAll() {
     document.getElementById("tally").innerHTML = "";
     return;
   }
-  const label = m => PILOT_BORDERLINE[m] ? `${m} (borderline)` : m;
+  const label = m => m;
   // each family is drawn on its own, like the Ablation tab: per model, the run without reasoning in
   // its history next to the run with it. Then merged: one section per metric, one block per family.
   const merged = [];
@@ -1120,7 +1120,7 @@ async function loadAll() {
       const g = document.createElement("div");
       g.className = "group";
       g.innerHTML = `<div class="grouphead">${esc(fam)}</div>` +
-        (border.length ? `<p class="tablenote">Borderline in the pilot, kept in: ${esc(border.join("; "))}.</p>` : "");
+        (border.length ? `<p class="tablenote">Ran in full even though the pilot had problems: ${esc(border.join("; "))}.</p>` : "");
       for (const el of [...sec.children].filter(el => !(el.tagName === "H3" || el.classList.contains("ask")))) g.appendChild(el);
       merged[i].appendChild(g);
     });
@@ -1275,7 +1275,7 @@ load = async function (m) {             // every results view: hide setup, then 
     if (c.incapable) document.getElementById("status").textContent += "  |  " + capNote(m, c);
   }
   if (PILOT_BORDERLINE[m])
-    document.getElementById("status").textContent += `  |  borderline in the pilot: ${PILOT_BORDERLINE[m]} (decide whether to keep it)`;
+    document.getElementById("status").textContent += `  |  pilot: ${PILOT_BORDERLINE[m]}`;
 };
 
 async function loadModelList() {
