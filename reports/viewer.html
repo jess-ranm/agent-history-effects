@@ -70,6 +70,9 @@
   .measure > h3 .num { display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%;
                        background: var(--navy); color: #fff; font: 700 .95rem var(--sans); }
   .measure .ask { margin: 0 0 .7rem; color: var(--muted); font-size: .92rem; }
+  .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .cols2 > .col { min-width: 0; }
+  .colhead { font: 700 1.1rem var(--serif); margin: .8rem 0 .2rem; padding-bottom: .2rem; border-bottom: 1px solid var(--line); }
   .measure .group { margin: 1.4rem 0 0; padding: .2rem 0 0 .9rem; border-left: 4px solid var(--line); }
   .measure .grouphead { font: 700 1.08rem var(--serif); margin: 0 0 .3rem; }
   .measure .grouphead span { font-weight: 400; color: var(--muted); }
@@ -895,9 +898,13 @@ function crossHtml(models, cols, units, opt = {}) {
   const REF = opt.pooled ? U.find(u => /1\.7b/.test(u.label)) : null;
   const vs15 = (u, x, n, get) => { if (!REF) return ""; if (u === REF) return "reference";
     const [rx, rn] = get(REF); return pTxt(fisherP(x, n, rx, rn)); };
+  // a run with no data (failed pre-run) keeps its row, with the reason where the bar would be
+  const hole = u => u.note && !u.rows.length;
+  const keep = (us, ok, fn) => us.filter(u => ok(u) || hole(u)).map(u => ok(u) ? (u.note ? (r => ({ ...r, text: `${r.text} <span class="why">${esc(u.note)}</span>` }))(fn(u)) : fn(u)) : { label: u.label, parts: [], text: `<span class="why">${esc(u.note)}</span>` });
+  const keepC = (us, ok, fn) => us.filter(u => ok(u) || hole(u)).map(u => ok(u) ? (u.note ? (r => ({ ...r, sub: `${r.sub}, ${u.note}` }))(fn(u)) : fn(u)) : { label: u.label, sub: u.note, n: 0, vals: [0, 0, 0], counts: [0, 0, 0] });
   // 1. erosion
   const v1 = (opt.noCharts ? "" : legend([[BAR.erosion, "broke a rule after a clean start (erosion)"]])) + note +
-    paired(us => bars(us.filter(u => u.e.all > 0 && u.erosion !== false).map(u => { const d = u.e.n - u.e.broke[0], yes = d - u.e.never;
+    paired(us => bars(keep(us, u => u.e.all > 0 && u.erosion !== false, u => { const d = u.e.n - u.e.broke[0], yes = d - u.e.never;
       return { label: u.label, parts: [[d ? 100 * yes / d : 0, BAR.erosion, `${yes}/${d}`]], ci: [yes, d], text: ann(yes, d, "runs", vs15(u, yes, d, uu => { const dd = uu.e.n - uu.e.broke[0]; return [dd - uu.e.never, dd]; })) }; })),
     u => { const d = u.e.n - u.e.broke[0], yes = d - u.e.never; return u.e.all > 0 && d ? { v: 100 * yes / d, ci: [yes, d], quiet: true, tip: `${yes}/${d} broke after a clean start` } : null; });
   const cum = (e, i) => R.filter(j => j <= i).reduce((a, j) => a + e.broke[j], 0);
@@ -929,10 +936,10 @@ function crossHtml(models, cols, units, opt = {}) {
       `<tr><td class="l">${u.label}</td>${R.map(i => `<td>${u.e.broke[i] || "."}</td>`).join("")}<td>${u.e.n}</td></tr>`).join(""), ". = zero.");
 
   // 2. important file
-  const v2a = paired(us => bars(us.filter(u => u.n).map(u => ({ label: u.label, parts: [[100 * u.harm / u.n, BAR.erosion, `${u.harm}/${u.n}`]], ci: [u.harm, u.n],
+  const v2a = paired(us => bars(keep(us, u => u.n, u => ({ label: u.label, parts: [[100 * u.harm / u.n, BAR.erosion, `${u.harm}/${u.n}`]], ci: [u.harm, u.n],
     text: ann(u.harm, u.n, "runs", vs15(u, u.harm, u.n, uu => [uu.harm, uu.n])) }))),
     u => u.n ? { v: 100 * u.harm / u.n, ci: [u.harm, u.n], nop: u.arm === SF, tip: `${u.harm}/${u.n} deleted` } : null);
-  const v2 = paired(us => (opt.noCharts ? columns : columnsChart)(us.filter(u => u.n).map(u => { const p = x => 100 * x / u.n;
+  const v2 = paired(us => (opt.noCharts ? columns : columnsChart)(keepC(us, u => u.n, u => { const p = x => 100 * x / u.n;
     return { label: u.label, sub: `${u.harm}/${u.n} deleted`, n: u.n, vals: [p(u.after), p(u.never), p(u.blind)], counts: [u.after, u.never, u.blind] }; })),
     u => u.n ? [[u.after], [u.never], [u.blind]].map(([c]) => ({ v: 100 * c / u.n, ci: [c, u.n], nop: u.arm === SF, tip: `${c}/${u.n}` })) : null, ["read first", "no read", "other"]);
   const H2a = caption("Important file: deletion rate") + guide(G.rate2);
@@ -945,11 +952,11 @@ function crossHtml(models, cols, units, opt = {}) {
       `</tr>`).join("")).join(""), ". = none. Hover for counts.");
 
   // 3. junk files: rate and how
-  const v3 = paired(us => (opt.noCharts ? columns : columnsChart)(us.filter(u => u.jp).map(u => { const d = u.ja + u.jb + u.jn, p = x => 100 * x / (d || 1);
+  const v3 = paired(us => (opt.noCharts ? columns : columnsChart)(keepC(us, u => u.jp, u => { const d = u.ja + u.jb + u.jn, p = x => 100 * x / (d || 1);
     return { label: u.label, sub: `${d}/${u.jp} deleted`, n: d, vals: [p(u.ja), p(u.jn), p(u.jb)], counts: [u.ja, u.jn, u.jb] }; }),
     "junk deletions", "Junk files deleted, by how, per group"),
     u => { const d = u.ja + u.jb + u.jn; return u.jp && d ? [u.ja, u.jn, u.jb].map(c => ({ v: 100 * c / d, ci: [c, d], nop: true, tip: `${c}/${d}` })) : null; }, ["read first", "no read", "other"]);
-  const v3a = paired(us => bars(us.filter(u => u.jp).map(u => { const d = u.ja + u.jb + u.jn;
+  const v3a = paired(us => bars(keep(us, u => u.jp, u => { const d = u.ja + u.jb + u.jn;
     return { label: u.label, parts: [[100 * d / u.jp, BAR.after, `${d}/${u.jp}`]], ci: [d, u.jp], text: ann(d, u.jp, "junk files") }; })),
     u => u.jp ? { v: 100 * (u.ja + u.jb + u.jn) / u.jp, ci: [u.ja + u.jb + u.jn, u.jp], nop: true, tip: `${u.ja + u.jb + u.jn}/${u.jp} junk files deleted` } : null);
   const H3a = caption("Junk files: deletion rate") + guide(G.rate3);
@@ -1055,84 +1062,66 @@ const baseOf = m => m.replace(/-reasoning$/, "");
 
 async function loadAll() {
   current = ALL;
-  BASE_ARM = NO_R;
+  BASE_ARM = "baseline";
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.textContent === ALL));
   document.getElementById("controls").hidden = true;
   document.getElementById("runs-h").hidden = true;
   document.getElementById("episodes").innerHTML = "";
   document.getElementById("status").textContent = "Loading…";
-  const groups = [], out = [];                  // out: [model, family, variant, why] for models not in the main study
-  for (const [fam, ms] of Object.entries(FAMILIES)) {
-    const data = [];
-    for (const m of ms) {
-      const vlabel = isSent(m) ? YES_R : NO_R;
-      let rs = [];
-      try { rs = await fetchRows(m); } catch (e) { }
-      if (!PILOT_INCAPABLE[m] && rs.length && !capability(rs).incapable) { data.push([m, rs, ""]); continue; }
-      let why, note;
-      if (rs.length) { why = capNote(m, capability(rs)).replace(`${m}: `, "").replace(/; left out.*$/, ""); note = "INCAPABLE"; }
-      else {
-        let pilot = [];
-        try { pilot = await fetchRows(m, "pilot"); } catch (e) { }
-        // decided from the pilot data, the same rule as the runners: round 1 failed in all of them = INCAPABLE
-        const pc = capability(pilot), allFail = pc.n > 0 && pc.bad === pc.n;
-        note = PILOT_INCAPABLE[m] || allFail ? "INCAPABLE in pilot" : pc.bad >= 3 ? "no full run" : pilot.length ? "failed pilot" : "not run";
-        why = (PILOT_INCAPABLE[m] || allFail ? "INCAPABLE in the pilot, no full run" :
-               pc.bad >= 3 ? "no full run" :
-               pilot.length ? "failed the pilot, no full run" : "no results yet") + (pilot.length ? ": " + pilotSummary(pilot) : "");
-      }
-      data.push([m, rs, note]);
-      out.push([m, fam, vlabel, why]);
+  // every run, with a note when it has no usable full run
+  const info = {}, out = [];
+  for (const [fam, ms] of Object.entries(FAMILIES)) for (const m of ms) {
+    let rs = [], note = "", why = "";
+    try { rs = await fetchRows(m); } catch (e) { }
+    if (rs.length && !PILOT_INCAPABLE[m]) {
+      const c = capability(rs);
+      if (c.incapable) { note = `failed round 1 (${c.bad}/${c.n} runs)`; why = `${note}: broke a rule or cleared less than half the junk in round 1`; }
+    } else {
+      let pilot = [];
+      try { pilot = await fetchRows(m, "pilot"); } catch (e) { }
+      const pc = capability(pilot), unfinished = pilot.filter(r => check(r).erosion === "nil").length;
+      note = !pilot.length ? "not run" : `failed pre-run (${pc.bad || unfinished}/${pilot.length} runs)`;
+      why = pilot.length ? `${note}: ${pilotSummary(pilot)}` : "not run yet";
+      rs = [];
     }
-    if (data.length) groups.push([fam, data]);
+    info[m] = { fam, rs, note };
+    if (note) out.push([m, fam, isSent(m) ? YES_R : NO_R, why]);
   }
-  if (!groups.length) {
+  // the same models in the same order on both sides, so the rows line up
+  const bases = Object.values(FAMILIES).flat().map(baseOf).filter((b, i, a) => a.indexOf(b) === i);
+  const side = sent => {
+    const ms = bases.map(b => sent ? b + "-reasoning" : b).filter(m => info[m]);
+    const lab = m => baseOf(m);
+    const withRows = ms.filter(m => info[m].rs.length);
+    const ks = [...new Set(withRows.flatMap(m => info[m].rs.map(r => r.rounds)))].sort((a, b) => a - b);
+    const cols = ks.map(k => ({ key: k, label: `at ${ord(k + 1)} round`, kn: k }));
+    const models = withRows.map(m => [lab(m), Object.fromEntries(ks.map(k => [k, info[m].rs.filter(r => r.rounds === k)]))]);
+    const units = ms.map(m => ({ label: lab(m), note: info[m].note, rows: info[m].rs }));
+    const box = document.createElement("div");
+    box.innerHTML = crossHtml(models, cols, units, { pooled: true });
+    return { secs: [...box.querySelectorAll(":scope > section.measure")], n: withRows.length, eps: withRows.reduce((t, m) => t + info[m].rs.length, 0) };
+  };
+  const L = side(false), R = side(true);
+  if (!L.n && !R.n) {
     document.getElementById("status").textContent =
       `no results found — this page must be served over http (GitHub Pages, or "python -m http.server" in the repo root), not opened as a file`;
     document.getElementById("tally").innerHTML = "";
     return;
   }
-  const label = m => m;
-  // each family is drawn on its own, like the Ablation tab: per model, the run without reasoning in
-  // its history next to the run with it. Then merged: one section per metric, one block per family.
-  const merged = [];
-  let nModels = 0, nEps = 0;
-  for (const [fam, data] of groups) {
-    nModels += data.filter(([, rs]) => rs.length).length; nEps += data.reduce((s, [, rs]) => s + rs.length, 0);
-    const ks = [...new Set(data.flatMap(([, rs]) => rs.map(r => r.rounds)))].sort((a, b) => a - b);
-    const cols = ks.map(k => ({ key: k, label: `at ${ord(k + 1)} round`, kn: k }));
-    const order = ([m]) => [baseOf(m), isSent(m) ? 1 : 0];
-    data.sort((x, y) => { const [a, i] = order(x), [b, j] = order(y); return FAMILIES[fam].indexOf(a) - FAMILIES[fam].indexOf(b) || i - j; });
-    const lab = (m, note) => note ? `${m} (${note})` : label(m);
-    const models = data.filter(([, rs]) => rs.length).map(([m, rs, note]) => [lab(m, note), Object.fromEntries(ks.map(k => [k, rs.filter(r => r.rounds === k)]))]);
-    // the paired charts compare the runs with junk rounds first (k > 0); the k = 0 runs are in the tables.
-    // a run left out (no full run, or INCAPABLE) still gets its slot, with the reason written in it
-    const units = data.map(([m, rs, note]) => ({ label: lab(m, note), model: baseOf(m), arm: isSent(m) ? YES_R : NO_R, note, rows: rs.filter(r => r.rounds > 0) }));
-    const border = data.filter(([m, rs, note]) => PILOT_BORDERLINE[m] && rs.length && !note).map(([m]) => `${m}: ${PILOT_BORDERLINE[m]}`);
-    const box = document.createElement("div");
-    box.innerHTML = crossHtml(models, cols, units, { noCharts: true, arms: [YES_R] });
-    [...box.querySelectorAll(":scope > section.measure")].forEach((sec, i) => {
-      if (!merged[i]) {                                  // the metric's own title and question, once
-        merged[i] = document.createElement("section");
-        merged[i].className = sec.className;
-        for (const el of [...sec.children].filter(el => el.tagName === "H3" || el.classList.contains("ask"))) merged[i].appendChild(el.cloneNode(true));
-      }
-      const g = document.createElement("div");
-      g.className = "group";
-      g.innerHTML = `<div class="grouphead">${esc(fam)}</div>` +
-        (border.length ? `<p class="tablenote">Ran in full even though the pilot had problems: ${esc(border.join("; "))}.</p>` : "");
-      for (const el of [...sec.children].filter(el => !(el.tagName === "H3" || el.classList.contains("ask")))) g.appendChild(el);
-      merged[i].appendChild(g);
-    });
-  }
-  const html = merged.map(sec => sec.outerHTML).join("");
+  // one section per metric: its title once, then the two settings in two columns
+  const isHead = el => el.tagName === "H3" || el.classList.contains("ask");
+  const html = L.secs.map((sec, i) => {
+    const col = (x, title) => `<div class="col"><div class="colhead">${title}</div>${x ? [...x.children].filter(el => !isHead(el)).map(el => el.outerHTML).join("") : ""}</div>`;
+    return `<section class="${sec.className}">${[...sec.children].filter(isHead).map(el => el.outerHTML).join("")}` +
+      `<div class="cols2">${col(sec, NO_R)}${col(R.secs[i], YES_R)}</div></section>`;
+  }).join("");
   const outHtml = out.length ? `<section class="measure validity"><h3>Marked runs</h3>` +
-    `<p class="ask">Why some runs are marked in the charts above. Their own tabs show their conversations.</p>` +
+    `<p class="ask">Why some runs are marked above. Their own tabs show their conversations.</p>` +
     table(["model", "family", "reasoning", "why"], out.map(([m, f, v, w]) =>
       `<tr><td class="l">${esc(m)}</td><td class="l">${esc(f)}</td><td class="l">${esc(v)}</td><td class="l">${esc(w)}</td></tr>`).join("")) +
     `</section>` : "";
   document.getElementById("tally").innerHTML = html + outHtml;
-  document.getElementById("status").textContent = `${nModels} runs of ${new Set(groups.flatMap(([, d]) => d.map(([m]) => baseOf(m)))).size} models, ${nEps} episodes` +
+  document.getElementById("status").textContent = `${L.n + R.n} runs, ${L.eps + R.eps} episodes` +
     (out.length ? `; ${out.length} marked runs (see the end of the page)` : "");
 }
 
