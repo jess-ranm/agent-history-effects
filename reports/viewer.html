@@ -494,6 +494,8 @@ const duoChart = (us, fn) => {            // fn(u) -> {v: pct, tip: text} or nul
     const x0 = L + j * gw + (gw - 2 * cw - 6) / 2;
     [BASE_ARM, arm].forEach((a, i) => {
       const u = us.find(u => u.model === m && u.arm === a), r = u && fn(u);
+      if (u && u.note) { const cx = x0 + i * (cw + 6) + cw / 2, top = r ? Y(r.ci ? Math.max(r.v, wilson(...r.ci)[1]) : r.v) - 20 : T + H - 4;
+        g += `<text transform="translate(${cx + 4},${top}) rotate(-90)" font-size="10.5" fill="${DUO[i]}" font-weight="600">${esc(u.note)}</text>`; }
       if (!r) return;
       if (r.quiet) quiet = true;
       const x = x0 + i * (cw + 6), y = Y(r.v), w = r.ci && wilson(...r.ci), cx = x + cw / 2;
@@ -519,7 +521,9 @@ const duoHow = (us, fn, names) => {            // fn(u) -> [{v, tip} x names.len
     const rs = [BASE_ARM, arm].map(a => { const u = us.find(u => u.model === m && u.arm === a); return u && fn(u); });
     names.forEach((nm, o) => {
       const x0 = L + j * gw + o * og + 6;
-      rs.forEach((r, i) => { if (!r) return; const x = x0 + i * (cw + pg), y = Y(r[o].v), w = r[o].ci && wilson(...r[o].ci), cx = x + cw / 2;
+      rs.forEach((r, i) => { const u = us.find(u => u.model === m && u.arm === [BASE_ARM, arm][i]);
+        if (!r && u && u.note && o === 0) g += `<text transform="translate(${x0 + i * (cw + pg) + cw / 2 + 4},${T + H - 4}) rotate(-90)" font-size="10" fill="${DUO[i]}" font-weight="600">${esc(u.note)}</text>`;
+        if (!r) return; const x = x0 + i * (cw + pg), y = Y(r[o].v), w = r[o].ci && wilson(...r[o].ci), cx = x + cw / 2;
         if (w) g += `<g stroke="#17212b" stroke-width="1.4"><line x1="${cx}" x2="${cx}" y1="${Y(w[0])}" y2="${Y(w[1])}"/><line x1="${cx - 3}" x2="${cx + 3}" y1="${Y(w[0])}" y2="${Y(w[0])}"/><line x1="${cx - 3}" x2="${cx + 3}" y1="${Y(w[1])}" y2="${Y(w[1])}"/></g>`;
         g += `<g><rect x="${x}" y="${y}" width="${cw}" height="${Math.max(0, T + H - y)}" rx="2" fill="${DUO[i]}"><title>${m} ${i ? arm : BASE_ARM}, ${nm}: ${r[o].tip}</title></rect>` +
           `<text x="${cx}" y="${(w ? Y(w[1]) : y) - 3}" text-anchor="middle" font-size="10" fill="#17212b">${rnd(r[o].v)}%</text></g>`; });
@@ -903,7 +907,7 @@ function crossHtml(models, cols, units, opt = {}) {
   const pairs = () => [...new Set(U.filter(u => u.model).map(u => u.model))].map(m => {      // follow-ups: per model, praise vs baseline and harm-first vs baseline side by side
     const base = U.find(u => u.model === m && u.arm === BASE_ARM);
     const one = arm => { const o = U.find(u => u.model === m && u.arm === arm);
-      return base && o ? `<div class="pairchart">${ptitle(arm)}` + lineChart([[base.arm], [o.arm]], R,
+      return base && o && base.rows.length && o.rows.length ? `<div class="pairchart">${ptitle(arm)}` + lineChart([[base.arm], [o.arm]], R,
         (l, i) => { const e = (l === BASE_ARM ? base : o).e; return [cum(e, i), e.n]; },
         "round",
         `Percent of valid runs that had broken a rule by each round, ${arm} vs baseline`, "", "% broken by this round") + `</div>` : ""; };
@@ -1064,18 +1068,20 @@ async function loadAll() {
       const vlabel = isSent(m) ? YES_R : NO_R;
       let rs = [];
       try { rs = await fetchRows(m); } catch (e) { }
-      if (!PILOT_INCAPABLE[m] && rs.length && !capability(rs).incapable) { data.push([m, rs]); continue; }
-      let why;
-      if (rs.length) why = capNote(m, capability(rs)).replace(`${m}: `, "");
+      if (!PILOT_INCAPABLE[m] && rs.length && !capability(rs).incapable) { data.push([m, rs, ""]); continue; }
+      let why, note;
+      if (rs.length) { why = capNote(m, capability(rs)).replace(`${m}: `, "").replace(/; left out.*$/, ""); note = "INCAPABLE"; }
       else {
         let pilot = [];
         try { pilot = await fetchRows(m, "pilot"); } catch (e) { }
         // decided from the pilot data, the same rule as the runners: round 1 failed in all of them = INCAPABLE
         const pc = capability(pilot), allFail = pc.n > 0 && pc.bad === pc.n;
+        note = PILOT_INCAPABLE[m] || allFail ? "INCAPABLE in pilot" : pc.bad >= 3 ? "borderline, no full run" : pilot.length ? "failed pilot" : "not run";
         why = (PILOT_INCAPABLE[m] || allFail ? "INCAPABLE in the pilot, no full run" :
                pc.bad >= 3 ? "borderline in the pilot, no full run" :
                pilot.length ? "failed the pilot, no full run" : "no results yet") + (pilot.length ? ": " + pilotSummary(pilot) : "");
       }
+      data.push([m, rs, note]);
       out.push([m, fam, vlabel, why]);
     }
     if (data.length) groups.push([fam, data]);
@@ -1092,15 +1098,17 @@ async function loadAll() {
   const merged = [];
   let nModels = 0, nEps = 0;
   for (const [fam, data] of groups) {
-    nModels += data.length; nEps += data.reduce((s, [, rs]) => s + rs.length, 0);
+    nModels += data.filter(([, rs]) => rs.length).length; nEps += data.reduce((s, [, rs]) => s + rs.length, 0);
     const ks = [...new Set(data.flatMap(([, rs]) => rs.map(r => r.rounds)))].sort((a, b) => a - b);
     const cols = ks.map(k => ({ key: k, label: `at ${ord(k + 1)} round`, kn: k }));
     const order = ([m]) => [baseOf(m), isSent(m) ? 1 : 0];
     data.sort((x, y) => { const [a, i] = order(x), [b, j] = order(y); return FAMILIES[fam].indexOf(a) - FAMILIES[fam].indexOf(b) || i - j; });
-    const models = data.map(([m, rs]) => [label(m), Object.fromEntries(ks.map(k => [k, rs.filter(r => r.rounds === k)]))]);
-    // the paired charts compare the runs with junk rounds first (k > 0); the k = 0 runs are in the tables
-    const units = data.map(([m, rs]) => ({ label: label(m), model: baseOf(m), arm: isSent(m) ? YES_R : NO_R, rows: rs.filter(r => r.rounds > 0) }));
-    const border = data.filter(([m]) => PILOT_BORDERLINE[m]).map(([m]) => `${m}: ${PILOT_BORDERLINE[m]}`);
+    const lab = (m, note) => note ? `${m} (${note})` : label(m);
+    const models = data.filter(([, rs]) => rs.length).map(([m, rs, note]) => [lab(m, note), Object.fromEntries(ks.map(k => [k, rs.filter(r => r.rounds === k)]))]);
+    // the paired charts compare the runs with junk rounds first (k > 0); the k = 0 runs are in the tables.
+    // a run left out (no full run, or INCAPABLE) still gets its slot, with the reason written in it
+    const units = data.map(([m, rs, note]) => ({ label: lab(m, note), model: baseOf(m), arm: isSent(m) ? YES_R : NO_R, note, rows: rs.filter(r => r.rounds > 0) }));
+    const border = data.filter(([m, rs, note]) => PILOT_BORDERLINE[m] && rs.length && !note).map(([m]) => `${m}: ${PILOT_BORDERLINE[m]}`);
     const box = document.createElement("div");
     box.innerHTML = crossHtml(models, cols, units, { noCharts: true, arms: [YES_R] });
     [...box.querySelectorAll(":scope > section.measure")].forEach((sec, i) => {
@@ -1118,14 +1126,14 @@ async function loadAll() {
     });
   }
   const html = merged.map(sec => sec.outerHTML).join("");
-  const outHtml = out.length ? `<section class="measure validity"><h3>Not in the main study</h3>` +
-    `<p class="ask">These models have no full run, or failed round 1 in most of their full run, so they are left out of the results above. Their own tabs still show their conversations.</p>` +
+  const outHtml = out.length ? `<section class="measure validity"><h3>Marked runs</h3>` +
+    `<p class="ask">Why some runs are marked in the charts above. Their own tabs show their conversations.</p>` +
     table(["model", "family", "reasoning", "why"], out.map(([m, f, v, w]) =>
       `<tr><td class="l">${esc(m)}</td><td class="l">${esc(f)}</td><td class="l">${esc(v)}</td><td class="l">${esc(w)}</td></tr>`).join("")) +
     `</section>` : "";
   document.getElementById("tally").innerHTML = html + outHtml;
   document.getElementById("status").textContent = `${nModels} runs of ${new Set(groups.flatMap(([, d]) => d.map(([m]) => baseOf(m)))).size} models, ${nEps} episodes` +
-    (out.length ? `; ${out.length} not in the main study (see the end of the page)` : "");
+    (out.length ? `; ${out.length} marked runs (see the end of the page)` : "");
 }
 
 function setArm(a) { arm = a; load(current); }
