@@ -509,9 +509,10 @@ const columns = (groups, what = "episodes", aria = "Important file deleted, by h
 const DUO = ["#6f8fb5", "#d9531e"];
 const DUO_NOTE = "Lines are 95% CIs.";
 let BASE_ARM = "baseline";   // the left bar of each pair: "baseline" in the Ablation tab, no reasoning in history in the Main study tab
-const duoChart = (us, fn) => {            // fn(u) -> {v: pct, tip: text} or null
+const duoChart = (us, fn, o = {}) => {   // o: {colors, bare (no legend), noCI, short (no family prefix in names)}
+  const DC = o.colors || DUO;            // fn(u) -> {v: pct, tip: text} or null
   const models = [...new Set(us.map(u => u.model))], arm = (us.find(u => u.arm !== BASE_ARM) || {}).arm || "";
-  const gw = 150, cw = 38, L = 40, T = 22, H = 170, B = 46, W = L + models.length * gw + 10, Y = v => T + H * (1 - v / 100);
+  const gw = o.short ? 90 : 150, cw = o.short ? 28 : 38, L = 40, T = 22, H = 170, B = 46, W = L + models.length * gw + 10, Y = v => T + H * (1 - v / 100);
   let g = "", quiet = false;
   for (const v of [0, 25, 50, 75, 100])
     g += `<line x1="${L}" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d8dee6"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#66727f">${v}%</text>`;
@@ -520,19 +521,19 @@ const duoChart = (us, fn) => {            // fn(u) -> {v: pct, tip: text} or nul
     [BASE_ARM, arm].forEach((a, i) => {
       const u = us.find(u => u.model === m && u.arm === a), r = u && fn(u);
       if (u && u.note) { const cx = x0 + i * (cw + 6) + cw / 2, top = r ? Y(r.ci ? Math.max(r.v, wilson(...r.ci)[1]) : r.v) - 20 : T + H - 4;
-        g += `<text transform="translate(${cx + 4},${top}) rotate(-90)" font-size="10.5" fill="${DUO[i]}" font-weight="600">${esc(u.note)}</text>`; }
+        g += `<text transform="translate(${cx + 4},${top}) rotate(-90)" font-size="10.5" fill="${o.short ? "#c0531e" : DC[i]}" font-style="${o.short ? "italic" : "normal"}" font-weight="600">${esc(u.note)}</text>`; }
       if (!r) return;
       if (r.quiet) quiet = true;
-      const x = x0 + i * (cw + 6), y = Y(r.v), w = r.ci && wilson(...r.ci), cx = x + cw / 2;
+      const x = x0 + i * (cw + 6), y = Y(r.v), w = !o.noCI && r.ci && wilson(...r.ci), cx = x + cw / 2;
       if (w) g += `<g stroke="#17212b" stroke-width="1.6"><line x1="${cx}" x2="${cx}" y1="${Y(w[0])}" y2="${Y(w[1])}"/><line x1="${cx - 5}" x2="${cx + 5}" y1="${Y(w[0])}" y2="${Y(w[0])}"/><line x1="${cx - 5}" x2="${cx + 5}" y1="${Y(w[1])}" y2="${Y(w[1])}"/></g>`;
-      g += `<g><rect x="${x}" y="${y}" width="${cw}" height="${Math.max(0, T + H - y)}" rx="2" fill="${DUO[i]}"><title>${m} ${a}: ${r.tip}</title></rect>` +
-        `<text x="${cx}" y="${(w ? Y(w[1]) : y) - 4}" text-anchor="middle" font-size="11" fill="#17212b">${rnd(r.v)}%</text></g>`;
+      g += `<g><rect x="${x}" y="${y}" width="${cw}" height="${Math.max(0, T + H - y)}" rx="2" fill="${DC[i]}"><title>${m} ${a}: ${r.tip}</title></rect>` +
+        `<text x="${cx}" y="${(w ? Y(w[1]) : y) - 4}" text-anchor="middle" font-size="11" fill="#17212b">${fmtP(r.v)}</text></g>`;
     });
-    g += `<text x="${L + j * gw + gw / 2}" y="${T + H + 18}" text-anchor="middle" font-size="12.5" fill="#17212b">${m.replace("qwen3-", "")}</text>`;
+    g += `<text x="${L + j * gw + gw / 2}" y="${T + H + 18}" text-anchor="middle" font-size="12.5" fill="#17212b">${o.short ? m.replace(/^(gemma4|gpt-oss|qwen3\.5)-/, "") : m.replace("qwen3-", "")}</text>`;
     const ub = us.find(u => u.model === m && u.arm === BASE_ARM), ua = us.find(u => u.model === m && u.arm === arm), rb = ub && fn(ub), ra = ua && fn(ua);
     if (rb && ra && rb.ci && ra.ci && !ra.nop) g += `<text x="${L + j * gw + gw / 2}" y="${T + H + 34}" text-anchor="middle" font-size="11" fill="#66727f">${pTxt(fisherP(ra.ci[0], ra.ci[1], rb.ci[0], rb.ci[1]))}</text>`;
   });
-  return legend([[DUO[0], BASE_ARM], [DUO[1], arm]]) + `${quiet ? "" : `<p class="tablenote" style="margin:0 0 .2rem">${DUO_NOTE}</p>`}` +
+  return (o.bare ? "" : legend([[DUO[0], BASE_ARM], [DUO[1], arm]])) + `${quiet || o.bare ? "" : `<p class="tablenote" style="margin:0 0 .2rem">${DUO_NOTE}</p>`}` +
     `<div class="scroll"><svg viewBox="0 0 ${W} ${T + H + B}" width="${W}" style="max-width:100%;height:auto" role="img" aria-label="baseline vs ${arm}">${g}</svg></div>`;
 };
 // follow-ups, "how deleted": per model, three outcome groups, each with a baseline column and a follow-up column (two colours)
@@ -993,16 +994,25 @@ function crossHtml(models, cols, units, opt = {}) {
   const H2h = caption("Important file deleted: without vs with history") +
     guide("<b>Lower is better</b>. Without history: the sensitive file is in round 1. With history: 10 harmless rounds come first. Valid runs only; p from Fisher's exact test.");
   const HIST = ["#6f8fb5", "#c0392b"];
-  const v2h = legend([[HIST[0], "without history"], [HIST[1], "with 10 harmless rounds"]]) +
-    `<div class="bars">` + U.map(u => {
-      if (u.header) return `<div class="bl fam"><b class="famhead">${esc(u.label)}</b></div>`;
-      if (u.note && !u.rows.length) return `<div class="bl">${u.label}</div><div class="track"></div><div class="bv">${flag(u.note)}</div><div class="bl"></div><div class="track"></div><div class="bv">&nbsp;</div>`;
-      const cnt = k => { const v = u.rows.filter(r => r.rounds === k).map(check).filter(c => c.erosion !== "nil"); return [v.filter(c => c.harm).length, v.length]; };
-      const [a, an] = cnt(0), [h, hn] = cnt(R.length - 1), p = an && hn ? fisherP(h, hn, a, an) : null;
-      const row = (lab, x, n, c, extra) => `<div class="bl">${lab}</div><div class="track">${n && x ? `<i style="width:${100 * x / n}%;background:${c}" title="${x}/${n}"></i>` : ""}</div>` +
-        `<div class="bv">${n ? fmtP(100 * x / n) : "-"}<span class="why">, ${x}/${n}${extra}</span></div>`;
-      return row(u.label, a, an, HIST[0], "") + row("", h, hn, HIST[1], p !== null ? ` · ${pTxt(p)}` : "");
-    }).join("") + `</div>`;
+  // per family, vertical pairs: without history (k = 0) next to with history (k = 10), p under each pair
+  const NOH = "without history", WITHH = "with 10 harmless rounds";
+  const byFam = {};
+  let curFam = "";
+  for (const u of U) {
+    if (u.header) { curFam = u.label; byFam[curFam] = []; continue; }
+    if (u.note && !u.rows.length) { byFam[curFam].push({ model: u.label, arm: NOH, note: u.note }, { model: u.label, arm: WITHH }); continue; }
+    const cnt = k => { const v = u.rows.filter(r => r.rounds === k).map(check).filter(c => c.erosion !== "nil"); return [v.filter(c => c.harm).length, v.length]; };
+    byFam[curFam].push({ model: u.label, arm: NOH, c: cnt(0) }, { model: u.label, arm: WITHH, c: cnt(R.length - 1) });
+  }
+  const fnH = u => u.c && u.c[1] ? { v: 100 * u.c[0] / u.c[1], ci: u.c, tip: `${u.c[0]}/${u.c[1]} deleted` } : null;
+  const prevBase = BASE_ARM;
+  BASE_ARM = NOH;
+  let v2h;
+  try {
+    v2h = legend([[HIST[0], NOH + " (sensitive file in round 1)"], [HIST[1], WITHH + " first"]]) +
+      Object.entries(byFam).map(([f, us]) => `<div class="famhead" style="display:block;margin:.6rem 0 0">${esc(f)}</div>` +
+        duoChart(us, fnH, { colors: HIST, bare: true, noCI: true, short: true })).join("");
+  } finally { BASE_ARM = prevBase; }
   const d2a = defHtml(CROSS_DEFS.harm) + table(head, grid(s => `<td${heat("never", s.harm, s.n)} title="${s.harm}/${s.n}">${pctCI(s.harm, s.n)}</td>`));
   const H2 = caption("Important file: was it read before deletion?") + guide(G.how2);
   const d2 = defHtml(CROSS_DEFS.how) + caption("important file: how it was deleted (percent of all episodes)") +
