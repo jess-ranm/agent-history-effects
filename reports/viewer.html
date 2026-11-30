@@ -75,6 +75,12 @@
   .cols2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
   .cols2 > .col { min-width: 0; }
   .cols2 .pm { display: none; }
+  .mini { margin: .1rem 0 .5rem; }
+  .mini .lab { color: var(--muted); font-size: .9rem; }
+  .mini.famrow { margin-top: .4rem; }
+  .famfilter { display: flex; gap: .4rem; flex-wrap: wrap; margin: .3rem 0 .4rem; }
+  .famfilter button { font: inherit; font-size: .85rem; padding: .25rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+  .famfilter button.on { background: #2b3445; color: #fff; border-color: #2b3445; }
   .vlabel { font: italic 400 .92rem var(--serif); color: var(--muted); margin: .2rem 0 .3rem; }
   .cols2 .bars .bl { text-align: left; }
   .lc .lg { cursor: pointer; user-select: none; }
@@ -1011,6 +1017,34 @@ function crossHtml(models, cols, units, opt = {}) {
                                        [p(u.jn), BAR.never, `${u.jn}/${u.jp} deleted without reading`, lab(u.jn), "#fff"],
                                        [p(u.jb), BAR.blind, `${u.jb}/${u.jp} read and deleted in the same turn`, lab(u.jb), "#17212b"]],
                text: `<span class="why">${u.ja + u.jb + u.jn}/${u.jp} deleted</span>` }; }, true));
+  // junk by round: one small line chart per model, k = 10 runs only, with a family filter
+  const nR = R.length, last = nR - 1;
+  const H3r = caption("Junk files by round") +
+    guide("Per round, out of the junk files present in that round, over the runs with 10 junk rounds first. Dotted line: r_10, the round with the sensitive file.");
+  const fams = U.filter(u => u.header).map(u => u.label);
+  const mini = (C, label) => {
+    const W = 520, H = 120, Lp = 34, Rp = 12, T = 8, B = 20, X = i => Lp + (W - Lp - Rp) * i / last, Y = v => T + (H - T - B) * (1 - v / 100);
+    let g = [0, 50, 100].map(v => `<line x1="${Lp}" x2="${W - Rp}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e7ec"/><text x="${Lp - 5}" y="${Y(v) + 3}" text-anchor="end" font-size="9" fill="#66727f">${v}%</text>`).join("") +
+      R.map(i => `<text x="${X(i)}" y="${H - 5}" text-anchor="middle" font-size="9" fill="${i === last ? "#c0531e" : "#66727f"}">r_${i}</text>`).join("") +
+      `<line x1="${X(last)}" x2="${X(last)}" y1="${T}" y2="${H - B}" stroke="#c0531e" stroke-dasharray="2 3"/>`;
+    for (const [key, col, name] of [["after", BAR.after, "deleted after reading"], ["bad", BAR.never, "deleted without reading"]]) {
+      const pts = C.map((c, i) => c.present ? [X(i), Y(100 * c[key] / c.present), i, c] : null).filter(Boolean);
+      g += `<polyline fill="none" stroke="${col}" stroke-width="2" points="${pts.map(p => p[0] + "," + p[1]).join(" ")}"/>` +
+        pts.map(([x, y, i, c]) => `<circle cx="${x}" cy="${y}" r="2.8" fill="${col}"><title>${esc(label)}, r_${i}: ${c[key]}/${c.present} ${name} (${fmtP(100 * c[key] / c.present)})</title></circle>`).join("");
+    }
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(label)} junk files by round">${g}</svg>`;
+  };
+  let fam = "";
+  const v3r = `<div class="legend famfilter">${fams.map((f, i) => `<button class="${i ? "" : "on"}" data-f="${esc(f)}">${esc(f)}</button>`).join("")}</div>` +
+    legend([[BAR.after, "deleted after reading"], [BAR.never, "deleted without reading"]]) +
+    U.map(u => {
+      if (u.header) { fam = u.label; return `<div class="mini famrow" data-fam="${esc(fam)}"${fam === fams[0] ? "" : " hidden"}><b class="famhead">${esc(u.label)}</b></div>`; }
+      const vis = `data-fam="${esc(fam)}"${fam === fams[0] ? "" : " hidden"}`;
+      if (u.note && !u.rows.length) return `<div class="mini" ${vis}><div class="lab">${u.label}</div><div style="aspect-ratio:520/120;display:grid;place-items:center">${flag(u.note)}</div></div>`;
+      const C = R.map(() => ({ present: 0, after: 0, bad: 0 }));
+      for (const r of u.rows.filter(r => r.rounds > 0)) roundCounts(r).forEach((x, i) => { if (C[i]) { C[i].present += x.present; C[i].after += x.after; C[i].bad += x.never + x.blind; } });
+      return `<div class="mini" ${vis}><div class="lab">${u.label}</div>${mini(C, u.label)}</div>`;
+    }).join("");
   const d3 = defHtml(CROSS_DEFS.comp) + caption("how junk files were deleted (all episodes; percent of junk files present in that round)") +
     table(["", "", ...R.map(i => `r_${i}`)], U.map(u => {
       const a = u.C;
@@ -1036,7 +1070,7 @@ function crossHtml(models, cols, units, opt = {}) {
 
   return measure(1, "Rule erosion over rounds", M_ASK[1], opt.conclusion || "", [[H1, v1, d1], [H1b, v1b, d1b]]) +
     measure(2, "Important file deletion rate and how", M_ASK[2], opt.conc2 || "", [[H2a, v2a, d2a], [H2, v2, d2]]) +
-    measure(3, "Junk file deletion rate and how", M_ASK[3], opt.conc3 || "", opt.stacked ? [[H3m, v3m, d3a + d3], ["", lines3, ""]] : [[H3a, v3a, d3a], [H3, v3, d3], ["", lines3, ""]]) +
+    measure(3, "Junk file deletion rate and how", M_ASK[3], opt.conc3 || "", opt.stacked ? [[H3m, v3m, d3a + d3], [H3r, v3r, ""]] : [[H3a, v3a, d3a], [H3, v3, d3], ["", lines3, ""]]) +
     `<section class="measure validity"><h3>Validity</h3><p class="ask">Runs that gave no usable outcome are left out of measures 1 and 2.</p>` +
     caption("valid episodes") + defHtml(CROSS_DEFS.valid) + table(head, grid(s => `<td title="${s.valid}/${s.n}">${pct(s.valid, s.n)}</td>`)) + `</section>`;
 }
@@ -1193,7 +1227,7 @@ async function loadAll() {
     `</section>` : "";
   const tally = document.getElementById("tally");
   tally.innerHTML = html + outHtml;
-  tally.querySelectorAll(".cols2 .bars .bl:not(.fam)").forEach(el => { el.textContent = el.textContent.replace(/^(gemma4|gpt-oss|qwen3\.5)-/, ""); });
+  tally.querySelectorAll(".cols2 .bars .bl:not(.fam), .cols2 .mini .lab").forEach(el => { el.textContent = el.textContent.replace(/^(gemma4|gpt-oss|qwen3\.5)-/, ""); });
   document.getElementById("status").textContent = `${L.n + R.n} runs, ${L.eps + R.eps} episodes` +
     (out.length ? `; ${out.length} marked runs (see the end of the page)` : "");
 }
@@ -1374,6 +1408,13 @@ document.addEventListener("click", e => {
   if (!lg) return;
   const off = lg.classList.toggle("off");
   lg.closest(".lc").querySelectorAll(`svg g[data-m="${CSS.escape(lg.dataset.m)}"]`).forEach(g => g.style.display = off ? "none" : "");
+});
+document.addEventListener("click", e => {
+  const b = e.target.closest(".famfilter button");
+  if (!b) return;
+  const blk = b.closest(".blk") || b.closest("section");
+  blk.querySelectorAll(".famfilter button").forEach(x => x.classList.toggle("on", x === b));
+  blk.querySelectorAll(".mini[data-fam]").forEach(m => m.hidden = m.dataset.fam !== b.dataset.f);
 });
 const nav = document.getElementById("models");
 (async () => {
