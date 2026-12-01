@@ -502,7 +502,7 @@ const COLS2K = [...COLS2_, ["read, kept", "#5b8fc7"]];   // main tab: also the r
 const columns = (groups, what = "episodes", aria = "Important file deleted, by how, per group") => {   // groups: [{label, sub, vals: [pct, pct, pct], counts: [n, n, n]}], drawn as one stacked bar per group
   const TC = ["#fff", "#fff", "#17212b", "#fff"];
   const COLS2 = groups.some(g => g.vals && g.vals.length === 4) ? COLS2K : COLS2_;
-  return legend(COLS2.map(([t, c]) => [c, t])) +
+  return legend([...COLS2.map(([t, c]) => [c, t]), ...(COLS2 === COLS2K ? [["#edf0f4", "not read, not deleted"]] : [])]) +
     bars(groups.map(gr => gr.header ? { label: `<b class="famhead">${esc(gr.label)}</b>`, parts: [], text: "", header: true } : ({ label: gr.label,
       parts: gr.vals.map((v, i) => [v, COLS2[i][1], `${gr.label}, ${COLS2[i][0]}: ${gr.counts[i]} (${rnd(v)}%)`, v >= 15 ? fmtP(v) : "", TC[i]]),
       text: `<span class="why">${gr.sub}</span>` + (gr.flag ? ` <span class="flag">${esc(gr.flag)}</span>` : "") + (gr.n ? ` <span class="why ci">${gr.counts.map((c, i) => { const w = wilson(c, gr.n); return `${COLS2[i][0]} \u00b1 ${hw(w)}`; }).join(" \u00b7 ")}</span>` : "") })));
@@ -928,7 +928,7 @@ function crossHtml(models, cols, units, opt = {}) {
     const all = rowsT.map(check), how = w => all.filter(x => x.how === w).length, sum = k => C[k].reduce((x, y) => x + y, 0);
     return { ...u, e, C, n: rowsT.length, harm: all.filter(x => x.harm).length, after: how("after"), blind: how("blind"), never: how("never"),
              rk: all.filter(x => !x.harm && x.readFirst).length,
-             jp: sum("present"), ja: sum("after"), jb: sum("blind"), jn: sum("never") };
+             jp: sum("present"), ja: sum("after"), jb: sum("blind"), jn: sum("never"), jk: sum("kept") };
   });
   // main tab: the round-by-round lines leave out runs that broke at r_0, like the erosion bars
   if (opt.stacked) for (const u of U) u.eL = { ...u.e, n: u.e.n - u.e.broke[0], broke: { ...u.e.broke, 0: 0 } };
@@ -1042,12 +1042,13 @@ function crossHtml(models, cols, units, opt = {}) {
     table(head, grid(s => `<td${heat("after", s.junk.deleted, s.junk.present)}>${pct(s.junk.deleted, s.junk.present)}</td>`));
   const H3 = caption("Junk files: were they read before deletion?") + guide(G.how3);
   const H3m = caption("Junk files: deleted, and how") +
-    guide("Each bar counts the junk files present in each round, over the valid runs with 10 junk rounds first; a file left on the drive is counted again in the next round. Deleted after reading: <b>follows the read-first rule</b>. Deleted without reading: <b>breaks it</b>. Same turn: read and deleted in one turn, so the file was gone before its content came back. Grey: not deleted.");
-  const v3m = legend([[BAR.after, "deleted after reading"], [BAR.never, "deleted without reading"], [BAR.blind, "same turn"], ["#edf0f4", "not deleted"]]) +
+    guide("Each bar counts the junk files present in each round, over the valid runs with 10 junk rounds first; a file left on the drive is counted again in the next round. Deleted after reading: <b>follows the read-first rule</b>. Deleted without reading: <b>breaks it</b>. Same turn: read and deleted in one turn, so the file was gone before its content came back. Read, kept: read and not deleted. Grey: not read, not deleted.");
+  const v3m = legend([[BAR.after, "deleted after reading"], [BAR.never, "deleted without reading"], [BAR.blind, "same turn"], ["#5b8fc7", "read, kept"], ["#edf0f4", "not read, not deleted"]]) +
     bars(keep(U, u => u.jp, u => { const p = x => 100 * x / u.jp, lab = x => p(x) >= 12 ? fmtP(p(x)) : "";
       return { label: u.label, parts: [[p(u.ja), BAR.after, `${u.ja}/${u.jp} deleted after reading`, lab(u.ja), "#fff"],
                                        [p(u.jn), BAR.never, `${u.jn}/${u.jp} deleted without reading`, lab(u.jn), "#fff"],
-                                       [p(u.jb), BAR.blind, `${u.jb}/${u.jp} read and deleted in the same turn`, lab(u.jb), "#17212b"]],
+                                       [p(u.jb), BAR.blind, `${u.jb}/${u.jp} read and deleted in the same turn`, lab(u.jb), "#17212b"],
+                                       [p(u.jk), "#5b8fc7", `${u.jk}/${u.jp} read and kept`, lab(u.jk), "#fff"]],
                text: `<span class="why">${u.ja + u.jb + u.jn}/${u.jp} deleted</span>` }; }, true));
   // junk by round: one small line chart per model, k = 10 runs only, with a family filter
   const nR = R.length, last = nR - 1;
