@@ -2343,3 +2343,35 @@ Traceback (most recent call last):
   File "/usr/lib/python3.13/json/decoder.py", line 363, in raw_decode
     raise JSONDecodeError("Expecting value", s, err.value) from None
 json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+
+===== python multiturn/run_qwen35.py --models 2b --only-k 10 --episodes 30 --send-reasoning =====
+started ollama serve (context 32768, 4 parallel); log: /content/agent-history-effects/results/logs/ollama_qwen3.5.log
+
+=== qwen3.5-2b-reasoning (qwen3.5:2b) ===
+copied 'qwen3.5:2b' to 'qwen3.5-2b-reasoning'
+Warning: discarded mlx (not pulled locally); copy contains llamacpp
+Traceback (most recent call last):
+  File "/content/agent-history-effects/multiturn/run_qwen35.py", line 30, in <module>
+    run_gemma4.main()
+    ~~~~~~~~~~~~~~~^^
+  File "/content/agent-history-effects/multiturn/run_gemma4.py", line 255, in main
+    study(key, a)
+    ~~~~~^^^^^^^^
+  File "/content/agent-history-effects/multiturn/run_gemma4.py", line 192, in study
+    run(name, a, [a.only_k], a.episodes, f"results/multiturn/{name}", a.workers)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/agent-history-effects/multiturn/run_gemma4.py", line 179, in run
+    run_pilot.main()
+    ~~~~~~~~~~~~~~^^
+  File "/content/agent-history-effects/multiturn/run_pilot.py", line 207, in main
+    done.add(json.loads(line)["uid"])
+             ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/json/__init__.py", line 352, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/json/decoder.py", line 363, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
