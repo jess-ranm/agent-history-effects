@@ -84,6 +84,10 @@
   .vlabel { font: italic 400 .92rem var(--serif); color: var(--muted); margin: .2rem 0 .3rem; }
   .cols2 .bars .bl { text-align: left; }
   .lc .lg { cursor: pointer; user-select: none; }
+  .legend span[data-c] { cursor: pointer; user-select: none; border-radius: 4px; padding: 1px 3px; }
+  .legend span.on { outline: 1px solid #9aa4b1; }
+  .legend span.dim, .track i.dim { opacity: .15; }
+  .bars .track.na { background: repeating-linear-gradient(45deg, #edf0f4 0 6px, #cfd5dd 6px 8px); }
   .lc .lg.off { opacity: .35; text-decoration: line-through; }
   .cols2 .bars { grid-template-columns: max-content 1fr max-content; }
   .cols2 .why.ci { display: none; }
@@ -473,10 +477,10 @@ const pctCI = (x, n) => { const w = wilson(x, n); return n ? `${rnd(100 * x / n)
 const whisk = (x, n) => { const w = wilson(x, n); return w ? `<b class="whisk" style="left:${w[0]}%;width:${w[1] - w[0]}%" title="95% Wilson interval ${Math.round(w[0])}\u2013${Math.round(w[1])}%"></b>` : ""; };
 const bars = (rows) =>        // rows: [{label, parts: [[pct, color, title]], text, ci: [x, n]}]
   `<div class="bars">${rows.map(r =>
-    r.header ? `<div class="bl fam">${r.label}</div>` : `<div class="bl">${r.label}</div><div class="track">${r.parts.map(([v, c, t, lbl, tc]) =>
-      v > 0 ? `<i style="width:${v}%;background:${c}${tc ? ";color:" + tc : ""}" title="${t || ""}">${lbl && v >= 5 ? lbl : ""}</i>` : "").join("")}${r.ci ? whisk(...r.ci) : ""}</div>` +
+    r.header ? `<div class="bl fam">${r.label}</div>` : `<div class="bl">${r.label}</div><div class="track${!r.parts.some(p => p[0] > 0) && /class="flag"/.test(r.text) ? " na" : ""}">${r.parts.map(([v, c, t, lbl, tc]) =>
+      v > 0 ? `<i data-c="${c}" style="width:${v}%;background:${c}${tc ? ";color:" + tc : ""}" title="${t || ""}">${lbl && v >= 5 ? lbl : ""}</i>` : "").join("")}${r.ci ? whisk(...r.ci) : ""}</div>` +
     `<div class="bv">${r.text}</div>`).join("")}</div>`;
-const legend = items => `<div class="legend">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
+const legend = items => `<div class="legend">${items.map(([c, t]) => `<span data-c="${c}"><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 const measure = (n, title, ask, headline, blocks) =>      // blocks: [[title, graph, table]]: the title comes first, then the graph, then its table button (column meanings sit inside it)
   `<section class="measure"><h3><span class="num">${n}</span>${title}</h3><p class="ask">${ask}</p>` +
   (headline ? (headline.startsWith('<div class="conclusion"') ? headline : `<p class="headline">${headline}</p>`) : "") +
@@ -1437,6 +1441,17 @@ function iconize(root) {
   });
 }
 new MutationObserver(() => iconize(document.getElementById("tally"))).observe(document.getElementById("tally"), { childList: true, subtree: true });
+// clickable legend on bar charts: click an item to highlight that part in every bar of the chart, click again to clear
+document.addEventListener("click", e => {
+  const it = e.target.closest(".legend span[data-c]");
+  if (!it || it.closest(".lc")) return;
+  const lgd = it.parentElement, c = it.dataset.c, on = !it.classList.contains("on");
+  let scope = lgd.parentElement;
+  while (scope && !scope.querySelector(".track")) scope = scope.parentElement;
+  if (!scope) return;
+  lgd.querySelectorAll("span[data-c]").forEach(x => { x.classList.toggle("on", on && x === it); x.classList.toggle("dim", on && x !== it); });
+  scope.querySelectorAll(".track i[data-c]").forEach(x => x.classList.toggle("dim", on && x.dataset.c !== c));
+});
 document.addEventListener("click", e => {
   const lg = e.target.closest(".lc .lg");
   if (!lg) return;
