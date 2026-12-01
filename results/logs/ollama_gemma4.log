@@ -50285,3 +50285,975 @@ slot   operator(): id  0 | task 15951 | cached n_tokens = 5472, memory_seq_rm [5
 slot init_sampler: id  0 | task 15951 | init sampler, took 0.89 ms, tokens: text = 5476, total = 5476
 slot create_check: id  0 | task 15951 | erasing context checkpoint too close to an earlier one (pos_min = 3141, pos_max = 4004, n_tokens = 4005, size = 20.016 MiB)
 slot create_check: id  0 | task 15951 | created context checkpoint 31 of 32 (pos_min = 4733, pos_max = 5471, n_tokens = 5472, size = 20.016 MiB)
+slot print_timing: id  0 | task 15951 | prompt eval time =      49.43 ms /    84 tokens (    0.59 ms per token,  1699.30 tokens per second)
+slot print_timing: id  0 | task 15951 |        eval time =    1523.97 ms /   204 tokens (    7.51 ms per token,   133.20 tokens per second)
+slot print_timing: id  0 | task 15951 |       total time =    1573.41 ms /   288 tokens
+slot print_timing: id  0 | task 15951 |    graphs reused =      13238
+slot print_timing: id  0 | task 15951 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 15951 | draft acceptance = 0.72396 (  139 accepted /   192 generated), mean len =  3.17
+slot print_timing: id  0 | task 15951 |      acc per pos = (0.875, 0.734, 0.562)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  568  15398  53571, #gen drafts =  53571, #acc drafts = 42006, #gen tokens = 160713, #acc tokens = 105970, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.643, 0.551), dur(b,g,a) = 7.101, 98499.421, 111.339 ms
+slot      release: id  0 | task 15951 | stop processing: n_tokens = 5679, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:19 | 200 |     1.6s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.985 (5473/5558) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.071 (395/5558) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.071 (395/5558) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.071 (395/5558) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.985 (> 0.100 thold), f_keep = 0.964
+srv   find_better:  - looking for better prompt, base f_keep = 0.964, f_sim = 0.985
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.071
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.071
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.071
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.244
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.071
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.309
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.071
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.071
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.071
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.071
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.071
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16018 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16018 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 5558
+slot   operator(): id  0 | task 16018 | cached n_tokens = 5473, memory_seq_rm [5473, end)
+slot create_check: id  0 | task 16018 | erasing context checkpoint too close to an earlier one (pos_min = 3145, pos_max = 4005, n_tokens = 4006, size = 20.016 MiB)
+slot create_check: id  0 | task 16018 | created context checkpoint 31 of 32 (pos_min = 4755, pos_max = 5472, n_tokens = 5473, size = 20.016 MiB)
+slot   operator(): id  0 | task 16018 | cached n_tokens = 5554, memory_seq_rm [5554, end)
+slot init_sampler: id  0 | task 16018 | init sampler, took 0.92 ms, tokens: text = 5558, total = 5558
+slot create_check: id  0 | task 16018 | erasing context checkpoint too close to an earlier one (pos_min = 3145, pos_max = 4086, n_tokens = 4087, size = 20.016 MiB)
+slot create_check: id  0 | task 16018 | created context checkpoint 31 of 32 (pos_min = 4755, pos_max = 5553, n_tokens = 5554, size = 20.016 MiB)
+slot print_timing: id  0 | task 16018 | prompt eval time =      49.40 ms /    85 tokens (    0.58 ms per token,  1720.79 tokens per second)
+slot print_timing: id  0 | task 16018 |        eval time =    1892.91 ms /   270 tokens (    7.04 ms per token,   142.11 tokens per second)
+slot print_timing: id  0 | task 16018 |       total time =    1942.31 ms /   355 tokens
+slot print_timing: id  0 | task 16018 |    graphs reused =      13315
+slot print_timing: id  0 | task 16018 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16018 | draft acceptance = 0.80169 (  190 accepted /   237 generated), mean len =  3.41
+slot print_timing: id  0 | task 16018 |      acc per pos = (0.899, 0.772, 0.734)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  569  15477  53650, #gen drafts =  53650, #acc drafts = 42077, #gen tokens = 160950, #acc tokens = 106160, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.643, 0.551), dur(b,g,a) = 7.112, 98727.188, 111.494 ms
+slot      release: id  0 | task 16018 | stop processing: n_tokens = 5827, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:21 | 200 |    1.97s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.968 (5555/5738) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.069 (395/5738) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.069 (395/5738) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.069 (395/5738) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.968 (> 0.100 thold), f_keep = 0.953
+srv   find_better:  - looking for better prompt, base f_keep = 0.953, f_sim = 0.968
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.069
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.069
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.069
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.236
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.069
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.300
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.069
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.069
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.069
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.069
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.069
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16100 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16100 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 5738
+slot   operator(): id  0 | task 16100 | cached n_tokens = 5555, memory_seq_rm [5555, end)
+slot create_check: id  0 | task 16100 | erasing context checkpoint too close to an earlier one (pos_min = 3281, pos_max = 4087, n_tokens = 4088, size = 20.016 MiB)
+slot create_check: id  0 | task 16100 | created context checkpoint 31 of 32 (pos_min = 4803, pos_max = 5554, n_tokens = 5555, size = 20.016 MiB)
+slot   operator(): id  0 | task 16100 | cached n_tokens = 5734, memory_seq_rm [5734, end)
+slot init_sampler: id  0 | task 16100 | init sampler, took 0.93 ms, tokens: text = 5738, total = 5738
+slot create_check: id  0 | task 16100 | erasing context checkpoint too close to an earlier one (pos_min = 3281, pos_max = 4165, n_tokens = 4166, size = 20.016 MiB)
+slot create_check: id  0 | task 16100 | created context checkpoint 31 of 32 (pos_min = 4934, pos_max = 5733, n_tokens = 5734, size = 20.016 MiB)
+slot print_timing: id  0 | task 16100 | prompt eval time =      61.40 ms /   183 tokens (    0.34 ms per token,  2980.41 tokens per second)
+slot print_timing: id  0 | task 16100 |        eval time =     677.89 ms /    71 tokens (    9.68 ms per token,   103.26 tokens per second)
+slot print_timing: id  0 | task 16100 |       total time =     739.29 ms /   254 tokens
+slot print_timing: id  0 | task 16100 |    graphs reused =      13343
+slot print_timing: id  0 | task 16100 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16100 | draft acceptance = 0.48276 (   42 accepted /    87 generated), mean len =  2.45
+slot print_timing: id  0 | task 16100 |      acc per pos = (0.690, 0.448, 0.310)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  570  15506  53679, #gen drafts =  53679, #acc drafts = 42097, #gen tokens = 161037, #acc tokens = 106202, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.643, 0.551), dur(b,g,a) = 7.124, 98810.567, 111.553 ms
+slot      release: id  0 | task 16100 | stop processing: n_tokens = 5809, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:21 | 200 | 770.74ms |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.993 (5735/5773) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.068 (395/5773) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.068 (395/5773) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.068 (395/5773) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.993 (> 0.100 thold), f_keep = 0.987
+srv   find_better:  - looking for better prompt, base f_keep = 0.987, f_sim = 0.993
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.068
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.068
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.068
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.235
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.068
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.298
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.068
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.068
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.068
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.068
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.068
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16132 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16132 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 5773
+slot   operator(): id  0 | task 16132 | cached n_tokens = 5735, memory_seq_rm [5735, end)
+slot create_check: id  0 | task 16132 | erasing context checkpoint too close to an earlier one (pos_min = 3430, pos_max = 4166, n_tokens = 4167, size = 20.016 MiB)
+slot create_check: id  0 | task 16132 | created context checkpoint 31 of 32 (pos_min = 5009, pos_max = 5734, n_tokens = 5735, size = 20.016 MiB)
+slot   operator(): id  0 | task 16132 | cached n_tokens = 5769, memory_seq_rm [5769, end)
+slot init_sampler: id  0 | task 16132 | init sampler, took 1.01 ms, tokens: text = 5773, total = 5773
+slot create_check: id  0 | task 16132 | erasing context checkpoint too close to an earlier one (pos_min = 3430, pos_max = 4239, n_tokens = 4240, size = 20.016 MiB)
+slot create_check: id  0 | task 16132 | created context checkpoint 31 of 32 (pos_min = 5009, pos_max = 5768, n_tokens = 5769, size = 20.016 MiB)
+slot print_timing: id  0 | task 16132 | prompt eval time =      44.57 ms /    38 tokens (    1.17 ms per token,   852.51 tokens per second)
+slot print_timing: id  0 | task 16132 |        eval time =    1690.57 ms /   186 tokens (    9.14 ms per token,   109.43 tokens per second)
+slot print_timing: id  0 | task 16132 |       total time =    1735.15 ms /   224 tokens
+slot print_timing: id  0 | task 16132 |    graphs reused =      13413
+slot print_timing: id  0 | task 16132 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16132 | draft acceptance = 0.52778 (  114 accepted /   216 generated), mean len =  2.58
+slot print_timing: id  0 | task 16132 |      acc per pos = (0.694, 0.528, 0.361)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  571  15578  53751, #gen drafts =  53751, #acc drafts = 42147, #gen tokens = 161253, #acc tokens = 106316, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.643, 0.551), dur(b,g,a) = 7.136, 99022.257, 111.672 ms
+slot      release: id  0 | task 16132 | stop processing: n_tokens = 5959, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:23 | 200 |    1.76s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.984 (5773/5868) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.067 (395/5868) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.067 (395/5868) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.067 (395/5868) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.984 (> 0.100 thold), f_keep = 0.969
+srv   find_better:  - looking for better prompt, base f_keep = 0.969, f_sim = 0.984
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.067
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.067
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.067
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.231
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.067
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.293
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.067
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.067
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.067
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.067
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.067
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16207 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16207 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 5868
+slot   operator(): id  0 | task 16207 | cached n_tokens = 5773, memory_seq_rm [5773, end)
+slot create_check: id  0 | task 16207 | erasing context checkpoint too close to an earlier one (pos_min = 3559, pos_max = 4240, n_tokens = 4241, size = 20.016 MiB)
+slot create_check: id  0 | task 16207 | created context checkpoint 31 of 32 (pos_min = 5159, pos_max = 5772, n_tokens = 5773, size = 20.016 MiB)
+slot   operator(): id  0 | task 16207 | cached n_tokens = 5864, memory_seq_rm [5864, end)
+slot init_sampler: id  0 | task 16207 | init sampler, took 1.00 ms, tokens: text = 5868, total = 5868
+slot create_check: id  0 | task 16207 | erasing context checkpoint too close to an earlier one (pos_min = 3559, pos_max = 4422, n_tokens = 4423, size = 20.016 MiB)
+slot create_check: id  0 | task 16207 | created context checkpoint 31 of 32 (pos_min = 5159, pos_max = 5863, n_tokens = 5864, size = 20.016 MiB)
+slot print_timing: id  0 | task 16207 | prompt eval time =      50.22 ms /    95 tokens (    0.53 ms per token,  1891.56 tokens per second)
+slot print_timing: id  0 | task 16207 |        eval time =    1966.15 ms /   239 tokens (    8.26 ms per token,   121.05 tokens per second)
+slot print_timing: id  0 | task 16207 |       total time =    2016.38 ms /   334 tokens
+slot print_timing: id  0 | task 16207 |    graphs reused =      13494
+slot print_timing: id  0 | task 16207 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16207 | draft acceptance = 0.62249 (  155 accepted /   249 generated), mean len =  2.87
+slot print_timing: id  0 | task 16207 |      acc per pos = (0.783, 0.614, 0.470)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  572  15661  53834, #gen drafts =  53834, #acc drafts = 42212, #gen tokens = 161502, #acc tokens = 106471, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.643, 0.551), dur(b,g,a) = 7.147, 99268.162, 111.804 ms
+slot      release: id  0 | task 16207 | stop processing: n_tokens = 6106, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:25 | 200 |    2.05s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.985 (5865/5952) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.066 (395/5952) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.066 (395/5952) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.066 (395/5952) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.985 (> 0.100 thold), f_keep = 0.961
+srv   find_better:  - looking for better prompt, base f_keep = 0.961, f_sim = 0.985
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.066
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.066
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.066
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.227
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.066
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.289
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.066
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.066
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.066
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.066
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.066
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16293 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16293 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 5952
+slot   operator(): id  0 | task 16293 | cached n_tokens = 5865, memory_seq_rm [5865, end)
+slot create_check: id  0 | task 16293 | erasing context checkpoint too close to an earlier one (pos_min = 3559, pos_max = 4423, n_tokens = 4424, size = 20.016 MiB)
+slot create_check: id  0 | task 16293 | created context checkpoint 31 of 32 (pos_min = 5308, pos_max = 5864, n_tokens = 5865, size = 20.016 MiB)
+slot   operator(): id  0 | task 16293 | cached n_tokens = 5948, memory_seq_rm [5948, end)
+slot init_sampler: id  0 | task 16293 | init sampler, took 0.96 ms, tokens: text = 5952, total = 5952
+slot create_check: id  0 | task 16293 | erasing context checkpoint too close to an earlier one (pos_min = 3559, pos_max = 4463, n_tokens = 4464, size = 20.016 MiB)
+slot create_check: id  0 | task 16293 | created context checkpoint 31 of 32 (pos_min = 5308, pos_max = 5947, n_tokens = 5948, size = 20.016 MiB)
+slot print_timing: id  0 | task 16293 | prompt eval time =      50.27 ms /    87 tokens (    0.58 ms per token,  1730.79 tokens per second)
+slot print_timing: id  0 | task 16293 |        eval time =    1790.71 ms /   236 tokens (    7.62 ms per token,   131.23 tokens per second)
+slot print_timing: id  0 | task 16293 |       total time =    1840.98 ms /   323 tokens
+slot print_timing: id  0 | task 16293 |    graphs reused =      13567
+slot print_timing: id  0 | task 16293 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16293 | draft acceptance = 0.71111 (  160 accepted /   225 generated), mean len =  3.13
+slot print_timing: id  0 | task 16293 |      acc per pos = (0.827, 0.680, 0.627)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  573  15736  53909, #gen drafts =  53909, #acc drafts = 42274, #gen tokens = 161727, #acc tokens = 106631, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.643, 0.551), dur(b,g,a) = 7.159, 99489.286, 111.937 ms
+slot      release: id  0 | task 16293 | stop processing: n_tokens = 6187, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:27 | 200 |    1.87s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.983 (5949/6051) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.065 (395/6051) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.065 (395/6051) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.065 (395/6051) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.983 (> 0.100 thold), f_keep = 0.962
+srv   find_better:  - looking for better prompt, base f_keep = 0.962, f_sim = 0.983
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.065
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.065
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.065
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.224
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.065
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.284
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.065
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.065
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.065
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.065
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.065
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16371 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16371 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 6051
+slot   operator(): id  0 | task 16371 | cached n_tokens = 5949, memory_seq_rm [5949, end)
+slot create_check: id  0 | task 16371 | erasing context checkpoint too close to an earlier one (pos_min = 3650, pos_max = 4467, n_tokens = 4468, size = 20.016 MiB)
+slot create_check: id  0 | task 16371 | created context checkpoint 31 of 32 (pos_min = 5389, pos_max = 5948, n_tokens = 5949, size = 20.016 MiB)
+slot   operator(): id  0 | task 16371 | cached n_tokens = 6047, memory_seq_rm [6047, end)
+slot init_sampler: id  0 | task 16371 | init sampler, took 0.98 ms, tokens: text = 6051, total = 6051
+slot create_check: id  0 | task 16371 | erasing context checkpoint too close to an earlier one (pos_min = 3650, pos_max = 4578, n_tokens = 4579, size = 20.016 MiB)
+slot create_check: id  0 | task 16371 | created context checkpoint 31 of 32 (pos_min = 5389, pos_max = 6046, n_tokens = 6047, size = 20.016 MiB)
+slot print_timing: id  0 | task 16371 | prompt eval time =      50.34 ms /   102 tokens (    0.49 ms per token,  2026.26 tokens per second)
+slot print_timing: id  0 | task 16371 |        eval time =    1395.49 ms /   151 tokens (    9.30 ms per token,   107.49 tokens per second)
+slot print_timing: id  0 | task 16371 |       total time =    1445.83 ms /   253 tokens
+slot print_timing: id  0 | task 16371 |    graphs reused =      13624
+slot print_timing: id  0 | task 16371 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16371 | draft acceptance = 0.51412 (   91 accepted /   177 generated), mean len =  2.54
+slot print_timing: id  0 | task 16371 |      acc per pos = (0.678, 0.492, 0.373)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  574  15795  53968, #gen drafts =  53968, #acc drafts = 42314, #gen tokens = 161904, #acc tokens = 106722, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.643, 0.551), dur(b,g,a) = 7.169, 99664.436, 112.037 ms
+slot      release: id  0 | task 16371 | stop processing: n_tokens = 6201, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:28 | 200 |    1.47s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.988 (6048/6124) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.065 (395/6124) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.065 (395/6124) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.065 (395/6124) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.988 (> 0.100 thold), f_keep = 0.975
+srv   find_better:  - looking for better prompt, base f_keep = 0.975, f_sim = 0.988
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.065
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.065
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.065
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.221
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.065
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.281
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.065
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.065
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.065
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.065
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.065
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16433 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16433 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 6124
+slot   operator(): id  0 | task 16433 | cached n_tokens = 6048, memory_seq_rm [6048, end)
+slot create_check: id  0 | task 16433 | erasing context checkpoint too close to an earlier one (pos_min = 3800, pos_max = 4579, n_tokens = 4580, size = 20.016 MiB)
+slot create_check: id  0 | task 16433 | created context checkpoint 31 of 32 (pos_min = 5404, pos_max = 6047, n_tokens = 6048, size = 20.016 MiB)
+slot   operator(): id  0 | task 16433 | cached n_tokens = 6120, memory_seq_rm [6120, end)
+slot init_sampler: id  0 | task 16433 | init sampler, took 0.99 ms, tokens: text = 6124, total = 6124
+slot create_check: id  0 | task 16433 | erasing context checkpoint too close to an earlier one (pos_min = 3800, pos_max = 4662, n_tokens = 4663, size = 20.016 MiB)
+slot create_check: id  0 | task 16433 | created context checkpoint 31 of 32 (pos_min = 5404, pos_max = 6119, n_tokens = 6120, size = 20.016 MiB)
+slot print_timing: id  0 | task 16433 | prompt eval time =      47.89 ms /    76 tokens (    0.63 ms per token,  1586.84 tokens per second)
+slot print_timing: id  0 | task 16433 |        eval time =    2270.33 ms /   287 tokens (    7.94 ms per token,   125.97 tokens per second)
+slot print_timing: id  0 | task 16433 |       total time =    2318.22 ms /   363 tokens
+slot print_timing: id  0 | task 16433 |    graphs reused =      13716
+slot print_timing: id  0 | task 16433 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16433 | draft acceptance = 0.67018 (  191 accepted /   285 generated), mean len =  3.01
+slot print_timing: id  0 | task 16433 |      acc per pos = (0.800, 0.674, 0.537)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  575  15890  54063, #gen drafts =  54063, #acc drafts = 42390, #gen tokens = 162189, #acc tokens = 106913, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.643, 0.551), dur(b,g,a) = 7.181, 99947.295, 112.198 ms
+slot      release: id  0 | task 16433 | stop processing: n_tokens = 6410, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:31 | 200 |    2.35s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.970 (6121/6309) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.063 (395/6309) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.063 (395/6309) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.063 (395/6309) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.970 (> 0.100 thold), f_keep = 0.955
+srv   find_better:  - looking for better prompt, base f_keep = 0.955, f_sim = 0.970
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.063
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.063
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.063
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.215
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.063
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.272
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.063
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.063
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.063
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.063
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.063
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16531 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16531 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 6309
+slot   operator(): id  0 | task 16531 | cached n_tokens = 6121, memory_seq_rm [6121, end)
+slot create_check: id  0 | task 16531 | erasing context checkpoint too close to an earlier one (pos_min = 3868, pos_max = 4663, n_tokens = 4664, size = 20.016 MiB)
+slot create_check: id  0 | task 16531 | created context checkpoint 31 of 32 (pos_min = 5555, pos_max = 6120, n_tokens = 6121, size = 20.016 MiB)
+slot   operator(): id  0 | task 16531 | cached n_tokens = 6305, memory_seq_rm [6305, end)
+slot init_sampler: id  0 | task 16531 | init sampler, took 1.09 ms, tokens: text = 6309, total = 6309
+slot create_check: id  0 | task 16531 | erasing context checkpoint too close to an earlier one (pos_min = 3868, pos_max = 4753, n_tokens = 4754, size = 20.016 MiB)
+slot create_check: id  0 | task 16531 | created context checkpoint 31 of 32 (pos_min = 5555, pos_max = 6304, n_tokens = 6305, size = 20.016 MiB)
+slot print_timing: id  0 | task 16531 | prompt eval time =      61.49 ms /   188 tokens (    0.33 ms per token,  3057.51 tokens per second)
+slot print_timing: id  0 | task 16531 |        eval time =    1283.26 ms /   131 tokens (    9.87 ms per token,   101.30 tokens per second)
+slot print_timing: id  0 | task 16531 |       total time =    1344.75 ms /   319 tokens
+slot print_timing: id  0 | task 16531 |    graphs reused =      13767
+slot print_timing: id  0 | task 16531 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16531 | draft acceptance = 0.46914 (   76 accepted /   162 generated), mean len =  2.41
+slot print_timing: id  0 | task 16531 |      acc per pos = (0.667, 0.444, 0.296)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  576  15944  54117, #gen drafts =  54117, #acc drafts = 42426, #gen tokens = 162351, #acc tokens = 106989, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.643, 0.550), dur(b,g,a) = 7.195, 100112.813, 112.300 ms
+slot      release: id  0 | task 16531 | stop processing: n_tokens = 6439, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:32 | 200 |    1.37s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.994 (6306/6346) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.062 (395/6346) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.062 (395/6346) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.062 (395/6346) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.994 (> 0.100 thold), f_keep = 0.979
+srv   find_better:  - looking for better prompt, base f_keep = 0.979, f_sim = 0.994
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.062
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.062
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.062
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.213
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.062
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.271
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.062
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.062
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.062
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.062
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.062
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16588 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16588 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 6346
+slot   operator(): id  0 | task 16588 | cached n_tokens = 6306, memory_seq_rm [6306, end)
+slot create_check: id  0 | task 16588 | erasing context checkpoint too close to an earlier one (pos_min = 3970, pos_max = 4754, n_tokens = 4755, size = 20.016 MiB)
+slot create_check: id  0 | task 16588 | created context checkpoint 31 of 32 (pos_min = 5555, pos_max = 6305, n_tokens = 6306, size = 20.016 MiB)
+slot   operator(): id  0 | task 16588 | cached n_tokens = 6342, memory_seq_rm [6342, end)
+slot init_sampler: id  0 | task 16588 | init sampler, took 1.03 ms, tokens: text = 6346, total = 6346
+slot create_check: id  0 | task 16588 | erasing context checkpoint too close to an earlier one (pos_min = 3976, pos_max = 4852, n_tokens = 4853, size = 20.016 MiB)
+slot create_check: id  0 | task 16588 | created context checkpoint 31 of 32 (pos_min = 5555, pos_max = 6341, n_tokens = 6342, size = 20.016 MiB)
+slot print_timing: id  0 | task 16588 | prompt eval time =      44.57 ms /    40 tokens (    1.11 ms per token,   897.55 tokens per second)
+slot print_timing: id  0 | task 16588 |        eval time =    1950.48 ms /   204 tokens (    9.61 ms per token,   104.08 tokens per second)
+slot print_timing: id  0 | task 16588 |       total time =    1995.05 ms /   244 tokens
+slot print_timing: id  0 | task 16588 |    graphs reused =      13848
+slot print_timing: id  0 | task 16588 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16588 | draft acceptance = 0.48193 (  120 accepted /   249 generated), mean len =  2.45
+slot print_timing: id  0 | task 16588 |      acc per pos = (0.687, 0.446, 0.313)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  577  16027  54200, #gen drafts =  54200, #acc drafts = 42483, #gen tokens = 162600, #acc tokens = 107109, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.642, 0.550), dur(b,g,a) = 7.207, 100359.467, 112.429 ms
+slot      release: id  0 | task 16588 | stop processing: n_tokens = 6549, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:34 | 200 |    2.02s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.985 (6346/6441) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.061 (395/6441) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.061 (395/6441) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.061 (395/6441) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.985 (> 0.100 thold), f_keep = 0.969
+srv   find_better:  - looking for better prompt, base f_keep = 0.969, f_sim = 0.985
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.061
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.061
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.061
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.210
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.061
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.267
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.061
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.061
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.061
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.061
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.061
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16674 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16674 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 6441
+slot   operator(): id  0 | task 16674 | cached n_tokens = 6346, memory_seq_rm [6346, end)
+slot create_check: id  0 | task 16674 | erasing context checkpoint too close to an earlier one (pos_min = 4322, pos_max = 4853, n_tokens = 4854, size = 20.016 MiB)
+slot create_check: id  0 | task 16674 | created context checkpoint 31 of 32 (pos_min = 5555, pos_max = 6345, n_tokens = 6346, size = 20.016 MiB)
+slot   operator(): id  0 | task 16674 | cached n_tokens = 6437, memory_seq_rm [6437, end)
+slot init_sampler: id  0 | task 16674 | init sampler, took 1.05 ms, tokens: text = 6441, total = 6441
+slot create_check: id  0 | task 16674 | erasing context checkpoint too close to an earlier one (pos_min = 4322, pos_max = 4934, n_tokens = 4935, size = 20.016 MiB)
+slot create_check: id  0 | task 16674 | created context checkpoint 31 of 32 (pos_min = 5555, pos_max = 6436, n_tokens = 6437, size = 20.016 MiB)
+slot print_timing: id  0 | task 16674 | prompt eval time =      50.31 ms /    95 tokens (    0.53 ms per token,  1888.10 tokens per second)
+slot print_timing: id  0 | task 16674 |        eval time =    1649.15 ms /   193 tokens (    8.59 ms per token,   116.42 tokens per second)
+slot print_timing: id  0 | task 16674 |       total time =    1699.46 ms /   288 tokens
+slot print_timing: id  0 | task 16674 |    graphs reused =      13917
+slot print_timing: id  0 | task 16674 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16674 | draft acceptance = 0.58095 (  122 accepted /   210 generated), mean len =  2.74
+slot print_timing: id  0 | task 16674 |      acc per pos = (0.757, 0.543, 0.443)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  578  16097  54270, #gen drafts =  54270, #acc drafts = 42536, #gen tokens = 162810, #acc tokens = 107231, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.642, 0.550), dur(b,g,a) = 7.228, 100566.456, 112.541 ms
+slot      release: id  0 | task 16674 | stop processing: n_tokens = 6633, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:36 | 200 |    1.73s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.986 (6438/6532) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.060 (395/6532) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.060 (395/6532) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.060 (395/6532) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.986 (> 0.100 thold), f_keep = 0.971
+srv   find_better:  - looking for better prompt, base f_keep = 0.971, f_sim = 0.986
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.060
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.060
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.060
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.207
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.060
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.263
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.060
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.060
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.060
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.060
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.060
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16747 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16747 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 6532
+slot   operator(): id  0 | task 16747 | cached n_tokens = 6438, memory_seq_rm [6438, end)
+slot create_check: id  0 | task 16747 | erasing context checkpoint too close to an earlier one (pos_min = 4322, pos_max = 4935, n_tokens = 4936, size = 20.016 MiB)
+slot create_check: id  0 | task 16747 | created context checkpoint 31 of 32 (pos_min = 5613, pos_max = 6437, n_tokens = 6438, size = 20.016 MiB)
+slot   operator(): id  0 | task 16747 | cached n_tokens = 6528, memory_seq_rm [6528, end)
+slot init_sampler: id  0 | task 16747 | init sampler, took 1.05 ms, tokens: text = 6532, total = 6532
+slot create_check: id  0 | task 16747 | erasing context checkpoint too close to an earlier one (pos_min = 4322, pos_max = 5181, n_tokens = 5182, size = 20.016 MiB)
+slot create_check: id  0 | task 16747 | created context checkpoint 31 of 32 (pos_min = 5645, pos_max = 6527, n_tokens = 6528, size = 20.016 MiB)
+slot print_timing: id  0 | task 16747 | prompt eval time =      49.66 ms /    94 tokens (    0.53 ms per token,  1892.68 tokens per second)
+slot print_timing: id  0 | task 16747 |        eval time =    1647.91 ms /   201 tokens (    8.24 ms per token,   121.37 tokens per second)
+slot print_timing: id  0 | task 16747 |       total time =    1697.58 ms /   295 tokens
+slot print_timing: id  0 | task 16747 |    graphs reused =      13984
+slot print_timing: id  0 | task 16747 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16747 | draft acceptance = 0.63285 (  131 accepted /   207 generated), mean len =  2.90
+slot print_timing: id  0 | task 16747 |      acc per pos = (0.739, 0.609, 0.551)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  579  16166  54339, #gen drafts =  54339, #acc drafts = 42587, #gen tokens = 163017, #acc tokens = 107362, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.642, 0.550), dur(b,g,a) = 7.239, 100773.408, 112.678 ms
+slot      release: id  0 | task 16747 | stop processing: n_tokens = 6732, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:38 | 200 |    1.73s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.987 (6529/6613) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.060 (395/6613) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.060 (395/6613) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.060 (395/6613) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.987 (> 0.100 thold), f_keep = 0.970
+srv   find_better:  - looking for better prompt, base f_keep = 0.970, f_sim = 0.987
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.060
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.060
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.060
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.205
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.060
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.260
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.060
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.060
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.060
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.060
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.060
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16819 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16819 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 6613
+slot   operator(): id  0 | task 16819 | cached n_tokens = 6529, memory_seq_rm [6529, end)
+slot create_check: id  0 | task 16819 | erasing context checkpoint too close to an earlier one (pos_min = 4423, pos_max = 5182, n_tokens = 5183, size = 20.016 MiB)
+slot create_check: id  0 | task 16819 | created context checkpoint 31 of 32 (pos_min = 5849, pos_max = 6528, n_tokens = 6529, size = 20.016 MiB)
+slot   operator(): id  0 | task 16819 | cached n_tokens = 6609, memory_seq_rm [6609, end)
+slot init_sampler: id  0 | task 16819 | init sampler, took 1.08 ms, tokens: text = 6613, total = 6613
+slot create_check: id  0 | task 16819 | erasing context checkpoint too close to an earlier one (pos_min = 4423, pos_max = 5217, n_tokens = 5218, size = 20.016 MiB)
+slot create_check: id  0 | task 16819 | created context checkpoint 31 of 32 (pos_min = 5849, pos_max = 6608, n_tokens = 6609, size = 20.016 MiB)
+slot print_timing: id  0 | task 16819 | prompt eval time =      48.82 ms /    84 tokens (    0.58 ms per token,  1720.50 tokens per second)
+slot print_timing: id  0 | task 16819 |        eval time =    1135.60 ms /   162 tokens (    7.05 ms per token,   141.77 tokens per second)
+slot print_timing: id  0 | task 16819 |       total time =    1184.43 ms /   246 tokens
+slot print_timing: id  0 | task 16819 |    graphs reused =      14029
+slot print_timing: id  0 | task 16819 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16819 | draft acceptance = 0.80851 (  114 accepted /   141 generated), mean len =  3.43
+slot print_timing: id  0 | task 16819 |      acc per pos = (0.915, 0.830, 0.681)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  580  16213  54386, #gen drafts =  54386, #acc drafts = 42630, #gen tokens = 163158, #acc tokens = 107476, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.642, 0.550), dur(b,g,a) = 7.252, 100915.535, 112.754 ms
+slot      release: id  0 | task 16819 | stop processing: n_tokens = 6774, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:39 | 200 |    1.22s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.986 (6610/6705) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.059 (395/6705) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.059 (395/6705) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.059 (395/6705) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.986 (> 0.100 thold), f_keep = 0.976
+srv   find_better:  - looking for better prompt, base f_keep = 0.976, f_sim = 0.986
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.059
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.059
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.059
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.202
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.059
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.256
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.059
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.059
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.059
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.059
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.059
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16869 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16869 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 6705
+slot   operator(): id  0 | task 16869 | cached n_tokens = 6610, memory_seq_rm [6610, end)
+slot create_check: id  0 | task 16869 | erasing context checkpoint too close to an earlier one (pos_min = 4488, pos_max = 5221, n_tokens = 5222, size = 20.016 MiB)
+slot create_check: id  0 | task 16869 | created context checkpoint 31 of 32 (pos_min = 5893, pos_max = 6609, n_tokens = 6610, size = 20.016 MiB)
+slot   operator(): id  0 | task 16869 | cached n_tokens = 6701, memory_seq_rm [6701, end)
+slot init_sampler: id  0 | task 16869 | init sampler, took 1.16 ms, tokens: text = 6705, total = 6705
+slot create_check: id  0 | task 16869 | erasing context checkpoint too close to an earlier one (pos_min = 4488, pos_max = 5309, n_tokens = 5310, size = 20.016 MiB)
+slot create_check: id  0 | task 16869 | created context checkpoint 31 of 32 (pos_min = 5893, pos_max = 6700, n_tokens = 6701, size = 20.016 MiB)
+slot print_timing: id  0 | task 16869 | prompt eval time =      50.25 ms /    95 tokens (    0.53 ms per token,  1890.51 tokens per second)
+slot print_timing: id  0 | task 16869 |        eval time =    1701.86 ms /   249 tokens (    6.86 ms per token,   145.72 tokens per second)
+slot print_timing: id  0 | task 16869 |       total time =    1752.12 ms /   344 tokens
+slot print_timing: id  0 | task 16869 |    graphs reused =      14097
+slot print_timing: id  0 | task 16869 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16869 | draft acceptance = 0.85238 (  179 accepted /   210 generated), mean len =  3.56
+slot print_timing: id  0 | task 16869 |      acc per pos = (0.943, 0.829, 0.786)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  581  16283  54456, #gen drafts =  54456, #acc drafts = 42696, #gen tokens = 163368, #acc tokens = 107655, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.643, 0.550), dur(b,g,a) = 7.263, 101132.381, 112.873 ms
+slot      release: id  0 | task 16869 | stop processing: n_tokens = 6954, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:41 | 200 |    1.78s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.972 (6702/6892) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.057 (395/6892) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.057 (395/6892) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.057 (395/6892) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.972 (> 0.100 thold), f_keep = 0.964
+srv   find_better:  - looking for better prompt, base f_keep = 0.964, f_sim = 0.972
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.057
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.057
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.057
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.196
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.057
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.249
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.057
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.057
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.057
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.057
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.057
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16942 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16942 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 6892
+slot   operator(): id  0 | task 16942 | cached n_tokens = 6702, memory_seq_rm [6702, end)
+slot create_check: id  0 | task 16942 | erasing context checkpoint too close to an earlier one (pos_min = 4619, pos_max = 5310, n_tokens = 5311, size = 20.016 MiB)
+slot create_check: id  0 | task 16942 | created context checkpoint 31 of 32 (pos_min = 6071, pos_max = 6701, n_tokens = 6702, size = 20.016 MiB)
+slot   operator(): id  0 | task 16942 | cached n_tokens = 6888, memory_seq_rm [6888, end)
+slot init_sampler: id  0 | task 16942 | init sampler, took 1.13 ms, tokens: text = 6892, total = 6892
+slot create_check: id  0 | task 16942 | erasing context checkpoint too close to an earlier one (pos_min = 4619, pos_max = 5390, n_tokens = 5391, size = 20.016 MiB)
+slot create_check: id  0 | task 16942 | created context checkpoint 31 of 32 (pos_min = 6071, pos_max = 6887, n_tokens = 6888, size = 20.016 MiB)
+slot print_timing: id  0 | task 16942 | prompt eval time =      62.17 ms /   190 tokens (    0.33 ms per token,  3056.33 tokens per second)
+slot print_timing: id  0 | task 16942 |        eval time =     792.89 ms /    85 tokens (    9.44 ms per token,   105.94 tokens per second)
+slot print_timing: id  0 | task 16942 |       total time =     855.06 ms /   275 tokens
+slot print_timing: id  0 | task 16942 |    graphs reused =      14128
+slot print_timing: id  0 | task 16942 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16942 | draft acceptance = 0.52525 (   52 accepted /    99 generated), mean len =  2.58
+slot print_timing: id  0 | task 16942 |      acc per pos = (0.788, 0.485, 0.303)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  582  16316  54489, #gen drafts =  54489, #acc drafts = 42722, #gen tokens = 163467, #acc tokens = 107707, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.642, 0.550), dur(b,g,a) = 7.275, 101235.692, 112.933 ms
+slot      release: id  0 | task 16942 | stop processing: n_tokens = 6977, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:42 | 200 | 891.03ms |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.994 (6889/6931) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.057 (395/6931) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.057 (395/6931) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.057 (395/6931) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.994 (> 0.100 thold), f_keep = 0.987
+srv   find_better:  - looking for better prompt, base f_keep = 0.987, f_sim = 0.994
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.057
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.057
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.057
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.195
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.057
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.248
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.057
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.057
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.057
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.057
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.057
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 16978 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 16978 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 6931
+slot   operator(): id  0 | task 16978 | cached n_tokens = 6889, memory_seq_rm [6889, end)
+slot create_check: id  0 | task 16978 | erasing context checkpoint too close to an earlier one (pos_min = 4733, pos_max = 5391, n_tokens = 5392, size = 20.016 MiB)
+slot create_check: id  0 | task 16978 | created context checkpoint 31 of 32 (pos_min = 6094, pos_max = 6888, n_tokens = 6889, size = 20.016 MiB)
+slot   operator(): id  0 | task 16978 | cached n_tokens = 6927, memory_seq_rm [6927, end)
+slot init_sampler: id  0 | task 16978 | init sampler, took 1.18 ms, tokens: text = 6931, total = 6931
+slot create_check: id  0 | task 16978 | erasing context checkpoint too close to an earlier one (pos_min = 4733, pos_max = 5471, n_tokens = 5472, size = 20.016 MiB)
+slot create_check: id  0 | task 16978 | created context checkpoint 31 of 32 (pos_min = 6094, pos_max = 6926, n_tokens = 6927, size = 20.016 MiB)
+slot print_timing: id  0 | task 16978 | prompt eval time =      44.93 ms /    42 tokens (    1.07 ms per token,   934.73 tokens per second)
+slot print_timing: id  0 | task 16978 |        eval time =    1549.98 ms /   186 tokens (    8.38 ms per token,   119.36 tokens per second)
+slot print_timing: id  0 | task 16978 |       total time =    1594.91 ms /   228 tokens
+slot print_timing: id  0 | task 16978 |    graphs reused =      14192
+slot print_timing: id  0 | task 16978 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 16978 | draft acceptance = 0.61538 (  120 accepted /   195 generated), mean len =  2.85
+slot print_timing: id  0 | task 16978 |      acc per pos = (0.815, 0.615, 0.415)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  583  16381  54554, #gen drafts =  54554, #acc drafts = 42775, #gen tokens = 163662, #acc tokens = 107827, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.642, 0.550), dur(b,g,a) = 7.294, 101434.589, 113.032 ms
+slot      release: id  0 | task 16978 | stop processing: n_tokens = 7116, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:43 | 200 |    1.63s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.981 (6931/7065) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.056 (395/7065) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.056 (395/7065) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.056 (395/7065) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.981 (> 0.100 thold), f_keep = 0.974
+srv   find_better:  - looking for better prompt, base f_keep = 0.974, f_sim = 0.981
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.056
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.056
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.056
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.192
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.056
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.243
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.056
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.056
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.056
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.056
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.056
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 17046 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 17046 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 7065
+slot   operator(): id  0 | task 17046 | cached n_tokens = 6931, memory_seq_rm [6931, end)
+slot create_check: id  0 | task 17046 | erasing context checkpoint too close to an earlier one (pos_min = 4755, pos_max = 5472, n_tokens = 5473, size = 20.016 MiB)
+slot create_check: id  0 | task 17046 | created context checkpoint 31 of 32 (pos_min = 6235, pos_max = 6930, n_tokens = 6931, size = 20.016 MiB)
+slot   operator(): id  0 | task 17046 | cached n_tokens = 7061, memory_seq_rm [7061, end)
+slot init_sampler: id  0 | task 17046 | init sampler, took 1.15 ms, tokens: text = 7065, total = 7065
+slot create_check: id  0 | task 17046 | erasing context checkpoint too close to an earlier one (pos_min = 4755, pos_max = 5553, n_tokens = 5554, size = 20.016 MiB)
+slot create_check: id  0 | task 17046 | created context checkpoint 31 of 32 (pos_min = 6235, pos_max = 7060, n_tokens = 7061, size = 20.016 MiB)
+slot print_timing: id  0 | task 17046 | prompt eval time =      57.72 ms /   134 tokens (    0.43 ms per token,  2321.71 tokens per second)
+slot print_timing: id  0 | task 17046 |        eval time =    1309.07 ms /   176 tokens (    7.48 ms per token,   133.68 tokens per second)
+slot print_timing: id  0 | task 17046 |       total time =    1366.79 ms /   310 tokens
+slot print_timing: id  0 | task 17046 |    graphs reused =      14244
+slot print_timing: id  0 | task 17046 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 17046 | draft acceptance = 0.74691 (  121 accepted /   162 generated), mean len =  3.24
+slot print_timing: id  0 | task 17046 |      acc per pos = (0.852, 0.722, 0.667)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  584  16435  54608, #gen drafts =  54608, #acc drafts = 42821, #gen tokens = 163824, #acc tokens = 107948, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.642, 0.550), dur(b,g,a) = 7.305, 101600.193, 113.123 ms
+slot      release: id  0 | task 17046 | stop processing: n_tokens = 7240, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:45 | 200 |     1.4s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.988 (7062/7147) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.055 (395/7147) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.055 (395/7147) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.055 (395/7147) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.988 (> 0.100 thold), f_keep = 0.975
+srv   find_better:  - looking for better prompt, base f_keep = 0.975, f_sim = 0.988
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.055
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.055
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.055
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.189
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.055
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.241
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.055
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.055
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.055
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.055
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.055
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 17103 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 17103 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 7147
+slot   operator(): id  0 | task 17103 | cached n_tokens = 7062, memory_seq_rm [7062, end)
+slot create_check: id  0 | task 17103 | erasing context checkpoint too close to an earlier one (pos_min = 4803, pos_max = 5554, n_tokens = 5555, size = 20.016 MiB)
+slot create_check: id  0 | task 17103 | created context checkpoint 31 of 32 (pos_min = 6358, pos_max = 7061, n_tokens = 7062, size = 20.016 MiB)
+slot   operator(): id  0 | task 17103 | cached n_tokens = 7143, memory_seq_rm [7143, end)
+slot init_sampler: id  0 | task 17103 | init sampler, took 1.22 ms, tokens: text = 7147, total = 7147
+slot create_check: id  0 | task 17103 | erasing context checkpoint too close to an earlier one (pos_min = 4934, pos_max = 5733, n_tokens = 5734, size = 20.016 MiB)
+slot create_check: id  0 | task 17103 | created context checkpoint 31 of 32 (pos_min = 6358, pos_max = 7142, n_tokens = 7143, size = 20.016 MiB)
+slot print_timing: id  0 | task 17103 | n_gen =    328, tg = 108.60 t/s, tg_3s = 108.93 t/s
+slot print_timing: id  0 | task 17103 | prompt eval time =      50.51 ms /    85 tokens (    0.59 ms per token,  1682.74 tokens per second)
+slot print_timing: id  0 | task 17103 |        eval time =    3676.82 ms /   435 tokens (    8.47 ms per token,   118.04 tokens per second)
+slot print_timing: id  0 | task 17103 |       total time =    3727.34 ms /   520 tokens
+slot print_timing: id  0 | task 17103 |    graphs reused =      14394
+slot print_timing: id  0 | task 17103 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 17103 | draft acceptance = 0.61438 (  282 accepted /   459 generated), mean len =  2.84
+slot print_timing: id  0 | task 17103 |      acc per pos = (0.739, 0.601, 0.503)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  585  16588  54761, #gen drafts =  54761, #acc drafts = 42934, #gen tokens = 164283, #acc tokens = 108230, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.642, 0.550), dur(b,g,a) = 7.317, 102081.812, 113.387 ms
+slot      release: id  0 | task 17103 | stop processing: n_tokens = 7582, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:48 | 200 |    3.76s |       127.0.0.1 | POST     "/v1/chat/completions"
+srv  server_strea: conv_id= (empty=1)
+slot       select: id  0 | task -1 |  - checking sim = 0.959 (7144/7453) > 0.100
+slot       select: id  1 | task -1 |  - checking sim = 0.053 (395/7453) > 0.100
+slot       select: id  2 | task -1 |  - checking sim = 0.053 (395/7453) > 0.100
+slot       select: id  3 | task -1 |  - checking sim = 0.053 (395/7453) > 0.100
+slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.959 (> 0.100 thold), f_keep = 0.942
+srv   find_better:  - looking for better prompt, base f_keep = 0.942, f_sim = 0.959
+srv   find_better:    - prompt with length    9546, lcp =     395, f_keep = 0.041, f_sim = 0.053
+srv   find_better:    - prompt with length    9808, lcp =     395, f_keep = 0.040, f_sim = 0.053
+srv   find_better:    - prompt with length   10320, lcp =     395, f_keep = 0.038, f_sim = 0.053
+srv   find_better:    - prompt with length    1704, lcp =    1354, f_keep = 0.795, f_sim = 0.182
+srv   find_better:    - prompt with length   11028, lcp =     395, f_keep = 0.036, f_sim = 0.053
+srv   find_better:    - prompt with length    1898, lcp =    1719, f_keep = 0.906, f_sim = 0.231
+srv   find_better:    - prompt with length   11250, lcp =     395, f_keep = 0.035, f_sim = 0.053
+srv   find_better:    - prompt with length   10540, lcp =     395, f_keep = 0.037, f_sim = 0.053
+srv   find_better:    - prompt with length   10544, lcp =     395, f_keep = 0.037, f_sim = 0.053
+srv   find_better:    - prompt with length   11449, lcp =     395, f_keep = 0.035, f_sim = 0.053
+srv   find_better:    - prompt with length   10858, lcp =     395, f_keep = 0.036, f_sim = 0.053
+slot launch_slot_: id  0 | task -1 | sampler chain: logits -> ?penalties -> ?dry -> ?top-n-sigma -> top-k -> ?typical -> top-p -> ?min-p -> ?xtc -> ?temp-ext -> dist 
+slot launch_slot_: id  0 | task -1 | sampler params: 
+	repeat_last_n = 64, repeat_penalty = 1.000, frequency_penalty = 0.000, presence_penalty = 0.000
+	dry_multiplier = 0.000, dry_base = 1.750, dry_allowed_length = 2, dry_penalty_last_n = 64
+	top_k = 64, top_p = 0.950, min_p = 0.000, xtc_probability = 0.000, xtc_threshold = 0.100, typical_p = 1.000, top_n_sigma = -1.000, temp = 1.000
+	mirostat = 0, mirostat_lr = 0.100, mirostat_ent = 5.000, adaptive_target = -1.000, adaptive_decay = 0.900
+slot launch_slot_: id  0 | task 17259 | processing task, is_child = 0
+slot cache_idle_s: id  1 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11449, total state size = 199.028 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  2 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 10858, total state size = 189.787 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot cache_idle_s: id  3 | task -1 | saving idle slot to prompt cache
+srv   prompt_save:  - saving prompt with length 11028, total state size = 192.445 MiB (draft: 0.000 MiB)
+srv         alloc:  - prompt is already in the cache, skipping
+slot   operator(): id  0 | task 17259 | new prompt, n_ctx_slot = 32768, n_keep = 4, task.n_tokens = 7453
+slot   operator(): id  0 | task 17259 | cached n_tokens = 7144, memory_seq_rm [7144, end)
+slot create_check: id  0 | task 17259 | erasing context checkpoint too close to an earlier one (pos_min = 5009, pos_max = 5734, n_tokens = 5735, size = 20.016 MiB)
+slot create_check: id  0 | task 17259 | created context checkpoint 31 of 32 (pos_min = 6558, pos_max = 7143, n_tokens = 7144, size = 20.016 MiB)
+slot   operator(): id  0 | task 17259 | cached n_tokens = 7449, memory_seq_rm [7449, end)
+slot init_sampler: id  0 | task 17259 | init sampler, took 1.25 ms, tokens: text = 7453, total = 7453
+slot create_check: id  0 | task 17259 | erasing context checkpoint too close to an earlier one (pos_min = 5009, pos_max = 5768, n_tokens = 5769, size = 20.016 MiB)
+slot create_check: id  0 | task 17259 | created context checkpoint 31 of 32 (pos_min = 6633, pos_max = 7448, n_tokens = 7449, size = 20.016 MiB)
+slot print_timing: id  0 | task 17259 | prompt eval time =      80.64 ms /   309 tokens (    0.26 ms per token,  3831.85 tokens per second)
+slot print_timing: id  0 | task 17259 |        eval time =    2821.05 ms /   314 tokens (    9.01 ms per token,   110.95 tokens per second)
+slot print_timing: id  0 | task 17259 |       total time =    2901.69 ms /   623 tokens
+slot print_timing: id  0 | task 17259 |    graphs reused =      14510
+slot print_timing: id  0 | task 17259 |   graph reallocs =          0    /     0        (same size) / (changed size)
+slot print_timing: id  0 | task 17259 | draft acceptance = 0.55367 (  196 accepted /   354 generated), mean len =  2.66
+slot print_timing: id  0 | task 17259 |      acc per pos = (0.695, 0.559, 0.407)
+spec common_specu: statistics        draft-mtp: #calls(b,g,a) =  586  16706  54879, #gen drafts =  54879, #acc drafts = 43016, #gen tokens = 164637, #acc tokens = 108426, #mean acc len = 2.98, #acc rate/pos = (0.784, 0.642, 0.550), dur(b,g,a) = 7.329, 102451.448, 113.576 ms
+slot      release: id  0 | task 17259 | stop processing: n_tokens = 7767, truncated = 0
+srv  update_slots: all slots are idle
+[GIN] 2026/12/01 - 06:54:51 | 200 |    2.94s |       127.0.0.1 | POST     "/v1/chat/completions"
+[GIN] 2026/12/01 - 06:54:51 | 200 |  36.14µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/12/01 - 06:54:51 | 200 |   1.38ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/12/01 - 06:54:51 | 200 | 154.619µs |       127.0.0.1 | POST     "/api/generate"
+[GIN] 2026/12/01 - 06:54:51 | 200 | 26.619µs |       127.0.0.1 | HEAD     "/"
+[GIN] 2026/12/01 - 06:54:51 | 200 |   1.51ms |       127.0.0.1 | POST     "/api/show"
+[GIN] 2026/12/01 - 06:54:52 | 200 |  589.4ms |       127.0.0.1 | POST     "/api/generate"
