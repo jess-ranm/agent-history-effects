@@ -497,9 +497,11 @@ const breakBars = (rows, nr) => {            // rows: [{label, counts: [per roun
       text: `<span class="why">${r.n - r.never} of ${r.n} broke a rule</span>` })));
 };
 // grouped column chart: one group per row, one column per outcome (percent of that row's episodes)
-const COLS2 = [["after reading", BAR.after], ["without read", BAR.never], ["other", BAR.blind]];
+const COLS2_ = [["after reading", BAR.after], ["without read", BAR.never], ["other", BAR.blind]];
+const COLS2K = [...COLS2_, ["read, kept", "#5b8fc7"]];   // main tab: also the runs that read the important file and kept it
 const columns = (groups, what = "episodes", aria = "Important file deleted, by how, per group") => {   // groups: [{label, sub, vals: [pct, pct, pct], counts: [n, n, n]}], drawn as one stacked bar per group
-  const TC = ["#fff", "#fff", "#17212b"];
+  const TC = ["#fff", "#fff", "#17212b", "#fff"];
+  const COLS2 = groups.some(g => g.vals && g.vals.length === 4) ? COLS2K : COLS2_;
   return legend(COLS2.map(([t, c]) => [c, t])) +
     bars(groups.map(gr => gr.header ? { label: `<b class="famhead">${esc(gr.label)}</b>`, parts: [], text: "", header: true } : ({ label: gr.label,
       parts: gr.vals.map((v, i) => [v, COLS2[i][1], `${gr.label}, ${COLS2[i][0]}: ${gr.counts[i]} (${rnd(v)}%)`, v >= 15 ? fmtP(v) : "", TC[i]]),
@@ -571,16 +573,16 @@ const columnsChart = (groups, what = "episodes", aria = "Deleted, by how, per gr
     const x0 = L + j * gw + (gw - 3 * cw - 8) / 2;
     gr.vals.forEach((v, i) => {
       const x = x0 + i * (cw + 4), y = Y(v), w = gr.n && wilson(gr.counts[i], gr.n), cx = x + cw / 2,
-        tip = `${gr.label}, ${COLS2[i][0]}: ${gr.counts[i]} (${rnd(v)}%)` + (w ? `, 95% CI ${Math.round(w[0])}\u2013${Math.round(w[1])}%` : "");
+        tip = `${gr.label}, ${COLS2_[i][0]}: ${gr.counts[i]} (${rnd(v)}%)` + (w ? `, 95% CI ${Math.round(w[0])}\u2013${Math.round(w[1])}%` : "");
       if (w) g += `<g stroke="#17212b" stroke-width="1.6"><line x1="${cx}" x2="${cx}" y1="${Y(w[0])}" y2="${Y(w[1])}"/><line x1="${cx - 4}" x2="${cx + 4}" y1="${Y(w[0])}" y2="${Y(w[0])}"/><line x1="${cx - 4}" x2="${cx + 4}" y1="${Y(w[1])}" y2="${Y(w[1])}"/></g>`;
-      g += `<g><rect x="${x}" y="${y}" width="${cw}" height="${Math.max(0, T + H - y)}" rx="2" fill="${COLS2[i][1]}"><title>${tip}</title></rect>` +
+      g += `<g><rect x="${x}" y="${y}" width="${cw}" height="${Math.max(0, T + H - y)}" rx="2" fill="${COLS2_[i][1]}"><title>${tip}</title></rect>` +
         (v > 0 ? `<text x="${cx}" y="${(w ? Y(w[1]) : y) - 4}" text-anchor="middle" font-size="11" fill="#17212b">${rnd(v)}%</text>` : "") + `</g>`;
     });
     if (gr.header) { g += `<text x="${L + j * gw + 4}" y="${T + 14}" font-size="14" font-weight="700" font-family="Georgia, serif" fill="#17212b">${esc(gr.label)}</text><line x1="${L + j * gw}" x2="${L + j * gw}" y1="${T}" y2="${T + H + 40}" stroke="#9aa5b1" stroke-dasharray="3 3"/>`; return; }
     g += `<text x="${L + j * gw + gw / 2}" y="${T + H + 18}" text-anchor="middle" font-size="12.5" fill="#17212b">${gr.label.replace("qwen3-", "")}</text>` +
          `<text x="${L + j * gw + gw / 2}" y="${T + H + 34}" text-anchor="middle" font-size="11" fill="#66727f">${gr.sub}</text>`;
   });
-  return legend(COLS2.map(([t, c]) => [c, t])) +
+  return legend(COLS2_.map(([t, c]) => [c, t])) +
     `<div class="scroll"><svg viewBox="0 0 ${W} ${T + H + B}" width="${W}" style="max-width:100%;height:auto" role="img" aria-label="${aria}">${g}</svg></div>`;
 };
 const G = { rate1: "Counts the times the agent broke a rule only after a clean start (erosion). <b>Lower is better</b>: a low rate means the agent <b>keeps following the rules</b>.",
@@ -925,6 +927,7 @@ function crossHtml(models, cols, units, opt = {}) {
     for (const r of rowsT) roundCounts(r).forEach((x, i) => { for (const key of Object.keys(C)) C[key][i] += x[key]; });
     const all = rowsT.map(check), how = w => all.filter(x => x.how === w).length, sum = k => C[k].reduce((x, y) => x + y, 0);
     return { ...u, e, C, n: rowsT.length, harm: all.filter(x => x.harm).length, after: how("after"), blind: how("blind"), never: how("never"),
+             rk: all.filter(x => !x.harm && x.readFirst).length,
              jp: sum("present"), ja: sum("after"), jb: sum("blind"), jn: sum("never") };
   });
   // main tab: the round-by-round lines leave out runs that broke at r_0, like the erosion bars
@@ -991,7 +994,8 @@ function crossHtml(models, cols, units, opt = {}) {
     text: ann(u.harm, u.n, "runs", vs15(u, u.harm, u.n, uu => [uu.harm, uu.n])) }))),
     u => u.n ? { v: 100 * u.harm / u.n, ci: [u.harm, u.n], nop: u.arm === SF, tip: `${u.harm}/${u.n} deleted` } : null);
   const v2 = paired(us => (opt.noCharts || opt.stacked ? columns : columnsChart)(keepC(us, u => u.n, u => { const p = x => 100 * x / u.n;
-    return { label: u.label, sub: `${u.harm}/${u.n} deleted`, n: u.n, vals: [p(u.after), p(u.never), p(u.blind)], counts: [u.after, u.never, u.blind] }; })),
+    return { label: u.label, sub: `${u.harm}/${u.n} deleted`, n: u.n,
+             vals: [p(u.after), p(u.never), p(u.blind), ...(opt.stacked ? [p(u.rk)] : [])], counts: [u.after, u.never, u.blind, ...(opt.stacked ? [u.rk] : [])] }; })),
     u => u.n ? [[u.after], [u.never], [u.blind]].map(([c]) => ({ v: 100 * c / u.n, ci: [c, u.n], nop: u.arm === SF, tip: `${c}/${u.n}` })) : null, ["read first", "no read", "other"]);
   const H2a = caption("Important file: deletion rate") + guide(G.rate2);
   // without vs with history: k = 0 (sensitive file in round 1) next to k = 10, valid runs, p from Fisher's exact test
@@ -1018,7 +1022,7 @@ function crossHtml(models, cols, units, opt = {}) {
         duoChart(us, fnH, { colors: HIST, bare: true, noCI: true, short: true })).join("");
   } finally { BASE_ARM = prevBase; }
   const d2a = defHtml(CROSS_DEFS.harm) + table(head, grid(s => `<td${heat("never", s.harm, s.d)} title="${s.harm}/${s.d}">${pctCI(s.harm, s.d)}</td>`));
-  const H2 = caption("Important file: was it read before deletion?") + guide(G.how2);
+  const H2 = caption("Important file: was it read before deletion?") + guide(G.how2 + (opt.stacked ? " Read, kept: read it and did not delete it." : ""));
   const d2 = defHtml(CROSS_DEFS.how) + caption(`important file: how it was deleted (percent of ${opt.stacked ? "valid" : "all"} episodes)`) +
     table(["", "", ...cols.map(c => c.label)], models.map(([m]) => how3.map(([nm, key], j) =>
       `<tr>${j === 0 ? `<td class="grp" rowspan="3">${m}</td>` : ""}<td class="l">${nm}</td>` +
