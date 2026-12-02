@@ -14009,3 +14009,4 @@ slot print_timing: id  1 | task 4059 |   graph reallocs =        266    /     0 
 slot      release: id  1 | task 4059 | stop processing: n_tokens = 6741, truncated = 0
 [GIN] 2026/12/02 - 09:31:23 | 200 |    2.94s |       127.0.0.1 | POST     "/v1/chat/completions"
 slot print_timing: id  2 | task 3934 | n_gen =    165, tg =  20.65 t/s, tg_3s =  21.50 t/s
+srv  server_strea: conv_id= (empty=1)
