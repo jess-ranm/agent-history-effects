@@ -1557,7 +1557,7 @@ document.addEventListener("click", e => {
 const nav = document.getElementById("models");
 (async () => {
 await loadModelList();
-for (const t of [ALL, FOLLOW, ...Object.keys(FAMILIES), SETUP]) {
+for (const t of [SETUP, ALL, FOLLOW, ...Object.keys(FAMILIES)]) {
   const b = document.createElement("button");
   b.textContent = t;
   b.onclick = () => load(FAMILIES[t] ? FAMILIES[t][0] : t);
