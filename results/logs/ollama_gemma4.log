@@ -7376,3 +7376,4 @@ slot   operator(): id  2 | task 6424 | cached n_tokens = 2260, memory_seq_rm [22
 slot init_sampler: id  2 | task 6424 | init sampler, took 0.41 ms, tokens: text = 2264, total = 2264
 slot create_check: id  2 | task 6424 | erasing context checkpoint too close to an earlier one (pos_min = 0, pos_max = 1037, n_tokens = 1038, size = 6.012 MiB)
 slot create_check: id  2 | task 6424 | created context checkpoint 31 of 32 (pos_min = 503, pos_max = 2259, n_tokens = 2260, size = 6.012 MiB)
+slot print_timing: id  1 | task 6292 | n_gen =    404, tg =  66.79 t/s, tg_3s =  60.94 t/s
