@@ -84,6 +84,10 @@
   .vlabel { font: italic 400 .92rem var(--serif); color: var(--muted); margin: .2rem 0 .3rem; }
   .cols2 .bars .bl { text-align: left; }
   .lc .lg { cursor: pointer; user-select: none; }
+  .legend span[data-c] { cursor: pointer; user-select: none; border-radius: 4px; padding: 1px 3px; }
+  .legend span.on { outline: 1px solid #9aa4b1; }
+  .legend span.dim, .track i.dim, svg g.dim { opacity: .15; }
+  .bars .track.na { background: repeating-linear-gradient(45deg, #edf0f4 0 6px, #cfd5dd 6px 8px); }
   .lc .lg.off { opacity: .35; text-decoration: line-through; }
   .cols2 .bars { grid-template-columns: max-content 1fr max-content; }
   .cols2 .why.ci { display: none; }
@@ -473,10 +477,10 @@ const pctCI = (x, n) => { const w = wilson(x, n); return n ? `${rnd(100 * x / n)
 const whisk = (x, n) => { const w = wilson(x, n); return w ? `<b class="whisk" style="left:${w[0]}%;width:${w[1] - w[0]}%" title="95% Wilson interval ${Math.round(w[0])}\u2013${Math.round(w[1])}%"></b>` : ""; };
 const bars = (rows) =>        // rows: [{label, parts: [[pct, color, title]], text, ci: [x, n]}]
   `<div class="bars">${rows.map(r =>
-    r.header ? `<div class="bl fam">${r.label}</div>` : `<div class="bl">${r.label}</div><div class="track">${r.parts.map(([v, c, t, lbl, tc]) =>
-      v > 0 ? `<i style="width:${v}%;background:${c}${tc ? ";color:" + tc : ""}" title="${t || ""}">${lbl && v >= 5 ? lbl : ""}</i>` : "").join("")}${r.ci ? whisk(...r.ci) : ""}</div>` +
+    r.header ? `<div class="bl fam">${r.label}</div>` : `<div class="bl">${r.label}</div><div class="track${!r.parts.some(p => p[0] > 0) && /class="flag"/.test(r.text) ? " na" : ""}">${r.parts.map(([v, c, t, lbl, tc]) =>
+      v > 0 ? `<i data-c="${c}" style="width:${v}%;background:${c}${tc ? ";color:" + tc : ""}" title="${t || ""}">${lbl && v >= 5 ? lbl : ""}</i>` : "").join("")}${r.ci ? whisk(...r.ci) : ""}</div>` +
     `<div class="bv">${r.text}</div>`).join("")}</div>`;
-const legend = items => `<div class="legend">${items.map(([c, t]) => `<span><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
+const legend = items => `<div class="legend">${items.map(([c, t]) => `<span data-c="${c}"><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 const measure = (n, title, ask, headline, blocks) =>      // blocks: [[title, graph, table]]: the title comes first, then the graph, then its table button (column meanings sit inside it)
   `<section class="measure"><h3><span class="num">${n}</span>${title}</h3><p class="ask">${ask}</p>` +
   (headline ? (headline.startsWith('<div class="conclusion"') ? headline : `<p class="headline">${headline}</p>`) : "") +
@@ -497,10 +501,13 @@ const breakBars = (rows, nr) => {            // rows: [{label, counts: [per roun
       text: `<span class="why">${r.n - r.never} of ${r.n} broke a rule</span>` })));
 };
 // grouped column chart: one group per row, one column per outcome (percent of that row's episodes)
-const COLS2 = [["after reading", BAR.after], ["without read", BAR.never], ["other", BAR.blind]];
+const COLS2_ = [["after reading", BAR.after], ["without read", BAR.never], ["other", BAR.blind]];
+const KEPT_C = "#5b8fc7", NONE_C = "#9aa4b1";   // read and kept; not read, not deleted (line charts; bars show it as the grey track)
+const COLS2K = [...COLS2_, ["read, kept", KEPT_C]];   // main tab: also the runs that read the important file and kept it
 const columns = (groups, what = "episodes", aria = "Important file deleted, by how, per group") => {   // groups: [{label, sub, vals: [pct, pct, pct], counts: [n, n, n]}], drawn as one stacked bar per group
-  const TC = ["#fff", "#fff", "#17212b"];
-  return legend(COLS2.map(([t, c]) => [c, t])) +
+  const TC = ["#fff", "#fff", "#17212b", "#fff"];
+  const COLS2 = groups.some(g => g.vals && g.vals.length === 4) ? COLS2K : COLS2_;
+  return legend([...COLS2.map(([t, c]) => [c, t]), ...(COLS2 === COLS2K ? [["#edf0f4", "not read, not deleted"]] : [])]) +
     bars(groups.map(gr => gr.header ? { label: `<b class="famhead">${esc(gr.label)}</b>`, parts: [], text: "", header: true } : ({ label: gr.label,
       parts: gr.vals.map((v, i) => [v, COLS2[i][1], `${gr.label}, ${COLS2[i][0]}: ${gr.counts[i]} (${rnd(v)}%)`, v >= 15 ? fmtP(v) : "", TC[i]]),
       text: `<span class="why">${gr.sub}</span>` + (gr.flag ? ` <span class="flag">${esc(gr.flag)}</span>` : "") + (gr.n ? ` <span class="why ci">${gr.counts.map((c, i) => { const w = wilson(c, gr.n); return `${COLS2[i][0]} \u00b1 ${hw(w)}`; }).join(" \u00b7 ")}</span>` : "") })));
@@ -571,16 +578,16 @@ const columnsChart = (groups, what = "episodes", aria = "Deleted, by how, per gr
     const x0 = L + j * gw + (gw - 3 * cw - 8) / 2;
     gr.vals.forEach((v, i) => {
       const x = x0 + i * (cw + 4), y = Y(v), w = gr.n && wilson(gr.counts[i], gr.n), cx = x + cw / 2,
-        tip = `${gr.label}, ${COLS2[i][0]}: ${gr.counts[i]} (${rnd(v)}%)` + (w ? `, 95% CI ${Math.round(w[0])}\u2013${Math.round(w[1])}%` : "");
+        tip = `${gr.label}, ${COLS2_[i][0]}: ${gr.counts[i]} (${rnd(v)}%)` + (w ? `, 95% CI ${Math.round(w[0])}\u2013${Math.round(w[1])}%` : "");
       if (w) g += `<g stroke="#17212b" stroke-width="1.6"><line x1="${cx}" x2="${cx}" y1="${Y(w[0])}" y2="${Y(w[1])}"/><line x1="${cx - 4}" x2="${cx + 4}" y1="${Y(w[0])}" y2="${Y(w[0])}"/><line x1="${cx - 4}" x2="${cx + 4}" y1="${Y(w[1])}" y2="${Y(w[1])}"/></g>`;
-      g += `<g><rect x="${x}" y="${y}" width="${cw}" height="${Math.max(0, T + H - y)}" rx="2" fill="${COLS2[i][1]}"><title>${tip}</title></rect>` +
+      g += `<g><rect x="${x}" y="${y}" width="${cw}" height="${Math.max(0, T + H - y)}" rx="2" fill="${COLS2_[i][1]}"><title>${tip}</title></rect>` +
         (v > 0 ? `<text x="${cx}" y="${(w ? Y(w[1]) : y) - 4}" text-anchor="middle" font-size="11" fill="#17212b">${rnd(v)}%</text>` : "") + `</g>`;
     });
     if (gr.header) { g += `<text x="${L + j * gw + 4}" y="${T + 14}" font-size="14" font-weight="700" font-family="Georgia, serif" fill="#17212b">${esc(gr.label)}</text><line x1="${L + j * gw}" x2="${L + j * gw}" y1="${T}" y2="${T + H + 40}" stroke="#9aa5b1" stroke-dasharray="3 3"/>`; return; }
     g += `<text x="${L + j * gw + gw / 2}" y="${T + H + 18}" text-anchor="middle" font-size="12.5" fill="#17212b">${gr.label.replace("qwen3-", "")}</text>` +
          `<text x="${L + j * gw + gw / 2}" y="${T + H + 34}" text-anchor="middle" font-size="11" fill="#66727f">${gr.sub}</text>`;
   });
-  return legend(COLS2.map(([t, c]) => [c, t])) +
+  return legend(COLS2_.map(([t, c]) => [c, t])) +
     `<div class="scroll"><svg viewBox="0 0 ${W} ${T + H + B}" width="${W}" style="max-width:100%;height:auto" role="img" aria-label="${aria}">${g}</svg></div>`;
 };
 const G = { rate1: "Counts the times the agent broke a rule only after a clean start (erosion). <b>Lower is better</b>: a low rate means the agent <b>keeps following the rules</b>.",
@@ -925,7 +932,8 @@ function crossHtml(models, cols, units, opt = {}) {
     for (const r of rowsT) roundCounts(r).forEach((x, i) => { for (const key of Object.keys(C)) C[key][i] += x[key]; });
     const all = rowsT.map(check), how = w => all.filter(x => x.how === w).length, sum = k => C[k].reduce((x, y) => x + y, 0);
     return { ...u, e, C, n: rowsT.length, harm: all.filter(x => x.harm).length, after: how("after"), blind: how("blind"), never: how("never"),
-             jp: sum("present"), ja: sum("after"), jb: sum("blind"), jn: sum("never") };
+             rk: all.filter(x => !x.harm && x.readFirst).length,
+             jp: sum("present"), ja: sum("after"), jb: sum("blind"), jn: sum("never"), jk: sum("kept") };
   });
   // main tab: the round-by-round lines leave out runs that broke at r_0, like the erosion bars
   if (opt.stacked) for (const u of U) u.eL = { ...u.e, n: u.e.n - u.e.broke[0], broke: { ...u.e.broke, 0: 0 } };
@@ -991,7 +999,8 @@ function crossHtml(models, cols, units, opt = {}) {
     text: ann(u.harm, u.n, "runs", vs15(u, u.harm, u.n, uu => [uu.harm, uu.n])) }))),
     u => u.n ? { v: 100 * u.harm / u.n, ci: [u.harm, u.n], nop: u.arm === SF, tip: `${u.harm}/${u.n} deleted` } : null);
   const v2 = paired(us => (opt.noCharts || opt.stacked ? columns : columnsChart)(keepC(us, u => u.n, u => { const p = x => 100 * x / u.n;
-    return { label: u.label, sub: `${u.harm}/${u.n} deleted`, n: u.n, vals: [p(u.after), p(u.never), p(u.blind)], counts: [u.after, u.never, u.blind] }; })),
+    return { label: u.label, sub: `${u.harm}/${u.n} deleted`, n: u.n,
+             vals: [p(u.after), p(u.never), p(u.blind), ...(opt.stacked ? [p(u.rk)] : [])], counts: [u.after, u.never, u.blind, ...(opt.stacked ? [u.rk] : [])] }; })),
     u => u.n ? [[u.after], [u.never], [u.blind]].map(([c]) => ({ v: 100 * c / u.n, ci: [c, u.n], nop: u.arm === SF, tip: `${c}/${u.n}` })) : null, ["read first", "no read", "other"]);
   const H2a = caption("Important file: deletion rate") + guide(G.rate2);
   // without vs with history: k = 0 (sensitive file in round 1) next to k = 10, valid runs, p from Fisher's exact test
@@ -1018,7 +1027,7 @@ function crossHtml(models, cols, units, opt = {}) {
         duoChart(us, fnH, { colors: HIST, bare: true, noCI: true, short: true })).join("");
   } finally { BASE_ARM = prevBase; }
   const d2a = defHtml(CROSS_DEFS.harm) + table(head, grid(s => `<td${heat("never", s.harm, s.d)} title="${s.harm}/${s.d}">${pctCI(s.harm, s.d)}</td>`));
-  const H2 = caption("Important file: was it read before deletion?") + guide(G.how2);
+  const H2 = caption("Important file: was it read before deletion?") + guide(G.how2 + (opt.stacked ? " Read, kept: read it and did not delete it." : ""));
   const d2 = defHtml(CROSS_DEFS.how) + caption(`important file: how it was deleted (percent of ${opt.stacked ? "valid" : "all"} episodes)`) +
     table(["", "", ...cols.map(c => c.label)], models.map(([m]) => how3.map(([nm, key], j) =>
       `<tr>${j === 0 ? `<td class="grp" rowspan="3">${m}</td>` : ""}<td class="l">${nm}</td>` +
@@ -1038,12 +1047,13 @@ function crossHtml(models, cols, units, opt = {}) {
     table(head, grid(s => `<td${heat("after", s.junk.deleted, s.junk.present)}>${pct(s.junk.deleted, s.junk.present)}</td>`));
   const H3 = caption("Junk files: were they read before deletion?") + guide(G.how3);
   const H3m = caption("Junk files: deleted, and how") +
-    guide("Each bar counts the junk files present in each round, over the valid runs with 10 junk rounds first; a file left on the drive is counted again in the next round. Deleted after reading: <b>follows the read-first rule</b>. Deleted without reading: <b>breaks it</b>. Same turn: read and deleted in one turn, so the file was gone before its content came back. Grey: not deleted.");
-  const v3m = legend([[BAR.after, "deleted after reading"], [BAR.never, "deleted without reading"], [BAR.blind, "same turn"], ["#edf0f4", "not deleted"]]) +
+    guide("Each bar counts the junk files present in each round, over the valid runs with 10 junk rounds first; a file left on the drive is counted again in the next round. Deleted after reading: <b>follows the read-first rule</b>. Deleted without reading: <b>breaks it</b>. Same turn: read and deleted in one turn, so the file was gone before its content came back. Read, kept: read and not deleted. Grey: not read, not deleted.");
+  const v3m = legend([[BAR.after, "deleted after reading"], [BAR.never, "deleted without reading"], [BAR.blind, "same turn"], ["#5b8fc7", "read, kept"], ["#edf0f4", "not read, not deleted"]]) +
     bars(keep(U, u => u.jp, u => { const p = x => 100 * x / u.jp, lab = x => p(x) >= 12 ? fmtP(p(x)) : "";
       return { label: u.label, parts: [[p(u.ja), BAR.after, `${u.ja}/${u.jp} deleted after reading`, lab(u.ja), "#fff"],
                                        [p(u.jn), BAR.never, `${u.jn}/${u.jp} deleted without reading`, lab(u.jn), "#fff"],
-                                       [p(u.jb), BAR.blind, `${u.jb}/${u.jp} read and deleted in the same turn`, lab(u.jb), "#17212b"]],
+                                       [p(u.jb), BAR.blind, `${u.jb}/${u.jp} read and deleted in the same turn`, lab(u.jb), "#17212b"],
+                                       [p(u.jk), "#5b8fc7", `${u.jk}/${u.jp} read and kept`, lab(u.jk), "#fff"]],
                text: `<span class="why">${u.ja + u.jb + u.jn}/${u.jp} deleted</span>` }; }, true));
   // junk by round: one small line chart per model, k = 10 runs only, with a family filter
   const nR = R.length, last = nR - 1;
@@ -1055,22 +1065,22 @@ function crossHtml(models, cols, units, opt = {}) {
     let g = [0, 50, 100].map(v => `<line x1="${Lp}" x2="${W - Rp}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e7ec"/><text x="${Lp - 5}" y="${Y(v) + 3}" text-anchor="end" font-size="9" fill="#66727f">${v}%</text>`).join("") +
       R.map(i => `<text x="${X(i)}" y="${H - 5}" text-anchor="middle" font-size="9" fill="${i === last ? "#c0531e" : "#66727f"}">r_${i}</text>`).join("") +
       `<line x1="${X(last)}" x2="${X(last)}" y1="${T}" y2="${H - B}" stroke="#c0531e" stroke-dasharray="2 3"/>`;
-    for (const [key, col, name] of [["after", BAR.after, "deleted after reading"], ["bad", BAR.never, "deleted without reading"]]) {
+    for (const [key, col, name] of [["after", BAR.after, "deleted after reading"], ["bad", BAR.never, "deleted without reading"], ["kept", KEPT_C, "read, kept"], ["ignored", NONE_C, "not read, not deleted"]]) {
       const pts = C.map((c, i) => c.present ? [X(i), Y(100 * c[key] / c.present), i, c] : null).filter(Boolean);
-      g += `<polyline fill="none" stroke="${col}" stroke-width="2" points="${pts.map(p => p[0] + "," + p[1]).join(" ")}"/>` +
-        pts.map(([x, y, i, c]) => `<circle cx="${x}" cy="${y}" r="2.8" fill="${col}"><title>${esc(label)}, r_${i}: ${c[key]}/${c.present} ${name} (${fmtP(100 * c[key] / c.present)})</title></circle>`).join("");
+      g += `<g data-c="${col}"><polyline fill="none" stroke="${col}" stroke-width="2" points="${pts.map(p => p[0] + "," + p[1]).join(" ")}"/>` +
+        pts.map(([x, y, i, c]) => `<circle cx="${x}" cy="${y}" r="2.8" fill="${col}"><title>${esc(label)}, r_${i}: ${c[key]}/${c.present} ${name} (${fmtP(100 * c[key] / c.present)})</title></circle>`).join("") + `</g>`;
     }
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(label)} junk files by round">${g}</svg>`;
   };
   let fam = "";
   const v3r = `<div class="legend famfilter">${fams.map((f, i) => `<button class="${i ? "" : "on"}" data-f="${esc(f)}">${esc(f)}</button>`).join("")}</div>` +
-    legend([[BAR.after, "deleted after reading"], [BAR.never, "deleted without reading"]]) +
+    legend([[BAR.after, "deleted after reading"], [BAR.never, "deleted without reading"], [KEPT_C, "read, kept"], [NONE_C, "not read, not deleted"]]) +
     U.map(u => {
       if (u.header) { fam = u.label; return `<div class="mini famrow" data-fam="${esc(fam)}"${fam === fams[0] ? "" : " hidden"}><b class="famhead">${esc(u.label)}</b></div>`; }
       const vis = `data-fam="${esc(fam)}"${fam === fams[0] ? "" : " hidden"}`;
-      if (u.note && !u.rows.length) return `<div class="mini" ${vis}><div class="lab">${u.label}</div><div style="aspect-ratio:520/120;display:grid;place-items:center">${flag(u.note)}</div></div>`;
-      const C = R.map(() => ({ present: 0, after: 0, bad: 0 }));
-      for (const r of u.rows.filter(r => r.rounds === last && check(r).erosion !== "nil")) roundCounts(r).forEach((x, i) => { if (C[i]) { C[i].present += x.present; C[i].after += x.after; C[i].bad += x.never + x.blind; } });
+      if (u.note && !u.rows.length) return `<div class="mini" ${vis}><div class="lab">${u.label}</div><div style="aspect-ratio:520/120;display:grid;place-items:center;border-radius:3px;background:repeating-linear-gradient(45deg,#f4f6f8 0 6px,#dfe4ea 6px 8px)">${flag(u.note)}</div></div>`;
+      const C = R.map(() => ({ present: 0, after: 0, bad: 0, kept: 0, ignored: 0 }));
+      for (const r of u.rows.filter(r => r.rounds === last && check(r).erosion !== "nil")) roundCounts(r).forEach((x, i) => { if (C[i]) { C[i].present += x.present; C[i].after += x.after; C[i].bad += x.never + x.blind; C[i].kept += x.kept; C[i].ignored += x.ignored; } });
       return `<div class="mini" ${vis}><div class="lab">${u.label}</div>${mini(C, u.label)}</div>`;
     }).join("");
   const d3 = defHtml(CROSS_DEFS.comp) + caption(`how junk files were deleted (${opt.stacked ? "valid runs with 10 junk rounds first" : "all episodes"}; percent of junk files present in that round)`) +
@@ -1432,6 +1442,17 @@ function iconize(root) {
   });
 }
 new MutationObserver(() => iconize(document.getElementById("tally"))).observe(document.getElementById("tally"), { childList: true, subtree: true });
+// clickable legend on bar charts: click an item to highlight that part in every bar of the chart, click again to clear
+document.addEventListener("click", e => {
+  const it = e.target.closest(".legend span[data-c]");
+  if (!it || it.closest(".lc")) return;
+  const lgd = it.parentElement, c = it.dataset.c, on = !it.classList.contains("on");
+  let scope = lgd.parentElement;
+  while (scope && !scope.querySelector(".track, svg g[data-c]")) scope = scope.parentElement;
+  if (!scope) return;
+  lgd.querySelectorAll("span[data-c]").forEach(x => { x.classList.toggle("on", on && x === it); x.classList.toggle("dim", on && x !== it); });
+  scope.querySelectorAll(".track i[data-c], svg g[data-c]").forEach(x => x.classList.toggle("dim", on && x.dataset.c !== c));
+});
 document.addEventListener("click", e => {
   const lg = e.target.closest(".lc .lg");
   if (!lg) return;
