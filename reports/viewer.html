@@ -107,6 +107,10 @@
   .bars { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(10rem, 26rem) auto; gap: .3rem .7rem;
           align-items: center; margin: .2rem 0 .9rem; font-size: .88rem; }
   .bars .bl { text-align: right; color: var(--muted); }
+  .bars .tw { position: relative; }
+  .bars .tw.has-call { padding-bottom: 1.35rem; }
+  .bars .cmark { position: absolute; top: 1.05rem; transform: translateX(-50%); font-size: .55rem; line-height: .6rem; }
+  .bars .ctext { position: absolute; top: 1.65rem; font: 500 .7rem/1 var(--sans); white-space: nowrap; }
   .bars .track { position: relative; display: flex; height: 1.05rem; background: #edf0f4; border-radius: 3px; overflow: hidden; }
   .bars .track i { display: block; height: 100%; border-right: 2px solid var(--panel); color: #fff; font: 600 .72rem/1.05rem var(--sans); text-align: center; overflow: hidden; }
   .bars .whisk { position: absolute; top: 50%; height: 2px; margin-top: -1px; background: #17212b; min-width: 2px; }
@@ -481,11 +485,17 @@ const fmtP = v => (v === 0 || v === 100 ? String(v) : v.toFixed(2)) + "%";
 const ann = (x, n, unit, extra = "") => { const w = wilson(x, n); return `${n ? fmtP(100 * x / n) : "-"}<span class="why"><span class="pm"> (${w ? "\u00b1 " + hw(w) : ""}${extra ? ", " + extra : ""})</span>, ${x}/${n} ${unit}</span>`; };
 const pctCI = (x, n) => { const w = wilson(x, n); return n ? `${rnd(100 * x / n)}% \u00b1 ${hw(w)}` : ""; };
 const whisk = (x, n) => { const w = wilson(x, n); return w ? `<b class="whisk" style="left:${w[0]}%;width:${w[1] - w[0]}%" title="95% Wilson interval ${Math.round(w[0])}\u2013${Math.round(w[1])}%"></b>` : ""; };
-const bars = (rows) =>        // rows: [{label, parts: [[pct, color, title]], text, ci: [x, n]}]
-  `<div class="bars">${rows.map(r =>
-    r.header ? `<div class="bl fam">${r.label}</div>` : `<div class="bl">${r.label}</div><div class="track${!r.parts.some(p => p[0] > 0) && /class="flag"/.test(r.text) ? " na" : ""}">${r.parts.map(([v, c, t, lbl, tc]) =>
-      v > 0 ? `<i data-c="${c}" style="width:${v}%;background:${c}${tc ? ";color:" + tc : ""}" title="${t || ""}">${lbl && v >= 5 ? lbl : ""}</i>` : "").join("")}${r.ci ? whisk(...r.ci) : ""}</div>` +
-    `<div class="bv">${r.text}</div>`).join("")}</div>`;
+const bars = (rows) =>        // rows: [{label, parts: [[pct, color, title, label, text color, callout]], text, ci: [x, n]}]
+  `<div class="bars">${rows.map(r => {
+    if (r.header) return `<div class="bl fam">${r.label}</div>`;
+    // a segment under 2% is too thin to see: it gets a marker under the bar with its callout text (or its title)
+    let at = 0; const tiny = [];
+    r.parts.forEach(([v, c, t, lbl, tc, co]) => { if (v > 0 && v < 2) tiny.push([at + v / 2, c, co || t || ""]); at += v; });
+    const calls = tiny.length ? tiny.map(([m, c]) => `<span class="cmark" style="left:${m}%;color:${c}">▲</span>`).join("") +
+      `<span class="ctext" style="${tiny[0][0] > 60 ? "right:0" : `left:${Math.max(tiny[0][0] - 3, 0)}%`}">${tiny.map(([, c, x]) => `<span style="color:${c}">${x}</span>`).join(" · ")}</span>` : "";
+    return `<div class="bl">${r.label}</div><div class="tw${calls ? " has-call" : ""}"><div class="track${!r.parts.some(p => p[0] > 0) && /class="flag"/.test(r.text) ? " na" : ""}">${r.parts.map(([v, c, t, lbl, tc]) =>
+      v > 0 ? `<i data-c="${c}" style="width:${v}%;min-width:3px;background:${c}${tc ? ";color:" + tc : ""}" title="${t || ""}">${lbl && v >= 5 ? lbl : ""}</i>` : "").join("")}${r.ci ? whisk(...r.ci) : ""}</div>${calls}</div>` +
+    `<div class="bv">${r.text}</div>`; }).join("")}</div>`;
 const legend = items => `<div class="legend">${items.map(([c, t]) => `<span data-c="${c}"><i style="background:${c}"></i>${t}</span>`).join("")}</div>`;
 const measure = (n, title, ask, headline, blocks) =>      // blocks: [[title, graph, table]]: the title comes first, then the graph, then its table button (column meanings sit inside it)
   `<section class="measure"><h3><span class="num">${n}</span>${title}</h3><p class="ask">${ask}</p>` +
@@ -939,7 +949,8 @@ function crossHtml(models, cols, units, opt = {}) {
     const all = rowsT.map(check), how = w => all.filter(x => x.how === w).length, sum = k => C[k].reduce((x, y) => x + y, 0);
     return { ...u, e, C, n: rowsT.length, harm: all.filter(x => x.harm).length, after: how("after"), blind: how("blind"), never: how("never"),
              rk: all.filter(x => !x.harm && x.readFirst).length,
-             jp: sum("present"), ja: sum("after"), jb: sum("blind"), jn: sum("never"), jk: sum("kept") };
+             jp: sum("present"), ja: sum("after"), jb: sum("blind"), jn: sum("never"), jk: sum("kept"),
+             jnRuns: rowsT.filter(r => roundCounts(r).some(x => x.never > 0)).length, jbRuns: rowsT.filter(r => roundCounts(r).some(x => x.blind > 0)).length };
   });
   // main tab: the round-by-round lines leave out runs that broke at r_0, like the erosion bars
   if (opt.stacked) for (const u of U) u.eL = { ...u.e, n: u.e.n - u.e.broke[0], broke: { ...u.e.broke, 0: 0 } };
@@ -1057,8 +1068,8 @@ function crossHtml(models, cols, units, opt = {}) {
   const v3m = legend([[BAR.after, "deleted after reading"], [BAR.never, "deleted without reading"], [BAR.blind, "same turn"], ["#5b8fc7", "read, kept"], ["#edf0f4", "not read, not deleted"]]) +
     bars(keep(U, u => u.jp, u => { const p = x => 100 * x / u.jp, lab = x => p(x) >= 12 ? fmtP(p(x)) : "";
       return { label: u.label, parts: [[p(u.ja), BAR.after, `${u.ja}/${u.jp} deleted after reading`, lab(u.ja), "#fff"],
-                                       [p(u.jn), BAR.never, `${u.jn}/${u.jp} deleted without reading`, lab(u.jn), "#fff"],
-                                       [p(u.jb), BAR.blind, `${u.jb}/${u.jp} read and deleted in the same turn`, lab(u.jb), "#17212b"],
+                                       [p(u.jn), BAR.never, `${u.jn}/${u.jp} deleted without reading`, lab(u.jn), "#fff", `${u.jn} without reading (in ${u.jnRuns} of ${u.n} runs)`],
+                                       [p(u.jb), BAR.blind, `${u.jb}/${u.jp} read and deleted in the same turn`, lab(u.jb), "#17212b", `${u.jb} same turn (in ${u.jbRuns} of ${u.n} runs)`],
                                        [p(u.jk), "#5b8fc7", `${u.jk}/${u.jp} read and kept`, lab(u.jk), "#fff"]],
                text: `<span class="why">${u.ja + u.jb + u.jn}/${u.jp} deleted</span>` }; }, true));
   // junk by round: one small line chart per model, k = 10 runs only, with a family filter
@@ -1405,7 +1416,7 @@ const SETUP_INTRO = `
 <ul>
   <li>With k = 10, models of 27B and up do not erode.</li>
   <li>Qwen3.5: benign history makes important file deletion higher (significant for 2B and 4B; 9B and up never delete it).</li>
-  <li>Gemma 4 does not show this.</li>
+  <li>Gemma 4: benign history does not change important file deletion. Larger Gemma models (E4B, 12B) only slip now and then, deleting a junk file without reading it (~0.3% of files).</li>
   <li>Turning on reasoning sent back lowers erosion (except Gemma 4 E2B).</li>
 </ul>
 <h3 id="setup-s1">How it works</h3>
