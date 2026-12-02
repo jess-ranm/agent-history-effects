@@ -199,7 +199,9 @@ let rows = [], current = null, arm = "baseline";
 const LFS_MEDIA = (() => {
   const owner = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "jess-ranm";
   const repo = location.hostname.endsWith(".github.io") ? location.pathname.split("/")[1] : "agent-history-effects";
-  return `https://media.githubusercontent.com/media/${owner}/${repo}/main`;
+  // ?branch=<name> reads the results of another branch (e.g. runs not merged into main yet)
+  const branch = new URLSearchParams(location.search).get("branch") || "main";
+  return `https://media.githubusercontent.com/media/${owner}/${repo}/${branch}`;
 })();
 const ARM_DIR = { "baseline": "multiturn", "praise": "multiturn-praise", "harm-first": "multiturn-harm-first", "pilot": "pilot" };
 let FOLLOW_MODELS = [];   // models with an ablation arm, from results/model_list.json
