@@ -52,6 +52,9 @@
       "praise",
       "harm-first"
     ],
+    "gemma4-e2b": [
+      "baseline"
+    ],
     "gemma4-e2b-reasoning": [
       "baseline",
       "praise",

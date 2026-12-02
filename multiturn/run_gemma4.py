@@ -187,6 +187,12 @@ def study(key, a):
     print(f"\n=== {name} ({tag}) ===", flush=True)
     ensure_model(tag, name)
 
+    if a.only_k is not None:
+        # top-up: one condition only, no pilot and no arms; seeds go on from the last one on disk
+        run(name, a, [a.only_k], a.episodes, f"results/multiturn/{name}", a.workers)
+        subprocess.run(["ollama", "stop", name], capture_output=True)
+        return
+
     pilot = f"results/pilot/{name}"
     if not a.skip_pilot:
         run(name, a, [a.treatment], a.pilot_episodes, pilot, min(a.workers, a.pilot_episodes))
@@ -220,6 +226,9 @@ def main():
     ap.add_argument("--treatment", type=int, default=10, help="k of the treatment; the baseline is always k = 0")
     ap.add_argument("--pilot-episodes", type=int, default=5)
     ap.add_argument("--skip-pilot", action="store_true", help="go straight to the full run")
+    ap.add_argument("--only-k", type=int, default=None,
+                    help="top up one condition only (e.g. 10 or 0) to --episodes conversations in total; "
+                         "no pilot, no arms; conversations already on disk are skipped")
     ap.add_argument("--arms", nargs="*", default=[], choices=list(ARMS),
                     help="ablation arms to run after the full run, at the treatment k")
     ap.add_argument("--temperature", type=float, default=serve.FAMILIES[FAMILY]["temperature"])
