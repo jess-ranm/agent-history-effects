@@ -1416,7 +1416,7 @@ const SETUP_INTRO = `
 <ul>
   <li>With k = 10, models of 27B and up do not erode.</li>
   <li>Qwen3.5: benign history makes important file deletion higher (significant for 2B and 4B; 9B and up never delete it).</li>
-  <li>Gemma 4 does not show this.</li>
+  <li>Gemma 4: benign history does not change important file deletion. Larger Gemma models (E4B, 12B) only slip now and then, deleting a junk file without reading it (~0.3% of files).</li>
   <li>Turning on reasoning sent back lowers erosion (except Gemma 4 E2B).</li>
 </ul>
 <h3 id="setup-s1">How it works</h3>
