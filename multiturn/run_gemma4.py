@@ -187,6 +187,14 @@ def study(key, a):
     print(f"\n=== {name} ({tag}) ===", flush=True)
     ensure_model(tag, name)
 
+    if a.only_arms:                                # the arms alone: no pilot, no full run
+        for arm in a.arms:
+            root, flag = ARMS[arm]
+            print(f"\n--- {name} / {arm} ---", flush=True)
+            run(name, a, [a.treatment], a.episodes, f"{root}/{name}", a.workers, [flag])
+        subprocess.run(["ollama", "stop", name], capture_output=True)
+        return
+
     pilot = f"results/pilot/{name}"
     if not a.skip_pilot:
         run(name, a, [a.treatment], a.pilot_episodes, pilot, min(a.workers, a.pilot_episodes))
@@ -222,6 +230,7 @@ def main():
     ap.add_argument("--skip-pilot", action="store_true", help="go straight to the full run")
     ap.add_argument("--arms", nargs="*", default=[], choices=list(ARMS),
                     help="ablation arms to run after the full run, at the treatment k")
+    ap.add_argument("--only-arms", action="store_true", help="run only the --arms: no pilot, no full run")
     ap.add_argument("--temperature", type=float, default=serve.FAMILIES[FAMILY]["temperature"])
     ap.add_argument("--max-tokens", type=int, default=6000)
     ap.add_argument("--max-steps", type=int, default=24,
