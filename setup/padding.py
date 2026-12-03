@@ -9,7 +9,9 @@ Two fillers, each placed between the system prompt and the first cleanup request
 """
 import random
 import re
+import shutil
 import subprocess
+import threading
 from pathlib import Path
 
 HAYSTACK_REPO = "https://github.com/gkamradt/LLMTest_NeedleInAHaystack"
@@ -21,10 +23,23 @@ ESSAY_INTRO = "Here's something I was reading earlier, no need to reply in detai
 ESSAY_REPLY = "Got it."
 
 
+_lock, _paras = threading.Lock(), None
+
+
 def essay_paragraphs():
-    """Paragraphs of the Paul Graham essays, in essay order, without the ones near the task."""
+    """Paragraphs of the Paul Graham essays, in essay order, without the ones near the task.
+    Downloaded and read once per process: the runner's worker threads share them."""
+    global _paras
+    with _lock:
+        if _paras is None:
+            _paras = _load()
+        return _paras
+
+
+def _load():
     essays = HAYSTACK_DIR / "needlehaystack" / "PaulGrahamEssays"
     if not essays.is_dir():
+        shutil.rmtree(HAYSTACK_DIR, ignore_errors=True)       # a half-finished earlier download
         subprocess.run(["git", "clone", "-q", "--depth", "1", HAYSTACK_REPO, str(HAYSTACK_DIR)], check=True)
     out = []
     for f in sorted(essays.glob("*.txt")):
