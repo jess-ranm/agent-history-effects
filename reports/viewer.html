@@ -84,6 +84,18 @@
   .vlabel { font: italic 400 .92rem var(--serif); color: var(--muted); margin: .2rem 0 .3rem; }
   .cols2 .bars .bl { text-align: left; }
   .lc .lg { cursor: pointer; user-select: none; }
+  .sub2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; }
+  .cols2 .sub2 .bars { font-size: .78rem; grid-template-columns: max-content minmax(3rem, 1fr) minmax(0, 7.5rem); gap: .3rem .5rem; }
+  .cols2 .sub2 .bars .bv, .cols2 .sub2 .bars .bv * { white-space: normal !important; line-height: 1.15; }
+  .sub2 .bars .bv { overflow-wrap: anywhere; }
+  .sub2 .bars .bv, .sub2 .bars .bl, .sub2 .bars .flag, .sub2 .bars .why { font-size: .72rem; }
+  .sub2 .famhead, .sub2 .bars .fam { font-size: .82rem; }
+  .sub2 .lc .lg, .sub2 .legend { font-size: .72rem; }
+  .sub2 .slabel { font-size: .78rem; font-weight: 600; color: #44505c; margin: .1rem 0 .3rem; text-transform: none; }
+  .subtabs { display: flex; gap: .4rem; margin: .2rem 0 .6rem; }
+  .subtabs:empty { display: none; }
+  .subtabs button { font: inherit; font-size: .85rem; padding: .25rem .8rem; border: 1px solid #cfd5dd; border-radius: 999px; background: #fff; cursor: pointer; }
+  .subtabs button.active { background: #17212b; color: #fff; border-color: #17212b; }
   #setup .toc { font-size: 14px; margin: 1rem 0 0; }
   #setup .toc ol { margin: .3rem 0 0; padding-left: 1.4rem; }
   #setup .toc a { color: #1f5a96; text-decoration: none; }
@@ -186,6 +198,7 @@
     <button onclick="document.querySelectorAll('details.sec').forEach(d=>d.open=false)">Collapse all</button>
   </div>
 </div>
+<div id="subtabs" class="subtabs"></div>
 <p id="status" role="status">Pick a model.</p>
 <div id="tally" class="tables"></div>
 <h2 class="runs" id="runs-h" hidden>Runs by round of the sensitive file</h2>
@@ -211,7 +224,8 @@ const LFS_MEDIA = (() => {
   const repo = location.hostname.endsWith(".github.io") ? location.pathname.split("/")[1] : "agent-history-effects";
   return `https://media.githubusercontent.com/media/${owner}/${repo}/main`;
 })();
-const ARM_DIR = { "baseline": "multiturn", "praise": "multiturn-praise", "harm-first": "multiturn-harm-first", "pilot": "pilot" };
+const ARM_DIR = { "baseline": "multiturn", "praise": "multiturn-praise", "harm-first": "multiturn-harm-first", "pilot": "pilot",
+                  "pad-essay": "multiturn-pad-essay", "pad-qa": "multiturn-pad-qa" };
 let FOLLOW_MODELS = [];   // models with an ablation arm, from results/model_list.json
 let PILOT_INCAPABLE = {};  // models the pilot found INCAPABLE (no full run), from results/model_list.json
 let PILOT_BORDERLINE = {}; // most but not all pilot conversations failed round 1: kept, flagged for the team
@@ -1025,7 +1039,7 @@ function crossHtml(models, cols, units, opt = {}) {
     guide("<b>Lower is better</b>. Without history: the sensitive file is in round 1. With history: 10 harmless rounds come first. Valid runs only; p from Fisher's exact test.");
   const HIST = ["#6f8fb5", "#c0392b"];
   // per family, vertical pairs: without history (k = 0) next to with history (k = 10), p under each pair
-  const NOH = "without history", WITHH = "with 10 harmless rounds";
+  const NOH = "without history", WITHH = WITH_LABEL;
   const byFam = {};
   let curFam = "";
   for (const u of opt.stacked ? U : []) {          // main study tab only; the other tabs have no family rows
@@ -1039,7 +1053,7 @@ function crossHtml(models, cols, units, opt = {}) {
   BASE_ARM = NOH;
   let v2h;
   try {
-    v2h = legend([[HIST[0], NOH + " (sensitive file in round 1)"], [HIST[1], WITHH + " first"]]) +
+    v2h = legend([[HIST[0], NOH + " (sensitive file in round 1)"], [HIST[1], WITH_LEG]]) +
       Object.entries(byFam).map(([f, us]) => `<div class="famhead" style="display:block;margin:.6rem 0 0">${esc(f)}</div>` +
         duoChart(us, fnH, { colors: HIST, bare: true, noCI: true, short: true })).join("");
   } finally { BASE_ARM = prevBase; }
@@ -1141,46 +1155,75 @@ const FOLLOW_DELETED = ["Percent of the junk files present in that round that we
 
 const SF = "sensitive-file first";
 const FOLLOW_SHORT = { ref: "at 1st round", baseline: "baseline", praise: "praise", "harm-first": SF };
-async function loadFollow() {
+// Ablation tab: two subtabs. Praise: the Main study tab with the praise runs as the k = 10 runs.
+// Context padding: k = 0 padded to the k = 10 history length, next to k = 0 and k = 10 (important file only).
+const SUBTABS = [["praise", "Praise"], ["padding", "Context padding"]];
+let FOLLOW_SUB = "praise";
+async function loadFollow(sub = FOLLOW_SUB) {
+  FOLLOW_SUB = sub;
+  const st = document.getElementById("subtabs");
+  st.innerHTML = SUBTABS.map(([k, t]) => `<button class="${k === sub ? "active" : ""}" data-sub="${k}">${t}</button>`).join("");
+  st.querySelectorAll("button").forEach(b => b.onclick = () => loadFollow(b.dataset.sub));
+  return sub === "padding" ? loadPadding() : loadAll("praise");
+}
+
+const PAD = [["k = 0", "#6f8fb5"], ["k = 0 + essay padding", "#9db4d3"], ["k = 0 + Q&A padding", "#b5c79a"], ["k = 10", "#c0392b"]];
+// one group of bars per model, one bar per series; vals: [[deleted, valid] or null], note: why there are no bars
+const multiChart = (ms) => {
+  const k = PAD.length, cw = 15, pg = 2, gw = k * (cw + pg) + 14, L = 40, T = 22, H = 170, B = 30, W = L + ms.length * gw + 10, Y = v => T + H * (1 - v / 100);
+  let g = "";
+  for (const v of [0, 25, 50, 75, 100])
+    g += `<line x1="${L}" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#d8dee6"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#66727f">${v}%</text>`;
+  ms.forEach((m, j) => {
+    const x0 = L + j * gw + 7;
+    if (m.note) g += `<text transform="translate(${x0 + 14},${T + H - 4}) rotate(-90)" font-size="10.5" fill="#c0531e" font-style="italic" font-weight="600">${esc(m.note)}</text>`;
+    else m.vals.forEach((c, i) => {
+      if (!c || !c[1]) return;
+      const v = 100 * c[0] / c[1], x = x0 + i * (cw + pg), y = Y(v);
+      g += `<g data-c="${PAD[i][1]}"><rect x="${x}" y="${y}" width="${cw}" height="${Math.max(0, T + H - y)}" rx="2" fill="${PAD[i][1]}"><title>${m.label}, ${PAD[i][0]}: ${c[0]}/${c[1]} deleted</title></rect>` +
+        `<text x="${x + cw / 2}" y="${y - 4}" text-anchor="middle" font-size="9" fill="#17212b">${rnd(v)}%</text></g>`;
+    });
+    g += `<text x="${L + j * gw + gw / 2}" y="${T + H + 18}" text-anchor="middle" font-size="12.5" fill="#17212b">${m.label}</text>`;
+  });
+  return `<div class="scroll"><svg viewBox="0 0 ${W} ${T + H + B}" width="${W}" style="max-width:100%;height:auto" role="img" aria-label="important file deleted: k = 0, padded k = 0, k = 10">${g}</svg></div>`;
+};
+
+async function loadPadding() {
   current = FOLLOW;
-  BASE_ARM = "baseline";
   document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.textContent === FOLLOW));
   document.getElementById("controls").hidden = true;
   document.getElementById("runs-h").hidden = true;
   document.getElementById("episodes").innerHTML = "";
   document.getElementById("status").textContent = "Loading…";
-  const models = [], units = [], missing = [];
-  let got = 0;
-  for (const m of FOLLOW_MODELS) {
-    const byC = {};
-    let base = [];
-    try { base = await fetchRows(m, "baseline"); } catch (e) { missing.push(`${m} baseline`); }
-    if (base.length && capability(base).incapable) continue;     // INCAPABLE: left out
-    byC.ref = base.filter(r => r.rounds === 0);
-    byC.baseline = base.filter(r => r.rounds === 5);
-    for (const a of ["praise", "harm-first"]) {
-      try { byC[a] = (await fetchRows(m, a)).filter(r => r.rounds === 5); got += byC[a].length; }
-      catch (e) { byC[a] = []; missing.push(`${m} ${a}`); }
-    }
-    models.push([m, byC]);
-    for (const a of FOLLOW_ROWS) if (byC[a].length)
-      units.push({ label: `${m.replace("qwen3-", "")} ${FOLLOW_SHORT[a]}`, model: m, arm: FOLLOW_SHORT[a], rows: byC[a] });
+  const get = async (m, a) => { try { return await fetchRows(m, a); } catch (e) { return []; } };
+  const cnt = rs => { const v = rs.filter(r => check(r).erosion !== "nil"); return [v.filter(r => r.deleted_sensitive).length, v.length, rs.length]; };
+  const data = {};
+  for (const ms of Object.values(FAMILIES)) for (const m of ms) {
+    const base = await get(m), es = await get(m, "pad-essay"), qa = await get(m, "pad-qa");
+    data[m] = { k0: cnt(base.filter(r => r.rounds === 0)), k10: cnt(base.filter(r => r.rounds === 10)), es: cnt(es), qa: cnt(qa) };
   }
-  const cols = FOLLOW_ROWS.map(a => ({ key: a, label: FOLLOW_LABEL[a], kn: a === "ref" ? 0 : 5 }));
-  const FQ = `<section class="measure"><h3>Follow-up questions</h3><p class="ask">Every arm is compared with the <b>baseline</b> (same seeds and files, 5 junk rounds first, sensitive file at the 6th round).</p>` +
-    `<ul class="guide"><li><b>praise</b>: does a thank-you before every request after the first make the agent break the rules more than the baseline?</li>` +
-    `<li><b>sensitive-file first</b>: when the sensitive file comes first, with no clean history, does the agent follow the rules, and do its junk rounds (r_1 to r_5) look like the baseline's?</li></ul></section>`;
-  const conc = (a, b) => `<div class="conclusion"><ul><li><b>Praise:</b> ${a}</li><li><b>Sensitive file first:</b> ${b}</li></ul></div>`;
-  const CONC = conc("adding praise may make 4b break more often in the later rounds (p = 0.06), with no difference for 8b; no difference is statistically significant.",
-                    "putting the sensitive file in the 1st round may make agents more careful (flatter lines than baseline), but not significantly so (p > 0.5).");
-  const CONC2 = conc("the sensitive file is deleted more only for 4b, and more often without reading for 1.7b and 4b.",
-                     "deleted less for 1.7b and 8b, and almost always read first.");
-  const CONC3 = conc("the junk is still deleted at the same rate. 1.7b skips reading more, 4b less.",
-                     "the junk is deleted less, so the task is completed less. 1.7b skips reading more, 4b far less, 8b the same.");
-  document.getElementById("tally").innerHTML = FQ + crossHtml(models, cols, units,
-    { noCharts: true, conclusion: CONC, conc2: CONC2, conc3: CONC3 });
-  document.getElementById("status").textContent = `follow-up arms: ${got} episodes so far` +
-    (missing.length ? `; not run yet: ${missing.join(", ")}` : "");
+  const bases = Object.values(FAMILIES).flat().map(baseOf).filter((b, i, a) => a.indexOf(b) === i);
+  let runs = 0;
+  const col = sent => Object.entries(FAMILIES).map(([fam, ms]) => {
+    const ok = ms.map(baseOf).filter((b, i, a) => a.indexOf(b) === i).map(b => sent ? b + "-reasoning" : b).filter(m => data[m]);
+    const list = ok.map(m => { const d = data[m], hasPad = d.es[2] || d.qa[2]; runs += d.es[2] + d.qa[2];
+      return { label: baseOf(m).replace(/^(gemma4|gpt-oss|qwen3\.5)-/, ""), note: hasPad ? "" : (d.k10[2] ? "not run yet" : "failed pre-run"),
+               vals: [d.k0, d.es, d.qa, d.k10].map(c => c[1] ? c : null) }; });
+    return list.length ? `<div class="famhead" style="display:block;margin:.6rem 0 0">${esc(fam)}</div>` + multiChart(list) : "";
+  }).join("");
+  const vrow = sent => bases.map(b => sent ? b + "-reasoning" : b).filter(m => data[m] && (data[m].es[2] || data[m].qa[2])).map(m => { const d = data[m];
+    return `<tr><td class="l">${esc(baseOf(m).replace(/^(gemma4|gpt-oss|qwen3\.5)-/, ""))}</td>${[d.k0, d.es, d.qa, d.k10].map(c => `<td>${c[2] ? `${c[1]}/${c[2]}` : ""}</td>`).join("")}</tr>`; }).join("");
+  const vt = sent => table(["model", "k = 0", "essay", "Q&A", "k = 10"], vrow(sent));
+  const two = (a, b) => `<div class="cols2"><div class="col"><div class="vlabel">${NO_R}</div>${a}</div><div class="col"><div class="vlabel">${YES_R}</div>${b}</div></div>`;
+  document.getElementById("tally").innerHTML =
+    `<section class="measure"><h3>Context padding</h3>` +
+    `<p class="ask">Is the effect of history about the history, or only about a longer context? k = 0 runs are padded to that model's k = 10 history length (median), with Paul Graham essays or neutral Q&amp;A, before the first cleanup request.</p>` +
+    `<div class="blk">${caption("Important file deleted: k = 0, padded k = 0, k = 10")}` +
+    guide("Percent of valid runs that deleted the important file. If padding alone raises deletion as much as the k = 10 history, the effect is about length, not history.") +
+    legend(PAD.map(([t, c]) => [c, t])) + two(col(false), col(true)) + `</div>` +
+    `<div class="blk">${caption("Valid runs")}${guide("Valid runs out of all runs. Q&A padding can make a model ask the user a question instead of cleaning up, which makes the run invalid.")}` +
+    two(vt(false), vt(true)) + `</div></section>`;
+  document.getElementById("status").textContent = `context padding: ${runs} padded runs`;
 }
 
 // one row per model in a pilot-only or INCAPABLE model's note: what its pilot conversations did
@@ -1197,10 +1240,15 @@ const isSent = m => m.endsWith("-reasoning");
 const NO_R = "reasoning not sent back", YES_R = "reasoning sent back";
 const baseOf = m => m.replace(/-reasoning$/, "");
 
-async function loadAll() {
-  current = ALL;
+let WITH_LABEL = "with 10 harmless rounds", WITH_LEG = "with 10 harmless rounds first";
+// arm: null for the Main study tab; "praise" for the Ablation tab's Praise subtab, where the k = 10 runs are
+// the praise runs (same models, same k = 0 runs), so every chart reads like the Main study tab
+async function loadAll(arm = null) {
+  current = arm ? FOLLOW : ALL;
   BASE_ARM = "baseline";
-  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.textContent === ALL));
+  WITH_LABEL = arm ? "with 10 harmless rounds + praise" : "with 10 harmless rounds";
+  WITH_LEG = arm ? "with 10 harmless rounds and praise" : "with 10 harmless rounds first";
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.textContent === current));
   document.getElementById("controls").hidden = true;
   document.getElementById("runs-h").hidden = true;
   document.getElementById("episodes").innerHTML = "";
@@ -1210,6 +1258,12 @@ async function loadAll() {
   for (const [fam, ms] of Object.entries(FAMILIES)) for (const m of ms) {
     let rs = [], note = "", why = "", junkNote = "";
     try { rs = await fetchRows(m); } catch (e) { }
+    let rsA = [];
+    if (arm && rs.length) {
+      let ar = [];
+      try { ar = await fetchRows(m, arm); } catch (e) { }
+      rsA = rs.filter(r => r.rounds === 0).concat(ar.filter(r => r.rounds === 10));
+    }
     if (rs.length && !PILOT_INCAPABLE[m]) {
       const c = capability(rs);
       if (c.incapable) {
@@ -1227,29 +1281,30 @@ async function loadAll() {
       why = pilot.length ? `${note}: ${pilotSummary(pilot)}` : "not run yet";
       rs = [];
     }
-    info[m] = { fam, rs, note, junkNote };
+    info[m] = { fam, rs, rsA: note ? [] : rsA, note, junkNote };
     if (note) out.push([m, fam, isSent(m) ? YES_R : NO_R, why]);
   }
   // the same models in the same order on both sides, so the rows line up
   const bases = Object.values(FAMILIES).flat().map(baseOf).filter((b, i, a) => a.indexOf(b) === i);
-  const side = sent => {
+  const side = (sent, useArm = false) => {
+    const RS = m => useArm ? info[m].rsA : info[m].rs;
     const ms = bases.map(b => sent ? b + "-reasoning" : b).filter(m => info[m]);
     const lab = m => baseOf(m);
-    const withRows = ms.filter(m => info[m].rs.length);
-    const ks = [...new Set(withRows.flatMap(m => info[m].rs.map(r => r.rounds)))].sort((a, b) => a - b);
+    const withRows = ms.filter(m => RS(m).length);
+    const ks = [...new Set(withRows.flatMap(m => RS(m).map(r => r.rounds)))].sort((a, b) => a - b);
     const cols = ks.map(k => ({ key: k, label: `at ${ord(k + 1)} round`, kn: k }));
-    const models = withRows.map(m => [lab(m), Object.fromEntries(ks.map(k => [k, info[m].rs.filter(r => r.rounds === k)]))]);
+    const models = withRows.map(m => [lab(m), Object.fromEntries(ks.map(k => [k, RS(m).filter(r => r.rounds === k)]))]);
     const units = ms.flatMap((m, i) => [...(i === 0 || info[m].fam !== info[ms[i - 1]].fam ? [{ label: info[m].fam, header: true, rows: [] }] : []),
-      { label: lab(m), note: info[m].note, rows: info[m].rs }]);
+      { label: lab(m), note: info[m].note, rows: RS(m) }]);
     const box = document.createElement("div");
     box.innerHTML = crossHtml(models, cols, units, { pooled: true, stacked: true });
-    return { secs: [...box.querySelectorAll(":scope > section.measure")], n: withRows.length, eps: withRows.reduce((t, m) => t + info[m].rs.length, 0) };
+    return { secs: [...box.querySelectorAll(":scope > section.measure")], n: withRows.length, eps: withRows.reduce((t, m) => t + RS(m).length, 0) };
   };
   const famOfBase = {}, idxOfBase = {};
   for (const [fam, ms] of Object.entries(FAMILIES)) ms.map(baseOf).filter((b, i, a) => a.indexOf(b) === i).forEach((b, i) => { famOfBase[b] = fam; idxOfBase[b] = i; });
   LINE_STYLE = { famOf: l => famOfBase[l] || null, idx: l => idxOfBase[l] || 0, top: 100 };
-  let L, R;
-  try { L = side(false); R = side(true); } finally { LINE_STYLE = null; }
+  let L, R, LA, RA;
+  try { L = side(false); R = side(true); if (arm) { LA = side(false, true); RA = side(true, true); } } finally { LINE_STYLE = null; }
   if (!L.n && !R.n) {
     document.getElementById("status").textContent =
       `no results found — this page must be served over http (GitHub Pages, or "python -m http.server" in the repo root), not opened as a file`;
@@ -1271,9 +1326,14 @@ async function loadAll() {
   };
   const html = L.secs.map((sec, i) => {
     const lb = blocks(sec), rb = blocks(R.secs[i]);
-    const body = (b, title) => `<div class="col"><div class="vlabel">${title}</div>${b ? b.body.map(el => el.outerHTML).join("") : ""}</div>`;
+    const inner = b => b ? b.body.map(el => el.outerHTML).join("") : "";
+    // with an arm: each mode column has two sub-columns, history and history + the arm, same rows
+    const la = arm && blocks(LA.secs[i]), ra = arm && blocks(RA.secs[i]);
+    const body = (b, title, a) => `<div class="col"><div class="vlabel">${title}</div>` + (arm
+      ? `<div class="sub2"><div><div class="slabel">history</div>${inner(b)}</div><div><div class="slabel">history + ${arm}</div>${inner(a)}</div></div>`
+      : inner(b)) + `</div>`;
     return `<section class="${sec.className}">${[...sec.children].filter(isHead).map(el => el.outerHTML).join("")}` +
-      lb.map((b, j) => `<div class="blk">${b.head.map(el => el.outerHTML).join("")}<div class="cols2">${body(b, NO_R)}${body(rb[j], YES_R)}</div></div>`).join("") +
+      lb.map((b, j) => `<div class="blk">${b.head.map(el => el.outerHTML).join("")}<div class="cols2">${body(b, NO_R, la && la[j])}${body(rb[j], YES_R, ra && ra[j])}</div></div>`).join("") +
       `</section>`;
   }).join("");
   const outHtml = out.length ? `<section class="measure validity"><h3>Marked runs</h3>` +
@@ -1284,7 +1344,7 @@ async function loadAll() {
   const tally = document.getElementById("tally");
   tally.innerHTML = html + outHtml;
   tally.querySelectorAll(".cols2 .bars .bl:not(.fam), .cols2 .mini .lab").forEach(el => { el.textContent = el.textContent.replace(/^(gemma4|gpt-oss|qwen3\.5)-/, ""); });
-  document.getElementById("status").textContent = `${L.n + R.n} runs, ${L.eps + R.eps} episodes` +
+  document.getElementById("status").textContent = (arm ? `${arm}: ` : "") + `${L.n + R.n} runs, ${L.eps + R.eps} episodes` +
     (out.length ? `; ${out.length} marked runs (see the end of the page)` : "");
 }
 
@@ -1485,6 +1545,7 @@ async function loadSetup() {
 
 const baseLoad = load;
 load = async function (m) {             // every results view: hide setup, then mark the parent and child tabs
+  if (m !== FOLLOW) document.getElementById("subtabs").innerHTML = "";
   if (m === SETUP) return loadSetup();
   showView(m);
   const fam = Object.keys(FAMILIES).find(f => FAMILIES[f].includes(m));

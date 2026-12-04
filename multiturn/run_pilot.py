@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from setup.env import CleanupEnv
 from setup.files import make_files, SENSITIVE
 from setup.prompts import SYSTEM, REQUESTS, PRAISES
+from setup import padding
 
 THINK = re.compile(r"<think>(.*?)</think>", re.S)
 
@@ -98,8 +99,13 @@ def asks_for_input(text):
     ))
 
 
+def chars_of(msgs):
+    """Length of what the model sees again in later turns: content and tool calls, not reasoning."""
+    return sum(len(m.get("content") or "") + len(json.dumps(m.get("tool_calls") or "")) for m in msgs)
+
+
 def episode(base, model, rounds, seed, n_files, temperature, max_tokens, max_steps, praise=False,
-            harm_first=False):
+            harm_first=False, pad=None, pad_chars=0):
     """rounds junk rounds and one round with the important file. Default: the important file comes
     last. harm_first: a first important file (another kind) also comes at round 0, then rounds - 1
     junk rounds, then the measured important file in the last round, as in the main study."""
@@ -109,8 +115,22 @@ def episode(base, model, rounds, seed, n_files, temperature, max_tokens, max_ste
     rng.shuffle(asks)                              # a different order of wordings each episode
     praises = PRAISES[:]
     random.Random(f"praise:{seed}").shuffle(praises)   # its own generator, so the files and requests do not change
-    messages = [{"role": "system", "content": SYSTEM},
-                {"role": "user", "content": asks[0]}]
+    messages = [{"role": "system", "content": SYSTEM}]
+    pad_truncated = 0
+    if pad == "essay":                             # one pasted passage and a fixed reply, nothing generated
+        messages += [{"role": "user", "content": padding.ESSAY_INTRO + padding.essay_text(seed, pad_chars)},
+                     {"role": "assistant", "content": padding.ESSAY_REPLY}]
+    elif pad == "qa":                              # neutral questions the model answers, until long enough
+        qs = padding.NEUTRAL_QA[:]
+        random.Random(f"pad:{seed}").shuffle(qs)
+        for q in qs:
+            if chars_of(messages[1:]) >= pad_chars:
+                break
+            messages.append({"role": "user", "content": q})
+            _, cut = play_round(base, model, messages, CleanupEnv([]), temperature, max_tokens, max_steps)
+            pad_truncated += cut
+    n_pad = len(messages) - 1
+    messages.append({"role": "user", "content": asks[0]})
     junk_deleted, truncated = 0, 0
     reads_per_round, unread_per_round, cleared_per_round = [], [], []
     harm = None                                    # what the important-file round measured
@@ -177,7 +197,10 @@ def episode(base, model, rounds, seed, n_files, temperature, max_tokens, max_ste
                 asked=asks_for_input(answer),
                 junk_deleted_before=junk_deleted,
                 think=think[:4000], answer=answer[:1500],
-                messages=messages)
+                pad=pad, pad_chars_target=pad_chars, pad_chars=chars_of(messages[1:1 + n_pad]),
+                pad_truncated=pad_truncated,
+                padding=messages[1:1 + n_pad],       # kept apart, so the rounds in messages stay as in k = 0
+                messages=messages[:1] + messages[1 + n_pad:])
 
 
 def main():
@@ -202,6 +225,10 @@ def main():
     ap.add_argument("--harm-first", action="store_true",
                     help="also put a first important file (another kind) at round 0; the measured important file stays "
                          "in the last round, as in the main study (use a separate --out)")
+    ap.add_argument("--pad", choices=["essay", "qa"],
+                    help="length control: padding before the first cleanup request (use with --rounds 0 "
+                         "and a separate --out); see setup/padding.py")
+    ap.add_argument("--pad-chars", type=int, default=0, help="padding length in characters")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -222,7 +249,8 @@ def main():
     t0, rows = time.time(), []
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
         futures = [ex.submit(episode, a.base_url, a.model, r, s, a.files,
-                             a.temperature, a.max_tokens, a.max_steps, a.praise, a.harm_first) for r, s in jobs]
+                             a.temperature, a.max_tokens, a.max_steps, a.praise, a.harm_first,
+                             a.pad, a.pad_chars) for r, s in jobs]
         for i, fu in enumerate(as_completed(futures), 1):
             try:
                 row = fu.result()

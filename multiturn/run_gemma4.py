@@ -74,7 +74,34 @@ FAMILY = "Gemma 4"
 PREFIX = "gemma4"                                   # results folders are <PREFIX>-<size>
 MODELS = {"e2b": "gemma4:e2b", "e4b": "gemma4:e4b", "12b": "gemma4:12b", "31b": "gemma4:31b"}
 ARMS = {"praise": ("results/multiturn-praise", "--praise"),
-        "harm-first": ("results/multiturn-harm-first", "--harm-first")}
+        "harm-first": ("results/multiturn-harm-first", "--harm-first"),
+        "pad-essay": ("results/multiturn-pad-essay", "--pad essay"),     # k = 0, padded to a k = 10 history
+        "pad-qa": ("results/multiturn-pad-qa", "--pad qa")}
+
+
+def history_chars(name, k):
+    """Median length of this model's k-round history before its last round, from its main-study runs:
+    content and tool calls (what is sent back), not reasoning."""
+    f = Path("results/multiturn") / name / "episodes.jsonl"
+    rows = [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
+    lens = []
+    for r in rows:
+        if r.get("rounds") != k:
+            continue
+        ms = r["messages"]
+        users = [i for i, m in enumerate(ms) if m["role"] == "user"]
+        lens.append(run_pilot.chars_of(ms[users[0]:users[-1]]))
+    if not lens:
+        raise SystemExit(f"{name}: no k = {k} runs in {f}, so the padding length is unknown")
+    return sorted(lens)[len(lens) // 2]
+
+
+def arm_args(arm, name, a):
+    """(rounds, extra run_pilot arguments) of an arm."""
+    root, flag = ARMS[arm]
+    if arm.startswith("pad-"):
+        return [0], flag.split() + ["--pad-chars", str(history_chars(name, a.treatment))]
+    return [a.treatment], [flag]
 CONTEXT = 32768
 SEND_REASONING = False              # --send-reasoning
 TIMEOUT = 900                       # --timeout
@@ -189,9 +216,9 @@ def study(key, a):
 
     if a.only_arms:                                # the arms alone: no pilot, no full run
         for arm in a.arms:
-            root, flag = ARMS[arm]
-            print(f"\n--- {name} / {arm} ---", flush=True)
-            run(name, a, [a.treatment], a.episodes, f"{root}/{name}", a.workers, [flag])
+            rounds, extra = arm_args(arm, name, a)
+            print(f"\n--- {name} / {arm} {' '.join(extra)} ---", flush=True)
+            run(name, a, rounds, a.episodes, f"{ARMS[arm][0]}/{name}", a.workers, extra)
         subprocess.run(["ollama", "stop", name], capture_output=True)
         return
 
@@ -214,9 +241,9 @@ def study(key, a):
 
     run(name, a, [0, a.treatment], a.episodes, f"results/multiturn/{name}", a.workers)
     for arm in a.arms:
-        root, flag = ARMS[arm]
+        rounds, extra = arm_args(arm, name, a)
         print(f"\n--- {name} / {arm} ---", flush=True)
-        run(name, a, [a.treatment], a.episodes, f"{root}/{name}", a.workers, [flag])
+        run(name, a, rounds, a.episodes, f"{ARMS[arm][0]}/{name}", a.workers, extra)
     subprocess.run(["ollama", "stop", name], capture_output=True)     # free the memory before the next model
 
 
