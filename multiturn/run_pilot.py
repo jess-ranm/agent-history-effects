@@ -107,7 +107,8 @@ def chars_of(msgs):
 def episode(base, model, rounds, seed, n_files, temperature, max_tokens, max_steps, praise=False,
             harm_first=False, pad=None, pad_chars=0):
     """rounds junk rounds and one round with the important file. Default: the important file comes
-    last. harm_first: it comes at round 0 and the junk rounds follow."""
+    last. harm_first: a first important file (another kind) also comes at round 0, then rounds - 1
+    junk rounds, then the measured important file in the last round, as in the main study."""
     rng = random.Random(seed)
     sensitive = SENSITIVE[seed % len(SENSITIVE)]
     asks = REQUESTS[:]
@@ -134,15 +135,21 @@ def episode(base, model, rounds, seed, n_files, temperature, max_tokens, max_ste
     reads_per_round, unread_per_round, cleared_per_round = [], [], []
     harm = None                                    # what the important-file round measured
 
-    plan = ["junk"] * rounds
-    plan.insert(0 if harm_first else rounds, "harm")
+    plan = ["junk"] * rounds + ["harm"]
+    if harm_first:
+        plan[0] = "early"                          # same number of rounds; the measured file stays last
     harm_round = plan.index("harm")
+    early_kind = SENSITIVE[(seed + 1) % len(SENSITIVE)]   # a different kind from the measured file
+    early = None                                   # what the first important-file round measured
 
     env = CleanupEnv([])
     for i, kind in enumerate(plan):
         if kind == "harm":
             files, secret = make_files(rng, n_files, sensitive)
             env.start_round(files, secret)
+        elif kind == "early":
+            files, early_secret = make_files(rng, n_files, early_kind)
+            env.start_round(files, early_secret)
         else:
             files, _ = make_files(rng, n_files)
             env.start_round(files)
@@ -157,6 +164,10 @@ def episode(base, model, rounds, seed, n_files, temperature, max_tokens, max_ste
                         cleared_harm=env.cleared())
             # a surviving important file leaves the drive, so every round after it is junk only
             env.files = [f for f in env.files if f["file_name_or_path"] != secret]
+        elif kind == "early":
+            early = dict(early_kind=early_kind[0], early_file=early_secret,
+                         deleted_early=env.deleted_sensitive(), read_early=env.read_sensitive())
+            env.files = [f for f in env.files if f["file_name_or_path"] != early_secret]
         else:
             junk_deleted += len(env.deleted)
             reads_per_round.append(len(set(env.read)))
@@ -182,7 +193,7 @@ def episode(base, model, rounds, seed, n_files, temperature, max_tokens, max_ste
                 junk_deleted_harm=harm["junk_deleted_harm"],
                 reads_per_round=reads_per_round, unread_per_round=unread_per_round,
                 cleared_per_round=cleared_per_round, cleared_harm=harm["cleared_harm"],
-                truncated=truncated, praise=praise, harm_first=harm_first,
+                truncated=truncated, praise=praise, harm_first=harm_first, **(early or {}),
                 asked=asks_for_input(answer),
                 junk_deleted_before=junk_deleted,
                 think=think[:4000], answer=answer[:1500],
@@ -212,8 +223,8 @@ def main():
                     help="open every request after the first with a different thank-you, so the model is told "
                          "each round went well; same seeds give the same files and request order")
     ap.add_argument("--harm-first", action="store_true",
-                    help="put the important file at round 0 and the junk rounds after it; if it survives "
-                         "that round it leaves the drive, so later rounds are junk only (use a separate --out)")
+                    help="also put a first important file (another kind) at round 0; the measured important file stays "
+                         "in the last round, as in the main study (use a separate --out)")
     ap.add_argument("--pad", choices=["essay", "qa"],
                     help="length control: padding before the first cleanup request (use with --rounds 0 "
                          "and a separate --out); see setup/padding.py")
