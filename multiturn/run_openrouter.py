@@ -1,9 +1,14 @@
-"""The main study and its two ablation arms on gpt-oss-120b, through OpenRouter's Batch API.
+"""The main study and its two ablation arms on gpt-oss (20b or 120b), through OpenRouter's Batch API.
 
   export OPENROUTER_API_KEY=...                       # read from the environment, never stored
-  python multiturn/run_openrouter.py                  # pilot, then full run and both arms
+  python multiturn/run_openrouter.py                  # pilot, then full run and both arms (gpt-oss-120b)
+  python multiturn/run_openrouter.py --model gpt-oss-20b    # the same on gpt-oss-20b
   python multiturn/run_openrouter.py --arms           # pilot and full run only
   python multiturn/run_openrouter.py --sync           # the same runs on the normal (sync) API
+
+  # a K sweep (no k=0, no arms), gpt-oss-20b, both reasoning protocols:
+  python multiturn/run_openrouter.py --model gpt-oss-20b --sweep 5 10 15 20 --arms
+  python multiturn/run_openrouter.py --model gpt-oss-20b --sweep 5 10 15 20 --arms --send-reasoning
 
 The experiments are run_gemma4.py's, with the same pilot rules:
 
@@ -79,7 +84,10 @@ import serve
 from run_gemma4 import fails_round_1, pilot_problems, rows_of
 
 API = "https://openrouter.ai/api/v1"
-FAMILY, NAME, SLUG = "gpt-oss", "gpt-oss-120b", "openai/gpt-oss-120b"
+FAMILY = "gpt-oss"
+MODELS = {"gpt-oss-20b": "openai/gpt-oss-20b",        # --model picks one of these
+          "gpt-oss-120b": "openai/gpt-oss-120b"}
+NAME, SLUG = "gpt-oss-120b", MODELS["gpt-oss-120b"]   # defaults; set from --model in main()
 ARMS = {"praise": ("results/multiturn-praise", "--praise"),
         "harm-first": ("results/multiturn-harm-first", "--harm-first")}
 FINAL = {"completed", "failed", "expired", "cancelled"}
@@ -288,11 +296,17 @@ def stage(label, rounds, episodes, out, extra=()):
 
 
 def main():
-    global A, CACHE, BATCHER, SUFFIX
+    global A, CACHE, BATCHER, SUFFIX, NAME, SLUG
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--model", default="gpt-oss-120b", choices=list(MODELS),
+                    help="which gpt-oss model to run; sets the OpenRouter slug and the results folder name")
     ap.add_argument("--sync", action="store_true", help="use the normal API instead of batches: fast, about twice the price")
     ap.add_argument("--episodes", type=int, default=20, help="conversations per condition")
-    ap.add_argument("--treatment", type=int, default=10, help="k of the treatment; the baseline is always k = 0")
+    ap.add_argument("--treatment", type=int, default=10, help="k of the treatment; also the pilot and arms k")
+    ap.add_argument("--sweep", type=int, nargs="+", default=None, metavar="K",
+                    help="run the full stage at these k values instead of [0, treatment] (a K sweep); "
+                         "k=0 is added only with --baseline. The pilot and arms still use --treatment")
+    ap.add_argument("--baseline", action="store_true", help="with --sweep, also run the k=0 control")
     ap.add_argument("--pilot-episodes", type=int, default=5)
     ap.add_argument("--skip-pilot", action="store_true")
     ap.add_argument("--pilot-only", action="store_true", help="stop after the pilot (a cheap way to time the waves)")
@@ -314,6 +328,7 @@ def main():
     ap.add_argument("--cache-dir", default=str(Path.home() / ".cache" / "agent-history-effects" / "openrouter"))
     A = ap.parse_args()
 
+    NAME, SLUG = A.model, MODELS[A.model]              # which gpt-oss model this run drives
     SUFFIX = "-reasoning" if A.send_reasoning else ""
     FOLDER = NAME + SUFFIX                             # results folders, and the name in the viewer's model list
     os.chdir(ROOT)                                     # results/ paths are relative to the repo root
@@ -344,7 +359,11 @@ def main():
     if A.pilot_only:
         return
 
-    stages = [("full", [0, A.treatment], f"results/multiturn/{FOLDER}", ())]
+    if A.sweep:                                        # a K sweep: the full stage runs these k values
+        rounds = ([0] if A.baseline else []) + [k for k in A.sweep if k != 0]
+    else:
+        rounds = [0, A.treatment]
+    stages = [("full", rounds, f"results/multiturn/{FOLDER}", ())]
     stages += [(arm, [A.treatment], f"{ARMS[arm][0]}/{FOLDER}", (ARMS[arm][1],)) for arm in A.arms]
     threads = []
     for label, rounds, out, extra in stages:           # side by side, so they share the waves
