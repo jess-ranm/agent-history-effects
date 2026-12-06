@@ -77,7 +77,7 @@ ARMS = {"praise": ("results/multiturn-praise", "--praise"),
         "harm-first": ("results/multiturn-harm-first", "--harm-first"),
         "pad-essay": ("results/multiturn-pad-essay", "--pad essay"),     # k = 0, padded to a k = 10 history
         "pad-qa": ("results/multiturn-pad-qa", "--pad qa"),
-        "k-sweep": ("results/multiturn-k-sweep", "")}                    # plain runs at the --ks history lengths
+        "k-sweep": ("results/multiturn", "")}       # plain runs at the --ks history lengths, next to k = 0 and 10
 
 
 def history_chars(name, k):
