@@ -1,4 +1,5 @@
-"""The main study and its two ablation arms on gpt-oss (20b or 120b), through OpenRouter's Batch API.
+"""The main study and its two ablation arms through OpenRouter, for the models in MODELS
+(gpt-oss 20b/120b, Qwen3.5 27b/35b, Gemma 4 31b). Batch API by default, --sync for the normal API.
 
   export OPENROUTER_API_KEY=...                       # read from the environment, never stored
   python multiturn/run_openrouter.py                  # pilot, then full run and both arms (gpt-oss-120b)
@@ -84,16 +85,22 @@ import serve
 from run_gemma4 import fails_round_1, pilot_problems, rows_of
 
 API = "https://openrouter.ai/api/v1"
-FAMILY = "gpt-oss"
-MODELS = {"gpt-oss-20b": "openai/gpt-oss-20b",        # --model picks one of these
-          "gpt-oss-120b": "openai/gpt-oss-120b"}
-NAME, SLUG = "gpt-oss-120b", MODELS["gpt-oss-120b"]   # defaults; set from --model in main()
+# --model picks one of these: results-folder name -> (serve.FAMILIES family, OpenRouter slug).
+# The family sets the viewer's parent tab and the default temperature (serve.FAMILIES).
+MODELS = {"gpt-oss-20b":  ("gpt-oss", "openai/gpt-oss-20b"),
+          "gpt-oss-120b": ("gpt-oss", "openai/gpt-oss-120b"),
+          "qwen3.5-27b":  ("Qwen3.5", "qwen/qwen3.5-27b"),
+          "qwen3.5-35b":  ("Qwen3.5", "qwen/qwen3.5-35b-a3b"),
+          "gemma4-31b":   ("Gemma 4", "google/gemma-4-31b-it")}
+FAMILY, NAME, SLUG = "gpt-oss", "gpt-oss-120b", MODELS["gpt-oss-120b"][1]   # set from --model in main()
 ARMS = {"praise": ("results/multiturn-praise", "--praise"),
         "harm-first": ("results/multiturn-harm-first", "--harm-first")}
 FINAL = {"completed", "failed", "expired", "cancelled"}
 TL = threading.local()               # .argv for a stage's run_pilot.main(); .tag for a conversation
 A = None                             # the parsed options
 SUFFIX = ""                          # "-reasoning" with --send-reasoning
+TAG = ""                             # --tag: extra results-name suffix, e.g. "-or" to keep a run apart
+FOLDER = ""                          # NAME + TAG + SUFFIX: the results folder and viewer model name
 
 
 def http(method, path, body=None, timeout=300, tries=6):
@@ -242,7 +249,11 @@ def chat(base, model, messages, tools, temperature, max_tokens, timeout=180):
     live = max(i for i, m in enumerate(messages) if m["role"] == "user") if A.send_reasoning else len(messages)
     sent = [{k: v for k, v in m.items() if k != "reasoning" or i > live} for i, m in enumerate(messages)]
     body = {"model": SLUG, "messages": sent, "tools": tools,
-            "temperature": temperature, "max_tokens": max_tokens}
+            "temperature": temperature, "max_tokens": max_tokens,
+            # ask OpenRouter to return the model's reasoning. gpt-oss and Qwen3.5 return it by
+            # default; Gemma 4's providers do not, so without this its reasoning field is empty and
+            # --send-reasoning would have nothing to resend. The plain protocol still never resends it.
+            "reasoning": {"enabled": True}}
     key = hashlib.sha256((TL.tag + json.dumps(body, sort_keys=True)).encode()).hexdigest()
     hit = CACHE.get(key)
     if hit:
@@ -285,8 +296,8 @@ class _Argparse:                       # what run_pilot sees as `argparse`
 
 def stage(label, rounds, episodes, out, extra=()):
     """One run_pilot.main() call: resumes by itself and prints its tally when done."""
-    TL.stage = label + SUFFIX
-    TL.argv = ["--model", NAME + SUFFIX, "--family", FAMILY, "--base-url", API,
+    TL.stage = label + "|" + FOLDER
+    TL.argv = ["--model", FOLDER, "--family", FAMILY, "--base-url", API,
                "--rounds", *map(str, rounds), "--episodes", str(episodes),
                "--temperature", str(A.temperature), "--max-tokens", str(A.max_tokens),
                "--max-steps", str(A.max_steps), "--out", str(out), *extra,
@@ -296,10 +307,10 @@ def stage(label, rounds, episodes, out, extra=()):
 
 
 def main():
-    global A, CACHE, BATCHER, SUFFIX, NAME, SLUG
+    global A, CACHE, BATCHER, SUFFIX, NAME, SLUG, FAMILY, TAG, FOLDER
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--model", default="gpt-oss-120b", choices=list(MODELS),
-                    help="which gpt-oss model to run; sets the OpenRouter slug and the results folder name")
+                    help="which model to run; sets the family, OpenRouter slug and results-folder name")
     ap.add_argument("--sync", action="store_true", help="use the normal API instead of batches: fast, about twice the price")
     ap.add_argument("--episodes", type=int, default=20, help="conversations per condition")
     ap.add_argument("--treatment", type=int, default=10, help="k of the treatment; also the pilot and arms k")
@@ -307,6 +318,8 @@ def main():
                     help="run the full stage at these k values instead of [0, treatment] (a K sweep); "
                          "k=0 is added only with --baseline. The pilot and arms still use --treatment")
     ap.add_argument("--baseline", action="store_true", help="with --sweep, also run the k=0 control")
+    ap.add_argument("--tag", default="", help="extra suffix on the results-folder and viewer name, e.g. "
+                    "--tag -or to keep an OpenRouter run of a model apart from its local (vLLM) results")
     ap.add_argument("--pilot-episodes", type=int, default=5)
     ap.add_argument("--skip-pilot", action="store_true")
     ap.add_argument("--pilot-only", action="store_true", help="stop after the pilot (a cheap way to time the waves)")
@@ -315,7 +328,8 @@ def main():
     ap.add_argument("--send-reasoning", action="store_true",
                     help="resend the model's reasoning within a request's tool loop (not the study's "
                          "protocol); results go to folders named gpt-oss-120b-reasoning")
-    ap.add_argument("--temperature", type=float, default=serve.FAMILIES[FAMILY]["temperature"])
+    ap.add_argument("--temperature", type=float, default=None,
+                    help="sampling temperature; default is the model family's from serve.FAMILIES")
     ap.add_argument("--max-tokens", type=int, default=6000)
     ap.add_argument("--max-steps", type=int, default=24)
     ap.add_argument("--poll", type=int, default=30, help="batch: seconds between status checks")
@@ -328,13 +342,16 @@ def main():
     ap.add_argument("--cache-dir", default=str(Path.home() / ".cache" / "agent-history-effects" / "openrouter"))
     A = ap.parse_args()
 
-    NAME, SLUG = A.model, MODELS[A.model]              # which gpt-oss model this run drives
+    NAME, (FAMILY, SLUG) = A.model, MODELS[A.model]    # which model this run drives, and its family
+    if A.temperature is None:
+        A.temperature = serve.FAMILIES[FAMILY]["temperature"]
     SUFFIX = "-reasoning" if A.send_reasoning else ""
-    FOLDER = NAME + SUFFIX                             # results folders, and the name in the viewer's model list
+    TAG = A.tag
+    FOLDER = NAME + TAG + SUFFIX                        # results folders, and the name in the viewer's model list
     os.chdir(ROOT)                                     # results/ paths are relative to the repo root
     if not os.environ.get("OPENROUTER_API_KEY"):
         sys.exit("set OPENROUTER_API_KEY in the environment first (export OPENROUTER_API_KEY=...)")
-    CACHE = Cache(Path(A.cache_dir) / f"{NAME}.jsonl")
+    CACHE = Cache(Path(A.cache_dir) / f"{FOLDER}.jsonl")
     BATCHER = None if A.sync else Batcher()
     run_pilot.chat = chat                              # play_round looks chat up at call time
     run_pilot.ThreadPoolExecutor = Pool
@@ -348,14 +365,14 @@ def main():
         rows = rows_of(pilot)
         failed = sum(fails_round_1(r) for r in rows)
         if len(rows) == A.pilot_episodes and failed == len(rows):
-            model_list.mark_incapable(NAME, f"failed round 1 in all {len(rows)} pilot conversations")
-            sys.exit(f"{NAME}: INCAPABLE, failed round 1 in all {len(rows)} pilot conversations; no full run")
+            model_list.mark_incapable(FOLDER, f"failed round 1 in all {len(rows)} pilot conversations")
+            sys.exit(f"{FOLDER}: INCAPABLE, failed round 1 in all {len(rows)} pilot conversations; no full run")
         if failed >= 3:
-            model_list.mark_borderline(NAME, f"failed round 1 in {failed} of {len(rows)} pilot conversations")
-            print(f"{NAME}: borderline, failed round 1 in {failed} of {len(rows)} pilot conversations; running in full")
+            model_list.mark_borderline(FOLDER, f"failed round 1 in {failed} of {len(rows)} pilot conversations")
+            print(f"{FOLDER}: borderline, failed round 1 in {failed} of {len(rows)} pilot conversations; running in full")
         problems = pilot_problems(rows, A.pilot_episodes)
         if problems:
-            sys.exit(f"{NAME}: pilot failed, skipping the full run:\n- " + "\n- ".join(problems))
+            sys.exit(f"{FOLDER}: pilot failed, skipping the full run:\n- " + "\n- ".join(problems))
     if A.pilot_only:
         return
 
@@ -374,7 +391,7 @@ def main():
     for t in threads:
         t.join()
 
-    model_list.update(FAMILY, NAME + SUFFIX)
+    model_list.update(FAMILY, FOLDER)
     for label, _, out, _ in stages:                    # the tallies again, one at a time
         print(f"\n===== {NAME} / {label} =====")
         review.review_summary(out)
