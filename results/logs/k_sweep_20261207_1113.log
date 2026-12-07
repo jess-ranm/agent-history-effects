@@ -570,3 +570,4 @@ Warning: discarded mlx (not pulled locally); copy contains llamacpp
 
 --- qwen3.5-2b-reasoning / k-sweep  ---
 3 conditions x 20 episodes, 60 to run
+[20/60] 1985 s
