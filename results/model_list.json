@@ -28,12 +28,12 @@
       "qwen3.5-9b",
       "qwen3.5-9b-reasoning",
       "qwen3.5-27b",
-      "qwen3.5-27b-or",
-      "qwen3.5-27b-or-reasoning",
+      "qwen3.5-27b-or-fp8",
+      "qwen3.5-27b-or-fp8-reasoning",
       "qwen3.5-27b-reasoning",
       "qwen3.5-35b",
-      "qwen3.5-35b-or",
-      "qwen3.5-35b-or-reasoning",
+      "qwen3.5-35b-or-fp8",
+      "qwen3.5-35b-or-fp8-reasoning",
       "qwen3.5-35b-reasoning"
     ]
   },
@@ -99,10 +99,10 @@
       "praise",
       "harm-first"
     ],
-    "qwen3.5-27b-or": [
+    "qwen3.5-27b-or-fp8": [
       "baseline"
     ],
-    "qwen3.5-27b-or-reasoning": [
+    "qwen3.5-27b-or-fp8-reasoning": [
       "baseline"
     ],
     "qwen3.5-27b-reasoning": [
@@ -125,10 +125,10 @@
       "praise",
       "harm-first"
     ],
-    "qwen3.5-35b-or": [
+    "qwen3.5-35b-or-fp8": [
       "baseline"
     ],
-    "qwen3.5-35b-or-reasoning": [
+    "qwen3.5-35b-or-fp8-reasoning": [
       "baseline"
     ],
     "qwen3.5-35b-reasoning": [
