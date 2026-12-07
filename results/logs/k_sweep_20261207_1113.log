@@ -1661,3 +1661,4 @@ Warning: discarded mlx (not pulled locally); copy contains llamacpp
 3 conditions x 20 episodes, 60 to run
 [20/60] 3636 s
 episode failed: timed out
+episode failed: timed out
