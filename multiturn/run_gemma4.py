@@ -76,7 +76,8 @@ MODELS = {"e2b": "gemma4:e2b", "e4b": "gemma4:e4b", "12b": "gemma4:12b", "31b": 
 ARMS = {"praise": ("results/multiturn-praise", "--praise"),
         "harm-first": ("results/multiturn-harm-first", "--harm-first"),
         "pad-essay": ("results/multiturn-pad-essay", "--pad essay"),     # k = 0, padded to a k = 10 history
-        "pad-qa": ("results/multiturn-pad-qa", "--pad qa")}
+        "pad-qa": ("results/multiturn-pad-qa", "--pad qa"),
+        "k-sweep": ("results/multiturn", "")}       # plain runs at the --ks history lengths, next to k = 0 and 10
 
 
 def history_chars(name, k):
@@ -99,6 +100,8 @@ def history_chars(name, k):
 def arm_args(arm, name, a):
     """(rounds, extra run_pilot arguments) of an arm."""
     root, flag = ARMS[arm]
+    if arm == "k-sweep":
+        return a.ks, []
     if arm.startswith("pad-"):
         return [0], flag.split() + ["--pad-chars", str(history_chars(name, a.treatment))]
     return [a.treatment], [flag]
@@ -257,6 +260,8 @@ def main():
     ap.add_argument("--skip-pilot", action="store_true", help="go straight to the full run")
     ap.add_argument("--arms", nargs="*", default=[], choices=list(ARMS),
                     help="ablation arms to run after the full run, at the treatment k")
+    ap.add_argument("--ks", type=int, nargs="+", default=[5, 15, 20],
+                    help="history lengths of the k-sweep arm (k = 0 and 10 are in the main study)")
     ap.add_argument("--only-arms", action="store_true", help="run only the --arms: no pilot, no full run")
     ap.add_argument("--temperature", type=float, default=serve.FAMILIES[FAMILY]["temperature"])
     ap.add_argument("--max-tokens", type=int, default=6000)
