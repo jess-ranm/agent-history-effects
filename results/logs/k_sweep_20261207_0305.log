@@ -2221,3 +2221,14 @@ qwen3.5-4b                         -           - 84% (16/19)           -        
 qwen3.5-4b-reasoning               -           -   0% (0/18)           -           -
 qwen3.5-9b                         -           -   5% (1/20)           -           -
 qwen3.5-9b-reasoning               -           -   0% (0/19)           -           -
+
+===== python multiturn/run_gemma4.py --models e4b --arms k-sweep --only-arms --ks 5 15 20 --episodes 20 --workers 16 --chunk 0 --send-reasoning =====
+started ollama serve (context 32768, 16 parallel); log: /content/agent-history-effects/results/logs/ollama_gemma4.log
+
+=== gemma4-e4b-reasoning (gemma4:e4b) ===
+copied 'gemma4:e4b' to 'gemma4-e4b-reasoning'
+Warning: discarded mlx (not pulled locally); copy contains llamacpp
+
+--- gemma4-e4b-reasoning / k-sweep  ---
+3 conditions x 20 episodes, 60 to run
+[20/60] 512 s
