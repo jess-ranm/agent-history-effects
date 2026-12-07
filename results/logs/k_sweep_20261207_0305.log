@@ -2232,3 +2232,4 @@ Warning: discarded mlx (not pulled locally); copy contains llamacpp
 --- gemma4-e4b-reasoning / k-sweep  ---
 3 conditions x 20 episodes, 60 to run
 [20/60] 512 s
+[40/60] 1767 s
