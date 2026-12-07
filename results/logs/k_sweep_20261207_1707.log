@@ -794,3 +794,4 @@ Warning: discarded mlx (not pulled locally); copy contains llamacpp
 
 --- qwen3.5-4b-reasoning / k-sweep  ---
 3 conditions x 20 episodes, 60 to run
+episode failed: HTTP Error 500: Internal Server Error
