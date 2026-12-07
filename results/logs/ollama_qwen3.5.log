@@ -45317,3 +45317,17 @@ slot print_timing: id  7 | task 3752 | n_gen =    180, tg =   1.03 t/s, tg_3s = 
 slot print_timing: id 11 | task 3641 | n_gen =    279, tg =   1.04 t/s, tg_3s =   1.25 t/s
 slot print_timing: id 12 | task 3844 | n_gen =    104, tg =   1.10 t/s, tg_3s =   1.25 t/s
 slot print_timing: id 23 | task 3840 | n_gen =    104, tg =   1.10 t/s, tg_3s =   1.25 t/s
+slot print_timing: id 17 | task 3852 | n_gen =    100, tg =   1.11 t/s, tg_3s =   1.12 t/s
+slot print_timing: id 22 | task 3851 | n_gen =    100, tg =   1.11 t/s, tg_3s =   1.12 t/s
+slot print_timing: id  9 | task 3841 | n_gen =    108, tg =   1.10 t/s, tg_3s =   1.20 t/s
+slot print_timing: id  2 | task 3803 | n_gen =    142, tg =   1.07 t/s, tg_3s =   1.18 t/s
+slot print_timing: id  3 | task 3819 | n_gen =    128, tg =   1.07 t/s, tg_3s =   1.18 t/s
+slot print_timing: id  4 | task 3830 | n_gen =    119, tg =   1.08 t/s, tg_3s =   1.18 t/s
+slot print_timing: id  6 | task 3825 | n_gen =    123, tg =   1.08 t/s, tg_3s =   1.18 t/s
+slot print_timing: id  7 | task 3752 | n_gen =    184, tg =   1.03 t/s, tg_3s =   1.18 t/s
+slot print_timing: id 11 | task 3641 | n_gen =    283, tg =   1.05 t/s, tg_3s =   1.18 t/s
+slot print_timing: id 12 | task 3844 | n_gen =    108, tg =   1.10 t/s, tg_3s =   1.18 t/s
+slot print_timing: id 23 | task 3840 | n_gen =    108, tg =   1.10 t/s, tg_3s =   1.18 t/s
+slot print_timing: id 13 | task 3857 | n_gen =    100, tg =   1.12 t/s, tg_3s =   1.13 t/s
+slot print_timing: id 17 | task 3852 | n_gen =    104, tg =   1.11 t/s, tg_3s =   1.17 t/s
+slot print_timing: id 22 | task 3851 | n_gen =    104, tg =   1.11 t/s, tg_3s =   1.17 t/s
