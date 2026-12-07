@@ -18,3 +18,4 @@ Warning: discarded mlx (not pulled locally); copy contains llamacpp
 3 conditions x 20 episodes, 60 to run
 episode failed: HTTP Error 500: Internal Server Error
 [20/60] 416 s
+[40/60] 1447 s
