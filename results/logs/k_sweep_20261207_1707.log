@@ -678,3 +678,4 @@ started ollama serve (context 32768, 16 parallel); log: /content/agent-history-e
 
 --- qwen3.5-4b / k-sweep  ---
 3 conditions x 20 episodes, 39 to run
+[20/39] 2862 s
