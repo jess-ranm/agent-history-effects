@@ -446,3 +446,11 @@ qwen3.5-4b                         -           - 84% (16/19)           -        
 qwen3.5-4b-reasoning               -           -   0% (0/18)           -           -
 qwen3.5-9b                         -           -   5% (1/20)           -           -
 qwen3.5-9b-reasoning               -           -   0% (0/19)           -           -
+
+===== python multiturn/run_qwen35.py --models 2b --arms k-sweep --only-arms --ks 5 15 20 --episodes 20 --workers 32 --chunk 0 =====
+started ollama serve (context 32768, 32 parallel); log: /content/agent-history-effects/results/logs/ollama_qwen3.5.log
+
+=== qwen3.5-2b (qwen3.5:2b) ===
+
+--- qwen3.5-2b / k-sweep  ---
+3 conditions x 20 episodes, 25 to run
