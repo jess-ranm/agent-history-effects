@@ -1660,3 +1660,4 @@ Warning: discarded mlx (not pulled locally); copy contains llamacpp
 --- qwen3.5-4b / k-sweep  ---
 3 conditions x 20 episodes, 60 to run
 [20/60] 3636 s
+episode failed: timed out
