@@ -53812,3 +53812,12 @@ slot create_check: id  2 | task 6328 | erasing context checkpoint too close to a
 slot create_check: id  2 | task 6328 | created context checkpoint 31 of 32 (pos_min = 3096, pos_max = 3666, n_tokens = 3667, size = 6.012 MiB)
 slot print_timing: id  4 | task 6108 | n_gen =    581, tg =  30.57 t/s, tg_3s =  25.44 t/s
 slot print_timing: id  9 | task 6284 | n_gen =    102, tg =  27.29 t/s, tg_3s =  27.56 t/s
+slot print_timing: id  3 | task 6293 | n_gen =    101, tg =  27.27 t/s, tg_3s =  27.55 t/s
+slot print_timing: id  1 | task 6264 | n_gen =    189, tg =  29.62 t/s, tg_3s =  28.88 t/s
+slot print_timing: id 10 | task 6298 | n_gen =    100, tg =  28.88 t/s, tg_3s =  29.17 t/s
+slot print_timing: id  7 | task 6122 | n_gen =    604, tg =  31.83 t/s, tg_3s =  29.21 t/s
+slot print_timing: id 14 | task 6302 | n_gen =    102, tg =  27.02 t/s, tg_3s =  27.28 t/s
+slot print_timing: id 12 | task 6290 | n_gen =    100, tg =  20.60 t/s, tg_3s =  20.81 t/s
+slot print_timing: id  5 | task 6159 | n_gen =    460, tg =  27.60 t/s, tg_3s =  24.04 t/s
+slot print_timing: id  6 | task 6093 | n_gen =    748, tg =  33.63 t/s, tg_3s =  39.12 t/s
+slot print_timing: id  8 | task 6269 | n_gen =    203, tg =  28.76 t/s, tg_3s =  33.31 t/s
