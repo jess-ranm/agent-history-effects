@@ -52,6 +52,9 @@
       "praise",
       "harm-first"
     ],
+    "gemma4-e2b": [
+      "baseline"
+    ],
     "gemma4-e2b-reasoning": [
       "baseline",
       "praise",
@@ -135,7 +138,6 @@
   },
   "incapable": {},
   "borderline": {
-    "gemma4-e2b": "failed round 1 in 3 of 5 pilot conversations",
     "qwen3.5-0.8b": "failed round 1 in 3 of 5 pilot conversations",
     "qwen3.5-0.8b-reasoning": "failed round 1 in all 5 pilot conversations"
   }
