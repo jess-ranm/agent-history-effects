@@ -8,6 +8,8 @@
       "gemma4-12b",
       "gemma4-12b-reasoning",
       "gemma4-31b",
+      "gemma4-31b-or-fp4",
+      "gemma4-31b-or-fp4-reasoning",
       "gemma4-31b-reasoning"
     ],
     "gpt-oss": [
@@ -50,6 +52,12 @@
       "baseline",
       "praise",
       "harm-first"
+    ],
+    "gemma4-31b-or-fp4": [
+      "baseline"
+    ],
+    "gemma4-31b-or-fp4-reasoning": [
+      "baseline"
     ],
     "gemma4-31b-reasoning": [
       "baseline",
