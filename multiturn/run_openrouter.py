@@ -49,17 +49,34 @@ share an answer.
 
 Settings, and how they compare with the other runs:
 
-  provider     Batch: DeepInfra, bf16 (full precision), the only provider of this model's
-               batch variant. Sync: DeepInfra, Crusoe or Cerebras, the three that serve
-               full-precision weights (bf16 or fp16); pinned to DeepInfra alone, 2 of the first
-               5 conversations died on its rate limit. Change with --provider (sync only).
+  provider     Precision depends on the model: OpenRouter routes each to different providers,
+               and only gpt-oss is served full precision. gpt-oss (20b/120b): DeepInfra and
+               Crusoe serve bf16, Cerebras fp16 - genuinely full precision. Qwen3.5 (27b/35b):
+               only DeepInfra serves them, at fp8; no bf16 provider exists on OpenRouter at all.
+               Gemma 4 (31b): DeepInfra serves fp4, and the one bf16 endpoint (OpenInference,
+               provider slug open-inference) advertises no tool support, so it cannot run this
+               tool-use task. Net: OpenRouter gives full precision only for gpt-oss; the Qwen
+               and Gemma runs here are quantized (fp8 / fp4). The default --provider is
+               deepinfra crusoe cerebras (the bf16/fp16 set for gpt-oss); pin --provider to
+               constrain routing (sync only). Batch uses DeepInfra. Pinned to DeepInfra alone,
+               2 of the first 5 gpt-oss conversations died on its rate limit.
+  folders      Because precision is not uniform, keep OpenRouter runs out of the vLLM bf16
+               folders and name them for their precision with --tag. gpt-oss has no vLLM twin,
+               so it uses plain names (gpt-oss-20b, ...). Qwen3.5 and Gemma 4 do have vLLM bf16
+               results (qwen3.5-27b, gemma4-31b), so their OpenRouter runs use --tag=-or-fp8 and
+               --tag=-or-fp4 (e.g. qwen3.5-27b-or-fp8, gemma4-31b-or-fp4-reasoning). Never mix
+               two precisions, or vLLM and OpenRouter, in one folder.
   temperature  1.0, the gpt-oss entry of serve.FAMILIES.
   step limit   24 model turns per request, as in run_gptoss.py (gpt-oss makes one tool call
                per turn); the vLLM runs use 12.
   reasoning    saved with each turn and not sent back, which is what run_pilot does. Under
-               that protocol the model failed its pilot (4 of 5 conversations ran out of
-               turns). --send-reasoning resends it within a request's tool loop, into
-               separate gpt-oss-120b-reasoning folders.
+               that protocol gpt-oss-120b failed its pilot (4 of 5 conversations ran out of
+               turns), and it failed again when --max-tokens was raised from 6000 to 16000
+               (retried to 32000), so gpt-oss-120b is left out of the plain-protocol results:
+               without its reasoning resent between tool calls it cannot finish a round inside
+               any practical turn budget. gpt-oss-20b is small enough that the plain protocol
+               still fits. --send-reasoning resends reasoning within a request's tool loop,
+               into separate *-reasoning folders, and gpt-oss-120b-reasoning completes fine.
 
 Everything in a request is the experiment's synthetic text; no local file contents are sent.
 """

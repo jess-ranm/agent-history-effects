@@ -105,3 +105,31 @@ Tally from a notebook:
 from multiturn.review import review_summary
 review_summary("results/multiturn/qwen3-1.7b")
 ```
+
+### Larger models through OpenRouter
+
+Models too big for the available GPUs are run through OpenRouter instead of a local vLLM server,
+with [`multiturn/run_openrouter.py`](multiturn/run_openrouter.py) (set `OPENROUTER_API_KEY`). It
+reuses the same episode loop, pilot gate and metrics; only `chat()` is swapped.
+
+```
+python multiturn/run_openrouter.py --model gpt-oss-20b --sweep 5 10 15 20 --arms --sync
+```
+
+**Precision is not uniform, and it is not interchangeable with the vLLM (bf16) runs.** OpenRouter
+routes each model to different providers, and only gpt-oss is served at full precision:
+
+| Model | OpenRouter precision | Notes |
+|-------|----------------------|-------|
+| gpt-oss 20b / 120b | **bf16 / fp16** (full precision) | DeepInfra/Crusoe bf16, Cerebras fp16 |
+| Qwen3.5 27b / 35b  | **fp8** | only DeepInfra serves them; no bf16 provider exists |
+| Gemma 4 31b        | **fp4** | the one bf16 endpoint (OpenInference) has no tool support, so it can't run this task |
+
+So OpenRouter results for Qwen3.5 and Gemma 4 are quantized, while their `results/multiturn/<name>`
+folders from vLLM are bf16. To keep the two apart, OpenRouter runs use `--tag` and are named for
+their precision: `qwen3.5-27b-or-fp8`, `gemma4-31b-or-fp4`, etc. gpt-oss has no vLLM twin, so it
+keeps plain names. Never mix two precisions (or vLLM and OpenRouter) in one results folder.
+
+One protocol note: **gpt-oss-120b fails the pilot in the plain protocol** (reasoning not resent
+between tool calls) even at a raised token budget — it cannot finish a round in time — so only
+`gpt-oss-120b-reasoning` has full data. gpt-oss-20b is unaffected.
