@@ -2,6 +2,7 @@
   "families": {
     "Gemma 4": [
       "gemma4-e2b",
+      "gemma4-e2b-q8-reasoning",
       "gemma4-e2b-reasoning",
       "gemma4-e4b",
       "gemma4-e4b-reasoning",
@@ -53,6 +54,9 @@
       "harm-first"
     ],
     "gemma4-e2b": [
+      "baseline"
+    ],
+    "gemma4-e2b-q8-reasoning": [
       "baseline"
     ],
     "gemma4-e2b-reasoning": [
