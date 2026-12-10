@@ -8,3 +8,4 @@ started ollama serve (context 32768, 16 parallel); log: /content/agent-history-e
 5 conditions x 20 episodes, 98 to run
 [20/98] 141 s
 [40/98] 867 s
+[60/98] 1617 s
