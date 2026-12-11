@@ -10,6 +10,7 @@
       "gemma4-e4b-q8-reasoning",
       "gemma4-e4b-reasoning",
       "gemma4-12b",
+      "gemma4-12b-q8-reasoning",
       "gemma4-12b-reasoning",
       "gemma4-31b",
       "gemma4-31b-reasoning"
