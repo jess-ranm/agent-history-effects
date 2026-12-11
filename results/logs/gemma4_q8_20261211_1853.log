@@ -2061,3 +2061,4 @@ success
 --- gemma4-12b-q8-reasoning / k-sweep  ---
 5 conditions x 20 episodes, 100 to run
 [20/100] 842 s
+[40/100] 4217 s
