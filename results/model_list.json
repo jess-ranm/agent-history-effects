@@ -57,6 +57,9 @@
     "gemma4-e2b": [
       "baseline"
     ],
+    "gemma4-e2b-q8": [
+      "baseline"
+    ],
     "gemma4-e2b-q8-reasoning": [
       "baseline"
     ],
