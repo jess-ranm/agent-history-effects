@@ -2454,3 +2454,4 @@ success
 [40/100] 823 s
 [60/100] 2046 s
 [80/100] 3775 s
+episode failed: HTTP Error 500: Internal Server Error
