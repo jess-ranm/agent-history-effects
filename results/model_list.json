@@ -42,6 +42,9 @@
       "praise",
       "harm-first"
     ],
+    "gemma4-12b-q8-reasoning": [
+      "baseline"
+    ],
     "gemma4-12b-reasoning": [
       "baseline",
       "praise",
