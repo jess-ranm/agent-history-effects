@@ -1,0 +1,1670 @@
+
+===== python multiturn/run_gemma4_q8.py --models e4b-q8 --arms k-sweep --only-arms --ks 20 --episodes 20 --workers 12 --chunk 0 --send-reasoning =====
+started ollama serve (context 32768, 12 parallel); log: /content/agent-history-effects/results/logs/ollama_gemma4.log
+
+=== gemma4-e4b-q8-reasoning (gemma4:e4b-it-q8_0) ===
+pulling gemma4:e4b-it-q8_0 ...
+[?2026h[?25l[1Gpulling manifest ⠋ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠙ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠹ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠸ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠼ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠴ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠦ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠧ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠇ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠏ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠋ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠙ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠹ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠸ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠼ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠴ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠦ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠧ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠇ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠏ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠋ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠙ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠹ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠸ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠼ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest ⠴ [K[?25h[?2026l[?2026h[?25l[1Gpulling manifest [K
+pulling 7c52d53abc91:  10% ▕█                 ▏ 102 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  25% ▕████              ▏ 244 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  32% ▕█████             ▏ 315 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  46% ▕████████          ▏ 459 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  60% ▕██████████        ▏ 595 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  67% ▕████████████      ▏ 662 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  80% ▕██████████████    ▏ 794 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  94% ▕████████████████  ▏ 930 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  98% ▕█████████████████ ▏ 970 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K[?25h[?2026l[?2026h[?25l[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   0% ▕                  ▏  34 MB/8.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   2% ▕                  ▏ 131 MB/8.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   2% ▕                  ▏ 131 MB/8.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   2% ▕                  ▏ 131 MB/8.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   2% ▕                  ▏ 132 MB/8.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   2% ▕                  ▏ 136 MB/8.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   2% ▕                  ▏ 151 MB/8.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   3% ▕                  ▏ 209 MB/8.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   3% ▕                  ▏ 263 MB/8.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   3% ▕                  ▏ 275 MB/8.0 GB                  [K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   4% ▕                  ▏ 324 MB/8.0 GB  290 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   5% ▕                  ▏ 375 MB/8.0 GB  290 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   5% ▕                  ▏ 395 MB/8.0 GB  290 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   5% ▕                  ▏ 438 MB/8.0 GB  290 MB/s     26s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   6% ▕█                 ▏ 492 MB/8.0 GB  290 MB/s     25s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   6% ▕█                 ▏ 509 MB/8.0 GB  290 MB/s     25s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   7% ▕█                 ▏ 557 MB/8.0 GB  290 MB/s     25s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   7% ▕█                 ▏ 596 MB/8.0 GB  290 MB/s     25s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 627 MB/8.0 GB  290 MB/s     25s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 665 MB/8.0 GB  290 MB/s     25s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 678 MB/8.0 GB  322 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 678 MB/8.0 GB  322 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 678 MB/8.0 GB  322 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 679 MB/8.0 GB  322 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 679 MB/8.0 GB  322 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 679 MB/8.0 GB  322 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 680 MB/8.0 GB  322 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 680 MB/8.0 GB  322 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 680 MB/8.0 GB  322 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 681 MB/8.0 GB  322 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 681 MB/8.0 GB  322 MB/s     22s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 681 MB/8.0 GB  215 MB/s     34s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 682 MB/8.0 GB  215 MB/s     34s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   8% ▕█                 ▏ 682 MB/8.0 GB  215 MB/s     34s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   9% ▕█                 ▏ 682 MB/8.0 GB  215 MB/s     34s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   9% ▕█                 ▏ 683 MB/8.0 GB  215 MB/s     34s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   9% ▕█                 ▏ 683 MB/8.0 GB  215 MB/s     34s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   9% ▕█                 ▏ 683 MB/8.0 GB  215 MB/s     34s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   9% ▕█                 ▏ 684 MB/8.0 GB  215 MB/s     34s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   9% ▕█                 ▏ 684 MB/8.0 GB  215 MB/s     34s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:   9% ▕█                 ▏ 684 MB/8.0 GB  215 MB/s     34s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  10% ▕█                 ▏ 796 MB/8.0 GB  173 MB/s     41s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  11% ▕█                 ▏ 861 MB/8.0 GB  173 MB/s     41s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  12% ▕██                ▏ 996 MB/8.0 GB  173 MB/s     40s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  14% ▕██                ▏ 1.1 GB/8.0 GB  173 MB/s     39s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  15% ▕██                ▏ 1.2 GB/8.0 GB  173 MB/s     39s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  16% ▕██                ▏ 1.3 GB/8.0 GB  173 MB/s     38s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  18% ▕███               ▏ 1.4 GB/8.0 GB  173 MB/s     37s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  19% ▕███               ▏ 1.5 GB/8.0 GB  173 MB/s     37s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  20% ▕███               ▏ 1.6 GB/8.0 GB  173 MB/s     36s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  22% ▕███               ▏ 1.8 GB/8.0 GB  173 MB/s     36s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  23% ▕████              ▏ 1.8 GB/8.0 GB  356 MB/s     17s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  23% ▕████              ▏ 1.9 GB/8.0 GB  356 MB/s     17s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  23% ▕████              ▏ 1.9 GB/8.0 GB  356 MB/s     17s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  24% ▕████              ▏ 1.9 GB/8.0 GB  356 MB/s     17s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  25% ▕████              ▏ 2.0 GB/8.0 GB  356 MB/s     16s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  25% ▕████              ▏ 2.0 GB/8.0 GB  356 MB/s     16s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  26% ▕████              ▏ 2.1 GB/8.0 GB  356 MB/s     16s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  26% ▕████              ▏ 2.1 GB/8.0 GB  356 MB/s     16s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  27% ▕████              ▏ 2.2 GB/8.0 GB  356 MB/s     16s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  27% ▕████              ▏ 2.2 GB/8.0 GB  356 MB/s     16s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  365 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  365 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  365 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  365 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  365 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  365 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  365 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  365 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  365 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  365 MB/s     15s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  313 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  313 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  313 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  313 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  313 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  313 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  313 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕████              ▏ 2.2 GB/8.0 GB  313 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕█████             ▏ 2.2 GB/8.0 GB  313 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕█████             ▏ 2.2 GB/8.0 GB  313 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  28% ▕█████             ▏ 2.2 GB/8.0 GB  313 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  29% ▕█████             ▏ 2.4 GB/8.0 GB  282 MB/s     20s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  31% ▕█████             ▏ 2.5 GB/8.0 GB  282 MB/s     19s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  32% ▕█████             ▏ 2.6 GB/8.0 GB  282 MB/s     19s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  34% ▕██████            ▏ 2.7 GB/8.0 GB  282 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  35% ▕██████            ▏ 2.8 GB/8.0 GB  282 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  36% ▕██████            ▏ 2.9 GB/8.0 GB  282 MB/s     18s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  37% ▕██████            ▏ 3.0 GB/8.0 GB  282 MB/s     17s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  39% ▕██████            ▏ 3.1 GB/8.0 GB  282 MB/s     17s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  40% ▕███████           ▏ 3.2 GB/8.0 GB  282 MB/s     17s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  41% ▕███████           ▏ 3.3 GB/8.0 GB  282 MB/s     16s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  42% ▕███████           ▏ 3.4 GB/8.0 GB  370 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  42% ▕███████           ▏ 3.4 GB/8.0 GB  370 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  42% ▕███████           ▏ 3.4 GB/8.0 GB  370 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  43% ▕███████           ▏ 3.4 GB/8.0 GB  370 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  43% ▕███████           ▏ 3.5 GB/8.0 GB  370 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  45% ▕████████          ▏ 3.6 GB/8.0 GB  370 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  45% ▕████████          ▏ 3.7 GB/8.0 GB  370 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  46% ▕████████          ▏ 3.7 GB/8.0 GB  370 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  46% ▕████████          ▏ 3.7 GB/8.0 GB  370 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  370 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  382 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  382 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  382 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  382 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  382 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  382 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  382 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  382 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  382 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  382 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  343 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  343 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  343 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  343 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  343 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  343 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  343 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  343 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  343 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  343 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  343 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  47% ▕████████          ▏ 3.8 GB/8.0 GB  343 MB/s     12s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  49% ▕████████          ▏ 3.9 GB/8.0 GB  343 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  50% ▕█████████         ▏ 4.0 GB/8.0 GB  343 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  51% ▕█████████         ▏ 4.1 GB/8.0 GB  343 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  53% ▕█████████         ▏ 4.2 GB/8.0 GB  343 MB/s     11s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  54% ▕█████████         ▏ 4.4 GB/8.0 GB  343 MB/s     10s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  55% ▕█████████         ▏ 4.4 GB/8.0 GB  343 MB/s     10s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  57% ▕██████████        ▏ 4.5 GB/8.0 GB  343 MB/s     10s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  58% ▕██████████        ▏ 4.7 GB/8.0 GB  343 MB/s      9s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  59% ▕██████████        ▏ 4.7 GB/8.0 GB  343 MB/s      9s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  61% ▕██████████        ▏ 4.9 GB/8.0 GB  452 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  62% ▕███████████       ▏ 5.0 GB/8.0 GB  452 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  62% ▕███████████       ▏ 5.0 GB/8.0 GB  452 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  62% ▕███████████       ▏ 5.0 GB/8.0 GB  452 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  63% ▕███████████       ▏ 5.1 GB/8.0 GB  452 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  64% ▕███████████       ▏ 5.1 GB/8.0 GB  452 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  64% ▕███████████       ▏ 5.1 GB/8.0 GB  452 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  65% ▕███████████       ▏ 5.2 GB/8.0 GB  452 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  65% ▕███████████       ▏ 5.2 GB/8.0 GB  452 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  66% ▕███████████       ▏ 5.3 GB/8.0 GB  452 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  66% ▕███████████       ▏ 5.3 GB/8.0 GB  388 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  67% ▕███████████       ▏ 5.3 GB/8.0 GB  388 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  67% ▕████████████      ▏ 5.4 GB/8.0 GB  388 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  67% ▕████████████      ▏ 5.4 GB/8.0 GB  388 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  68% ▕████████████      ▏ 5.4 GB/8.0 GB  388 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  68% ▕████████████      ▏ 5.5 GB/8.0 GB  388 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  69% ▕████████████      ▏ 5.5 GB/8.0 GB  388 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  69% ▕████████████      ▏ 5.6 GB/8.0 GB  388 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  69% ▕████████████      ▏ 5.6 GB/8.0 GB  388 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  70% ▕████████████      ▏ 5.6 GB/8.0 GB  388 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  70% ▕████████████      ▏ 5.6 GB/8.0 GB  376 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  70% ▕████████████      ▏ 5.6 GB/8.0 GB  376 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  70% ▕████████████      ▏ 5.6 GB/8.0 GB  376 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  70% ▕████████████      ▏ 5.6 GB/8.0 GB  376 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  70% ▕████████████      ▏ 5.7 GB/8.0 GB  376 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  71% ▕████████████      ▏ 5.7 GB/8.0 GB  376 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  71% ▕████████████      ▏ 5.7 GB/8.0 GB  376 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  71% ▕████████████      ▏ 5.7 GB/8.0 GB  376 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  71% ▕████████████      ▏ 5.7 GB/8.0 GB  376 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  71% ▕████████████      ▏ 5.7 GB/8.0 GB  376 MB/s      6s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  72% ▕████████████      ▏ 5.8 GB/8.0 GB  391 MB/s      5s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  73% ▕█████████████     ▏ 5.8 GB/8.0 GB  391 MB/s      5s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  73% ▕█████████████     ▏ 5.9 GB/8.0 GB  391 MB/s      5s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  75% ▕█████████████     ▏ 6.0 GB/8.0 GB  391 MB/s      5s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  76% ▕█████████████     ▏ 6.1 GB/8.0 GB  391 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  77% ▕█████████████     ▏ 6.2 GB/8.0 GB  391 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  78% ▕██████████████    ▏ 6.3 GB/8.0 GB  391 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  79% ▕██████████████    ▏ 6.4 GB/8.0 GB  391 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  79% ▕██████████████    ▏ 6.4 GB/8.0 GB  391 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  80% ▕██████████████    ▏ 6.4 GB/8.0 GB  391 MB/s      4s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  80% ▕██████████████    ▏ 6.5 GB/8.0 GB  463 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  81% ▕██████████████    ▏ 6.5 GB/8.0 GB  463 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  81% ▕██████████████    ▏ 6.5 GB/8.0 GB  463 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  82% ▕██████████████    ▏ 6.6 GB/8.0 GB  463 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  82% ▕██████████████    ▏ 6.6 GB/8.0 GB  463 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  83% ▕██████████████    ▏ 6.6 GB/8.0 GB  463 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  83% ▕███████████████   ▏ 6.7 GB/8.0 GB  463 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  84% ▕███████████████   ▏ 6.7 GB/8.0 GB  463 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  84% ▕███████████████   ▏ 6.8 GB/8.0 GB  463 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  85% ▕███████████████   ▏ 6.8 GB/8.0 GB  463 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  85% ▕███████████████   ▏ 6.8 GB/8.0 GB  463 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  387 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  387 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  387 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  387 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  387 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  387 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  387 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  387 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  387 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  387 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  345 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  345 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  345 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  345 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  345 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  345 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  345 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  345 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  345 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  345 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  86% ▕███████████████   ▏ 6.9 GB/8.0 GB  345 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  87% ▕███████████████   ▏ 6.9 GB/8.0 GB  345 MB/s      3s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  88% ▕███████████████   ▏ 7.1 GB/8.0 GB  345 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  89% ▕████████████████  ▏ 7.1 GB/8.0 GB  345 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  91% ▕████████████████  ▏ 7.3 GB/8.0 GB  345 MB/s      2s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  92% ▕████████████████  ▏ 7.4 GB/8.0 GB  345 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  93% ▕████████████████  ▏ 7.5 GB/8.0 GB  345 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  94% ▕████████████████  ▏ 7.6 GB/8.0 GB  345 MB/s      1s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  96% ▕█████████████████ ▏ 7.7 GB/8.0 GB  345 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  97% ▕█████████████████ ▏ 7.8 GB/8.0 GB  345 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  98% ▕█████████████████ ▏ 7.9 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  99% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27:  99% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K[?25h[?2026l[?2026h[?25l[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠋ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠙ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠹ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠸ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠼ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠴ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠦ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠧ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠇ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest ⠏ [K[?25h[?2026l[?2026h[?25l[A[A[A[A[1Gpulling manifest [K
+pulling 7c52d53abc91:  99% ▕█████████████████ ▏ 983 MB/991 MB                  [K
+pulling 38e6c022cc27: 100% ▕█████████████████ ▏ 8.0 GB/8.0 GB  456 MB/s      0s[K
+pulling bee0cd85f691: 100% ▕██████████████████▏  173 B                         [K
+verifying sha256 digest [K
+writing manifest [K
+success [K[?25h[?2026l
+copied 'gemma4:e4b-it-q8_0' to 'gemma4-e4b-q8-reasoning'
+success
+
+--- gemma4-e4b-q8-reasoning / k-sweep  ---
+1 conditions x 20 episodes, 1 to run
