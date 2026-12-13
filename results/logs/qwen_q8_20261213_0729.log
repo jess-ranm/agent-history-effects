@@ -2180,3 +2180,4 @@ success
 --- qwen3.5-4b-q8 / k-sweep  ---
 5 conditions x 20 episodes, 100 to run
 [20/100] 197 s
+[40/100] 1041 s
