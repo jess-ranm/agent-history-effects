@@ -101,6 +101,9 @@
       "praise",
       "harm-first"
     ],
+    "qwen3.5-2b-q8": [
+      "baseline"
+    ],
     "qwen3.5-2b-reasoning": [
       "baseline",
       "praise",
