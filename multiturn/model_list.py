@@ -78,7 +78,8 @@ def update(family=None, model=None, root=ROOT, path=None):
 def _size(name):
     """Sort models by the number in their name (0.6b before 4b before 12b), then by name."""
     import re
-    n = re.findall(r"(\d+(?:\.\d+)?)b", name.lower())
+    # the size, not the precision suffix (-16bit, -q4, ...)
+    n = re.findall(r"(\d+(?:\.\d+)?)b(?![a-z])", re.sub(r"-(q4|q8|or-fp\d+|16bit|mxfp4)(?=-reasoning$|$)", "", name.lower()))
     return (float(n[-1]) if n else 1e9, name)
 
 
