@@ -1,0 +1,8 @@
+
+===== python multiturn/run_gemma4.py --models e2b --arms k-sweep --only-arms --ks 5 15 20 --episodes 20 --workers 8 --chunk 0 =====
+started ollama serve (context 32768, 8 parallel); log: /content/agent-history-effects/results/logs/ollama_gemma4.log
+
+=== gemma4-e2b (gemma4:e2b) ===
+
+--- gemma4-e2b / k-sweep  ---
+3 conditions x 20 episodes, 33 to run
