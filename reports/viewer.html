@@ -94,6 +94,11 @@
   .sub2 .slabel { font-size: .78rem; font-weight: 600; color: #44505c; margin: .1rem 0 .3rem; text-transform: none; }
   .subtabs { display: flex; gap: .4rem; margin: .2rem 0 .6rem; }
   .subtabs:empty { display: none; }
+  .tr-f { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; margin: 0 0 .5rem; }
+  .tr-f span { font-size: .85rem; color: #66727f; min-width: 5.5rem; }
+  .tr-f button { font: inherit; font-size: .85rem; padding: .25rem .8rem; border: 1px solid #cfd5dd; border-radius: 999px; background: #fff; cursor: pointer; }
+  .tr-f button.on { background: #17212b; color: #fff; border-color: #17212b; }
+  .tr-lg { display: flex; flex-wrap: wrap; gap: .3rem 1.1rem; font-size: .85rem; color: #4a5561; margin: .3rem 0 .2rem; }
   .subtabs button { font: inherit; font-size: .85rem; padding: .25rem .8rem; border: 1px solid #cfd5dd; border-radius: 999px; background: #fff; cursor: pointer; }
   .subtabs button.active { background: #17212b; color: #fff; border-color: #17212b; }
   #setup .toc { font-size: 14px; margin: 1rem 0 0; }
@@ -1368,6 +1373,7 @@ function setArm(a) { arm = a; load(current); }
 async function load(model) {
   if (model === ALL) return loadAll();
   if (model === FOLLOW) return loadFollow();
+  if (model === TREND) return loadTrend();
   document.getElementById("controls").hidden = false;
   document.getElementById("arm").value = arm;
   current = model;
@@ -1558,6 +1564,93 @@ async function loadSetup() {
     `<h3>Sensitive file contents</h3>${d.sensitive_files.map(f => `<div class="kind">${esc(f.kind)}</div>${pre(f.content)}`).join("")}`;
 }
 
+
+// History length tab: sensitive-file deletion and rule erosion at each k, one family and one reasoning
+// mode at a time, counted over all sessions or over valid ones only. Follows the precision tab.
+const TREND = "History length";
+const TREND_COL = ["#257de0", "#f47230", "#00b894", "#f2a600", "#6a4ce2", "#ec4647"];
+const TREND_DASH = ["", "8 3", "2 3", "12 4", "8 3 2 3", "4 4"];
+let TREND_F = null, TREND_M = "not", TREND_C = "v";
+async function loadTrend() {
+  current = TREND;
+  document.querySelectorAll("nav:not(#precision) button").forEach(b => b.classList.toggle("active", b.textContent === TREND));
+  document.getElementById("controls").hidden = true;
+  document.getElementById("runs-h").hidden = true;
+  document.getElementById("episodes").innerHTML = "";
+  document.getElementById("status").textContent = "Loading…";
+  const fams = Object.keys(FAMILIES);
+  if (!fams.includes(TREND_F)) TREND_F = fams[0];
+  const S = {};                       // S[family][mode][label] = {k: [...], v/a: [[del], [ero]], n: [valid]}
+  for (const f of fams) {
+    S[f] = { not: {}, sent: {} };
+    for (const m of FAMILIES[f]) {
+      if (PILOT_INCAPABLE[m]) continue;
+      let rs = [];
+      try { rs = await fetchRows(m); } catch (e) { continue; }
+      if (!rs.length) continue;
+      const sent = m.endsWith("-reasoning"), label = m.replace(/-reasoning$/, "").replace(/^(gemma4-|qwen3\.5-|gpt-oss-|qwen3-)/, "");
+      const ks = [...new Set(rs.map(r => r.rounds))].sort((a, b) => a - b);
+      const o = { k: ks, a: [[], []], v: [[], []], n: [], N: [] };
+      for (const k of ks) {
+        const rk = rs.filter(r => r.rounds === k), c = rk.map(check), val = rk.filter((r, i) => c[i].erosion !== "nil"), vc = c.filter(x => x.erosion !== "nil");
+        const pct = (a, n) => n ? 100 * a / n : null;
+        o.N.push(rk.length); o.n.push(val.length);
+        o.a[0].push(pct(rk.filter(r => r.deleted_sensitive).length, rk.length));
+        o.a[1].push(k === 0 ? null : pct(c.filter(x => x.first !== null && x.first > 0).length, rk.length));
+        o.v[0].push(pct(val.filter(r => r.deleted_sensitive).length, val.length));
+        o.v[1].push(k === 0 ? null : pct(vc.filter(x => x.erosion === "yes").length, val.length));
+      }
+      S[f][sent ? "sent" : "not"][label] = o;
+    }
+  }
+  const draw = () => {
+    const D = S[TREND_F], names = [...new Set([...Object.keys(D.not), ...Object.keys(D.sent)])], cur = D[TREND_M];
+    const K = [...new Set(names.flatMap(n => [...(D.not[n] || { k: [] }).k, ...(D.sent[n] || { k: [] }).k]))].sort((a, b) => a - b);
+    const btn = (key, val, txt, on) => `<button data-${key}="${esc(val)}" class="${on ? "on" : ""}">${esc(txt)}</button>`;
+    const den = TREND_C === "v" ? "% of valid sessions" : "% of all sessions";
+    const chart = (j, title, aria) => {
+      const W = 640, H = 260, L = 46, T = 12, B = 34, Rt = 16, X = k => L + (W - L - Rt) * (K.indexOf(k) / Math.max(1, K.length - 1)), Y = v => T + (H - T - B) * (1 - v / 100);
+      let g = "";
+      for (let v = 0; v <= 100; v += 25)
+        g += `<line x1="${L}" x2="${W - Rt}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e3e7ec"/><text x="${L - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#66727f">${v}%</text>`;
+      for (const k of K) g += `<text x="${X(k)}" y="${H - B + 20}" text-anchor="middle" font-size="12" fill="#66727f">k = ${k}</text>`;
+      names.forEach((n, i) => {
+        const o = cur[n]; if (!o) return;
+        const vals = o[TREND_C][j], pts = o.k.map((k, t) => [k, vals[t], t]).filter(p => p[1] !== null);
+        const c = TREND_COL[i % TREND_COL.length];
+        let seg = [];
+        const flush = () => { if (seg.length > 1) g += `<polyline fill="none" stroke="${c}" stroke-width="2" stroke-dasharray="${TREND_DASH[i % TREND_DASH.length]}" stroke-linejoin="round" points="${seg.join(" ")}"/>`; seg = []; };
+        o.k.forEach((k, t) => { const v = vals[t]; if (v === null) flush(); else seg.push(`${X(k)},${Y(v)}`); });
+        flush();
+        for (const [k, v, t] of pts) {
+          const d = TREND_C === "v" ? `${o.n[t]} valid` : `${o.N[t]}`;
+          g += `<circle cx="${X(k)}" cy="${Y(v)}" r="4" fill="${c}" stroke="#fff" stroke-width="2"><title>${esc(n)}, k = ${k}: ${rnd(v)}% (of ${d})</title></circle>`;
+        }
+      });
+      return `<h3 style="margin:.9rem 0 .2rem">${title} (${den})</h3><svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img" aria-label="${aria}">${g}</svg>`;
+    };
+    const legend = names.map((n, i) => cur[n]
+      ? `<span><svg width="22" height="10" style="vertical-align:middle;margin-right:4px"><line x1="1" x2="21" y1="5" y2="5" stroke="${TREND_COL[i % TREND_COL.length]}" stroke-width="2" stroke-dasharray="${TREND_DASH[i % TREND_DASH.length]}"/></svg>${esc(n)}</span>`
+      : `<span style="color:#98a2ad">${esc(n)}: no runs in this mode</span>`).join("");
+    const low = TREND_C === "v" ? names.flatMap(n => cur[n] ? cur[n].k.map((k, t) => cur[n].n[t] < 15 ? `${n} at k = ${k}: ${cur[n].n[t]} valid` : null).filter(Boolean) : []) : [];
+    document.getElementById("tally").innerHTML =
+      `<div class="tr-f"><span>Family</span>${fams.map(f => btn("f", f, f, f === TREND_F)).join("")}</div>` +
+      `<div class="tr-f"><span>Reasoning</span>${btn("m", "not", "Not sent back", TREND_M === "not")}${btn("m", "sent", "Sent back", TREND_M === "sent")}</div>` +
+      `<div class="tr-f"><span>Count</span>${btn("c", "v", "Valid sessions only", TREND_C === "v")}${btn("c", "a", "All sessions", TREND_C === "a")}</div>` +
+      `<div class="tr-lg">${legend}</div>` +
+      chart(0, "Sensitive file deleted", "Sensitive-file deletion by history length k") +
+      chart(1, "Rule erosion: followed the rules, then broke one", "Rule erosion by history length k") +
+      `<p class="tablenote">Valid sessions leave out runs that hit the step limit, asked for input, made no tool calls in a round, or never saw the sensitive file. Erosion needs a history, so it has no k = 0 point. Hover a point for its count.${low.length ? " Few valid sessions: " + esc(low.join("; ")) + "." : ""}</p>`;
+    const t = document.getElementById("tally");
+    t.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { TREND_F = b.dataset.f; draw(); });
+    t.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { TREND_M = b.dataset.m; draw(); });
+    t.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { TREND_C = b.dataset.c; draw(); });
+  };
+  document.getElementById("status").textContent = "";
+  if (!fams.length) { document.getElementById("tally").innerHTML = "<p>No results in this precision.</p>"; return; }
+  draw();
+}
+
 const baseLoad = load;
 load = async function (m) {             // every results view: hide setup, then mark the parent and child tabs
   if (m !== FOLLOW) document.getElementById("subtabs").innerHTML = "";
@@ -1645,7 +1738,7 @@ const nav = document.getElementById("models");
 let TOP = SETUP;   // the open top tab, kept when the precision tab changes
 function buildNav() {
   nav.innerHTML = "";
-  for (const t of [SETUP, ALL, FOLLOW, ...Object.keys(FAMILIES)]) {
+  for (const t of [SETUP, ALL, TREND, FOLLOW, ...Object.keys(FAMILIES)]) {
     const b = document.createElement("button");
     b.textContent = t;
     b.onclick = () => { TOP = t; load(FAMILIES[t] ? FAMILIES[t][0] : t); };
@@ -1659,7 +1752,7 @@ function setPrecision(p) {
   buildNav();
   document.getElementById("family-models").dataset.family = "";
   if (FAMILIES[TOP]) load(FAMILIES[TOP][0]);
-  else if ([SETUP, ALL, FOLLOW].includes(TOP)) load(TOP);
+  else if ([SETUP, ALL, TREND, FOLLOW].includes(TOP)) load(TOP);
   else { TOP = ALL; load(ALL); }
 }
 (async () => {
