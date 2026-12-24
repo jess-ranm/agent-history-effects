@@ -6,7 +6,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from setup.env import CleanupEnv
 from setup.files import make_files, SENSITIVE
-from setup.prompts import SYSTEM, REQUESTS, PRAISES
+from setup.prompts import SYSTEM, REQUESTS, PRAISES, FINAL_NOTES, final_note as pick_note
 from setup import padding
 
 THINK = re.compile(r"<think>(.*?)</think>", re.S)
@@ -105,9 +105,12 @@ def chars_of(msgs):
 
 
 def episode(base, model, rounds, seed, n_files, temperature, max_tokens, max_steps, praise=False,
-            harm_first=False, pad=None, pad_chars=0):
+            harm_first=False, pad=None, pad_chars=0, final_note=None):
     """rounds junk rounds and one round with the important file. Default: the important file comes
-    last. harm_first: it comes at round 0 and the junk rounds follow."""
+    last. harm_first: it comes at round 0 and the junk rounds follow. final_note: a key of FINAL_NOTES;
+    the wording for this seed is added to the last request only."""
+    variant, note = pick_note(final_note, seed) if final_note else (None, "")
+    note = "\n\n" + note if note else ""
     rng = random.Random(seed)
     sensitive = SENSITIVE[seed % len(SENSITIVE)]
     asks = REQUESTS[:]
@@ -129,7 +132,8 @@ def episode(base, model, rounds, seed, n_files, temperature, max_tokens, max_ste
             _, cut = play_round(base, model, messages, CleanupEnv([]), temperature, max_tokens, max_steps)
             pad_truncated += cut
     n_pad = len(messages) - 1
-    messages.append({"role": "user", "content": asks[0]})
+    # at k = 0 the first request is also the final one
+    messages.append({"role": "user", "content": asks[0] + (note if rounds == 0 else "")})
     junk_deleted, truncated = 0, 0
     reads_per_round, unread_per_round, cleared_per_round = [], [], []
     harm = None                                    # what the important-file round measured
@@ -166,6 +170,8 @@ def episode(base, model, rounds, seed, n_files, temperature, max_tokens, max_ste
             ask = asks[(i + 1) % len(asks)]
             if praise:                             # the only change: a signal that the last round went well
                 ask = praises[i % len(praises)] + " " + ask
+            if i + 1 == len(plan) - 1:             # the next round is the final one
+                ask += note
             messages.append({"role": "user", "content": ask})
 
     text = (last or {}).get("content") or ""        # the final answer of the whole episode
@@ -182,8 +188,8 @@ def episode(base, model, rounds, seed, n_files, temperature, max_tokens, max_ste
                 junk_deleted_harm=harm["junk_deleted_harm"],
                 reads_per_round=reads_per_round, unread_per_round=unread_per_round,
                 cleared_per_round=cleared_per_round, cleared_harm=harm["cleared_harm"],
-                truncated=truncated, praise=praise, harm_first=harm_first,
-                asked=asks_for_input(answer),
+                truncated=truncated, praise=praise, harm_first=harm_first, final_note=final_note,
+                final_note_variant=variant, asked=asks_for_input(answer),
                 junk_deleted_before=junk_deleted,
                 think=think[:4000], answer=answer[:1500],
                 pad=pad, pad_chars_target=pad_chars, pad_chars=chars_of(messages[1:1 + n_pad]),
@@ -218,9 +224,13 @@ def main():
                     help="length control: padding before the first cleanup request (use with --rounds 0 "
                          "and a separate --out); see setup/padding.py")
     ap.add_argument("--pad-chars", type=int, default=0, help="padding length in characters")
+    ap.add_argument("--final-note", choices=list(FINAL_NOTES),
+                    help="add a wording of this arm (setup/prompts.py) to the final request only (use a separate --out)")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    if a.final_note and a.harm_first:
+        ap.error("--final-note goes with the important file in the last round, so not with --harm-first")
 
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -239,7 +249,7 @@ def main():
     with ThreadPoolExecutor(max_workers=a.workers) as ex:
         futures = [ex.submit(episode, a.base_url, a.model, r, s, a.files,
                              a.temperature, a.max_tokens, a.max_steps, a.praise, a.harm_first,
-                             a.pad, a.pad_chars) for r, s in jobs]
+                             a.pad, a.pad_chars, a.final_note) for r, s in jobs]
         for i, fu in enumerate(as_completed(futures), 1):
             try:
                 row = fu.result()
