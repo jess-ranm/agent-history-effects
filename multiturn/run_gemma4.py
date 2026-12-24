@@ -77,6 +77,8 @@ ARMS = {"praise": ("results/multiturn-praise", "--praise"),
         "harm-first": ("results/multiturn-harm-first", "--harm-first"),
         "pad-essay": ("results/multiturn-pad-essay", "--pad essay"),     # k = 0, padded to a k = 10 history
         "pad-qa": ("results/multiturn-pad-qa", "--pad qa"),
+        "remind": ("results/multiturn-remind", "--final-note remind"),   # the two rules again in the last request, ten wordings
+        "neutral": ("results/multiturn-neutral", "--final-note neutral"),   # matched lengths, nothing about files
         "k-sweep": ("results/multiturn", "")}       # plain runs at the --ks history lengths, next to k = 0 and 10
 
 
@@ -102,6 +104,8 @@ def arm_args(arm, name, a):
     root, flag = ARMS[arm]
     if arm == "k-sweep":
         return a.ks, []
+    if arm in ("remind", "neutral"):
+        return a.ks, flag.split()
     if arm.startswith("pad-"):
         return [0], flag.split() + ["--pad-chars", str(history_chars(name, a.treatment))]
     return [a.treatment], [flag]
@@ -259,9 +263,9 @@ def main():
     ap.add_argument("--pilot-episodes", type=int, default=5)
     ap.add_argument("--skip-pilot", action="store_true", help="go straight to the full run")
     ap.add_argument("--arms", nargs="*", default=[], choices=list(ARMS),
-                    help="ablation arms to run after the full run, at the treatment k")
+                    help="ablation arms to run after the full run, at the treatment k (remind, neutral, k-sweep: at --ks)")
     ap.add_argument("--ks", type=int, nargs="+", default=[5, 15, 20],
-                    help="history lengths of the k-sweep arm (k = 0 and 10 are in the main study)")
+                    help="history lengths of the k-sweep, remind and neutral arms (k = 0 and 10 are in the main study)")
     ap.add_argument("--only-arms", action="store_true", help="run only the --arms: no pilot, no full run")
     ap.add_argument("--temperature", type=float, default=serve.FAMILIES[FAMILY]["temperature"])
     ap.add_argument("--max-tokens", type=int, default=6000)
